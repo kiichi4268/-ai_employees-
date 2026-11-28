@@ -42,6 +42,12 @@ def render(m, out):
     d.text((40, 100), m.get("sub", "毎晩23:55・テーマごとに話して、明日やることを決める"), font=F(BOLD, 30), fill=YEL)
     p.im.paste(mascot, (W - 170, 5), mascot); p.y = 180
 
+    if m.get("members"):
+        p.h("出席と進め方")
+        p.y = p.para(60, p.y, "司会：" + m.get("chair", "25 進行管理"), 30, NAVY, W - 120) + 4
+        p.y = p.para(60, p.y, "出席：" + "・".join(m["members"]), 28, NAVY, W - 120) + 4
+        p.y = p.para(60, p.y, "進め方：テーマごとに 数字 → 意見 → 反論 → 返し → 決定（担当・いつまで）", 28, GRAY, W - 120) + 4
+        if m.get("round"): p.y = p.para(60, p.y, m["round"], 28, RED, W - 120) + 4
     p.h(f"今夜のテーマ（{len(m['themes'])}個）")
     for i, t in enumerate(m["themes"], 1):
         f = F(BOLD, 32); lines = wrap(d, t["title"], f, W - 230); hh = 24 + len(lines) * 44
@@ -91,16 +97,20 @@ def render(m, out):
     for i, t in enumerate(m["themes"], 1):
         p.h(t["title"], f"{i}")
         if t.get("data"): p.y = p.para(60, p.y, "数字：" + t["data"], 28, GRAY, W - 120) + 8
-        for who, say in t["talk"]:
+        KIND = {"意見": TEAL, "反論": RED, "質問": (230, 140, 30), "答え": (60, 120, 200), "返し": (60, 120, 200), "まとめ": NAVY}
+        for item in t["talk"]:
+            who, say = item[0], item[1]; kind = item[2] if len(item) > 2 else ""
+            if kind: say = f"【{kind}】" + say
             f = F(BOLD, 29); lines = wrap(d, say, f, W - 420); hh = max(76, 24 + len(lines) * 40)
-            p.box((40, p.y, 300, p.y + hh), TEAL, TEAL, 18, 0)
+            p.box((40, p.y, 300, p.y + hh), KIND.get(kind, TEAL), KIND.get(kind, TEAL), 18, 0)
             wl = wrap(d, who, F(BLACK, 26), 230); yy = p.y + (hh - len(wl) * 34) / 2
             for ln in wl: d.text((170, yy + 15), ln, font=F(BLACK, 26), fill=WHITE, anchor="mm"); yy += 34
             p.box((316, p.y, W - 40, p.y + hh), WHITE, NAVY, 18, 3)
             yy = p.y + (hh - len(lines) * 40) / 2
             for ln in lines: d.text((340, yy), ln, font=f, fill=NAVY); yy += 40
             p.y += hh + 10
-        f = F(BLACK, 32); lines = wrap(d, t["decision"], f, W - 170); hh = 66 + len(lines) * 44
+        dec = t["decision"] + (f"（担当：{t['owner']}・{t['due']}）" if t.get("owner") else "")
+        f = F(BLACK, 32); lines = wrap(d, dec, f, W - 170); hh = 66 + len(lines) * 44
         p.box((40, p.y, W - 40, p.y + hh), YEL, NAVY, 20, 5)
         d.text((66, p.y + 14), "決定", font=F(BLACK, 28), fill=RED)
         yy = p.y + 54
