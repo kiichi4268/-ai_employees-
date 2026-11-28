@@ -23,3 +23,7 @@
 - TikTok・Shorts：ぼかしたラリーを編集なし15秒で（Muse 2 が出す）
 ## 食事・AI の参考（アカウント1）
 - 「食べ放題マラソン」型＝体験談＋食べ物の寄り → カレー会の「はじめて来た人の1日」に使える（Claude 無料に案3つを頼む）
+## アカウント1の媒体（11/28 Muse 1 の速報）
+- すぐ出せる：Instagram @kkbirthday0129（1,060人・最後 10/23）／Threads（154人）／note AI fast0129
+- 加藤さんのログイン・作成が要る：ココナラ・クラウドワークス・Peatix・Facebookページ（同意）・X・Pinterest・YouTube・TikTok・食事の公式LINE
+- 次：投稿リスト_AI に Instagram・Threads・note AI の行を1つずつ（Muse 1）
