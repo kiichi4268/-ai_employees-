@@ -4,7 +4,7 @@
 
 | # | 経路 | 流入元 | キャンペーン | URL | 貼る場所 | 担当 |
 |---|---|---|---|---|---|---|
-| 1 | SNS | instagram | profile | https://lin.ee/PLwy60G | Instagram のリンク一覧（fanme）の LINE ボタン | Muse／加藤さん（fanme の編集） |
+| 1 | SNS | instagram | profile | https://lin.ee/PLwy60G | Instagram のプロフィールのリンク（公式LINE に直通・1タップ。11/28 加藤さん） | Muse／加藤さん（fanme の編集） |
 | 2 | SNS | instagram | story_qr | https://lin.ee/YBb7Xtb | ストーリー③の QR（studio/assets/line_qr.png・11/18 差し替え済み） | Claude Code |
 | 3 | SNS | youtube | shorts | https://lin.ee/TV1EhzG | YouTube Shorts の概要欄（Muse投稿リストの文に入れる） | Claude Code が文に入れる → Muse |
 | 4 | SNS | note | article | https://lin.ee/sHUV4uy | note の記事の最後 | Claude Code が文に入れる → Muse |

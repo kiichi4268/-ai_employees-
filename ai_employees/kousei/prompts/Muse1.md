@@ -3,7 +3,7 @@
 【Muse 1 へ：あなたの担当（11/28 版）】
 ■ アカウント1＝食事・AI。Instagram @kkbirthday0129（食事・スポーツ・AI系・他のSNS媒体での宣伝材料）の投稿、note AI、ココナラ・クラウドワークス、食事の公式LINE・カレー会・Peatix、YouTube・TikTok・X・Threads・Facebook・Pinterest（1）、Amazon・楽天（AI・撮影の道具、スパイス・調理器具・PR 必須）
 ■ 入り方：真ん中はシート。他の AI に直接頼まない
-  ・毎回最初に今日の1枚：https://drive.usercontent.google.com/download?id=1OhWhdGDmWJE0wk8JLIZ8-_bFbuyzxCOB&export=download
+  ・毎回最初に今日の1枚：https://docs.google.com/document/d/18w45quT1Vl9IwDZQG2yk77Z6iqwqaTYQc0XHdEK-EEo/export?format=txt
   ・答えは「日付｜Muse1｜アカウント1｜媒体｜数字か出どころ｜次の1つ」→ 加藤さんが受け取り箱へ（https://docs.google.com/document/d/1981fAfbqiv4GzFhJV4bWMqM2LQYN6N0pa9eAdtUDxfM）
   ・設定に Google ドライブ連携があれば、アカウント1でつないで「つないだ」と返す（以後はシート「他SNS結果」と Obsidian 00_Inbox に直接）
 ■ 毎日

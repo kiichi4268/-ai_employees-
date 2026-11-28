@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-/* 縦1列の「運用盤」：結論→つながり→アカウント→AI→流れ→素材→予定→日曜の確認。紺・青緑・黄だけ */
+/* 縦1列の「運用盤」：結論→つながり→連絡→お金→アカウント→AI→SNS→素材→日曜の確認。紺・青緑・黄だけ */
 :root{
   --bg:#f6f8fb; --panel:#ffffff; --ink:#142a5c; --sub:#55648a; --line:#d6deea;
   --teal:#18a0b2; --teal-soft:#e3f4f6; --yel:#ffec1e; --on-yel:#142a5c;
@@ -52,29 +52,32 @@ td.n{white-space:nowrap;font-weight:700}
 .sun h2{color:#fff}.sun ol{margin:8px 0 0;padding-left:1.3em}
 .foot{color:var(--sub);font-size:12px}
 svg text{font-family:var(--body)}
+.ways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.way{border:2px solid var(--teal);border-radius:10px;padding:12px 14px}
+.way b{display:block;font-family:var(--display);font-size:16px}
+.ref li{margin-bottom:6px}
 </style>
 
 <div class="wrap">
 
 <header>
-  <div class="tag">毎週日曜に確認・11/28 修正反映版・完成度1</div>
-  <h1>真ん中は<span class="mark">シート</span>。AI どうしは直接つながず、加藤さんは全部の AI とシートにつながる</h1>
-  <p class="lead">月30万（イベント5万は達成・除外、残り25万を5月まで）に向けた運用の全体です。Obsidian は AI だけが出し入れする保管庫で、入れるのは一周して確かめた物だけです。</p>
+  <div class="tag">毎週日曜に確認・11/28 夕方版・完成度1</div>
+  <h1>真ん中は<span class="mark">シート</span>。AI どうしは直接つながず、連絡の道は3つだけ</h1>
+  <p class="lead">月30万（イベント5万は達成・除外、残り25万を5月まで）に向けた運用の全体です。加藤さんは全部の AI とシートにつながり、Obsidian は AI だけの保管庫（一周した物だけ）です。</p>
 </header>
 
 <section>
-  <h2>つながり方 <small>線は全部 双方向</small></h2>
+  <h2>つながり方 <small>実線＝直接／点線＝リンクで読んで受け取り箱で返す／灰色＝一旦停止</small></h2>
   <div class="panel scroll">
-    <svg viewBox="0 0 900 470" style="min-width:640px;width:100%" role="img" aria-label="真ん中のシートの周りに Claude Code、Muse、Dola、Grok、Grok Bot。加藤さんは AI 全体とシートにつながり、Obsidian は AI だけとつながる">
+    <svg viewBox="0 0 900 470" style="min-width:640px;width:100%" role="img" aria-label="真ん中のシートの周りに AI。Claude Code・Muse・Claude 無料は直接、Dola はリンクと受け取り箱、Grok は停止中。加藤さんは AI 全体とシートに、Obsidian は AI だけにつながる">
       <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
       <rect x="205" y="18" width="490" height="434" rx="22" style="fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:7 6"/>
       <text x="450" y="444" text-anchor="middle" style="fill:var(--sub);font-size:12px">AI の輪（AI どうしは直接やり取りしない）</text>
       <g style="stroke:var(--ink);stroke-width:2.2">
         <line x1="450" y1="100" x2="450" y2="186" marker-start="url(#a)" marker-end="url(#a)"/>
         <line x1="345" y1="160" x2="372" y2="190" marker-start="url(#a)" marker-end="url(#a)"/>
-        <line x1="555" y1="160" x2="528" y2="190" marker-start="url(#a)" marker-end="url(#a)"/>
+        <line x1="555" y1="160" x2="528" y2="190" stroke-dasharray="6 5" marker-start="url(#a)" marker-end="url(#a)"/>
         <line x1="345" y1="320" x2="372" y2="282" marker-start="url(#a)" marker-end="url(#a)"/>
-        <line x1="555" y1="320" x2="528" y2="282" marker-start="url(#a)" marker-end="url(#a)"/>
         <line x1="172" y1="236" x2="203" y2="236" marker-start="url(#a)" marker-end="url(#a)"/>
         <line x1="697" y1="236" x2="728" y2="236" marker-start="url(#a)" marker-end="url(#a)"/>
       </g>
@@ -84,20 +87,21 @@ svg text{font-family:var(--body)}
       <g style="fill:var(--panel);stroke:var(--teal);stroke-width:2.5">
         <rect x="360" y="30" width="180" height="68" rx="10"/>
         <rect x="222" y="110" width="160" height="62" rx="10"/><rect x="518" y="110" width="160" height="62" rx="10"/>
-        <rect x="222" y="320" width="160" height="62" rx="10"/><rect x="518" y="320" width="160" height="62" rx="10"/>
+        <rect x="222" y="320" width="160" height="62" rx="10"/>
       </g>
+      <rect x="518" y="320" width="160" height="62" rx="10" style="fill:var(--panel);stroke:var(--line);stroke-width:2;stroke-dasharray:4 4"/>
       <rect x="18" y="196" width="154" height="80" rx="10" style="fill:var(--yel)"/>
       <rect x="730" y="196" width="154" height="80" rx="10" style="fill:var(--panel);stroke:var(--ink);stroke-width:2"/>
       <g text-anchor="middle" style="font-weight:700;font-size:15px">
         <text x="450" y="60" style="fill:var(--ink)">Claude Code（33人）</text>
         <text x="302" y="138" style="fill:var(--ink)">Muse 1・2</text><text x="598" y="138" style="fill:var(--ink)">Dola 1・2</text>
-        <text x="302" y="348" style="fill:var(--ink)">Grok</text><text x="598" y="348" style="fill:var(--ink)">Grok Bot</text>
+        <text x="302" y="348" style="fill:var(--ink)">Claude（無料・1）</text><text x="598" y="348" style="fill:var(--sub)">Grok・Grok Bot</text>
         <text x="95" y="232" style="fill:#142a5c">加藤さん</text><text x="807" y="232" style="fill:var(--ink)">Obsidian</text>
       </g>
       <g text-anchor="middle" style="font-size:11.5px;fill:var(--sub)">
         <text x="450" y="84">正本・集計・Instagram</text>
-        <text x="302" y="160">投稿・速報 22:30</text><text x="598" y="160">整理・お金の1枚</text>
-        <text x="302" y="370">X の型 9:00</text><text x="598" y="370">X の下書き</text>
+        <text x="302" y="160">投稿・速報 22:30</text><text x="598" y="160">リンクで読む・箱で返す</text>
+        <text x="302" y="370">食事・AI の案3つ</text><text x="598" y="370">一旦停止</text>
         <text x="95" y="256" style="fill:#142a5c">全部の AI とシート</text><text x="807" y="252">保管庫</text><text x="807" y="268">一周した物だけ</text>
       </g>
       <text x="807" y="300" text-anchor="middle" style="fill:var(--ng);font-size:11.5px;font-weight:700">加藤さんは直接さわらない</text>
@@ -106,7 +110,38 @@ svg text{font-family:var(--body)}
 </section>
 
 <section>
-  <h2>お金のゴール <small>残り25万（イベント5万は別）</small></h2>
+  <h2>連絡の道は3つ <small>全 AI への連絡はこれだけ</small></h2>
+  <div class="ways">
+    <div class="way"><b>① 今日の1枚</b>Claude Code が 8:00・23:55 に書き直す Google ドキュメント。全 AI が最初に読む（数字・お金・開催・各 AI の今日の1つ）</div>
+    <div class="way"><b>② 受け取り箱</b>Dola 1・2 など直接書けない AI の答えを、加藤さんが貼るだけ。Claude Code が 8:00・23:55 に読んで振り分ける</div>
+    <div class="way"><b>③ シート・Obsidian に直接</b>Muse 1・2 と Claude（無料）はつながっているので、速報やノートを直接置く</div>
+  </div>
+</section>
+
+<section>
+  <h2>全 AI への連絡スケジュール</h2>
+  <div class="grid">
+    <div class="panel"><h3>毎日</h3><div class="flow">
+      <div><b>8:00</b><span>Claude Code → 全 AI：今日の1枚／→ 加藤さん：今日の加藤さんタスク（貼る文・撮影リスト）</span></div>
+      <div><b>8〜19時</b><span>Instagram のストーリー自動（8・10・12・15・19時）<em>8・12時は金曜に翌週分、10・15・19時は前の晩に作る</em></span></div>
+      <div><b>12:30</b><span>Muse 1・2 → 各 SNS：Instagram 以外を全部出す<em>加藤さんの操作なし。Muse が時刻で動けない時だけ「今日の分」と1回</em></span></div>
+      <div><b>随時</b><span>加藤さん ⇄ Claude（無料・1）：食事・AI の案3つ</span></div>
+      <div><b>22:30</b><span>Muse 1・2 → シート：速報（表示・いいね・スキ・申込・ココナラ）</span></div>
+      <div><b>23:30</b><span>Dola 1・2 → 加藤さん → 受け取り箱：振り分け案・見本／お金と数字の1枚</span></div>
+      <div><b>23:55</b><span>Claude Code：テーマ設計（1つは食事か AI）→ 会議 → 明日のストーリー・note → 振り返りの会話動画 → 今日の1枚</span></div>
+    </div></div>
+    <div class="panel"><h3>週・月・開催</h3><div class="flow">
+      <div><b>月・水</b><span>21:00 リール・カルーセル（週3＋2・最低2＋2）→ 投稿リスト</span></div>
+      <div><b>金</b><span>21:30 翌週の8・12時のストーリー</span></div>
+      <div><b>日</b><span>18:30 Muse の週の数字 → 21:00 週の会議・会話動画・この全体図・紐づけ表</span></div>
+      <div><b>第1日曜</b><span>月の会議：33人全員・1人1回以上／指示文が変わる AI だけ貼る文を出す</span></div>
+      <div><b>開催</b><span>前日：告知（アプリ2つ・SNS）／当日朝：撮影リスト → 夜：写真を投入口へ</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <h2>お金のゴール <small>残り25万（イベント5万は別）・11月の売上 0円</small></h2>
   <div class="grid">
     <div class="panel money">
       <div class="bar"><span>12月</span><i style="width:4%"></i><b>1万</b></div>
@@ -117,12 +152,12 @@ svg text{font-family:var(--body)}
       <div class="bar"><span>5月</span><i style="width:100%"></i><b>25万</b></div>
     </div>
     <div class="panel scroll"><table>
-      <tr><th>柱</th><th>月の目安</th><th>値段</th></tr>
-      <tr><td>① 運用代行</td><td>12.8万</td><td>お試し1万/週・月4万・月8万</td></tr>
-      <tr><td>② note 有料</td><td>7.8万</td><td>メイン・AI</td></tr>
-      <tr><td>③ 単発</td><td>3.6万</td><td>6,000円〜／仕組み5万＋見守り月1万</td></tr>
-      <tr><td>④ アフィ・タイアップ</td><td>1万</td><td>PR 必須</td></tr>
-      <tr><td>⑤ LINE スタンプ</td><td>0.5〜1万</td><td>マカスポくん</td></tr>
+      <tr><th>柱</th><th>月の目安</th><th>今</th></tr>
+      <tr><td>① 運用代行</td><td>12.8万</td><td>0件（ココナラ出品 11/28）</td></tr>
+      <tr><td>② note 有料</td><td>7.8万</td><td>1本公開・購入0</td></tr>
+      <tr><td>③ 単発</td><td>3.6万</td><td>0件</td></tr>
+      <tr><td>④ アフィ・タイアップ</td><td>1万</td><td>紹介文まだ</td></tr>
+      <tr><td>⑤ LINE スタンプ</td><td>0.5〜1万</td><td>8つ済み・申請前</td></tr>
     </table></div>
   </div>
 </section>
@@ -130,103 +165,76 @@ svg text{font-family:var(--body)}
 <section>
   <h2>アカウント1・2</h2>
   <div class="grid">
-    <div class="panel acc"><div class="tag">アカウント1</div><h3>食事・AI（Muse 1・Dola 1）</h3>
+    <div class="panel acc"><div class="tag">アカウント1</div><h3>食事・AI（Muse 1・Dola 1・Claude 無料）</h3>
       <ul><li>Instagram @kkbirthday0129（食事・スポーツ・AI系・他のSNS媒体での宣伝材料）。投稿は Muse 1、中身は Claude Code</li>
-      <li>note AI・ココナラ・クラウドワークス</li><li>食事の公式LINE・カレー会・Peatix</li><li>YouTube・TikTok・X・Threads・Facebook・Pinterest（1）</li><li>Amazon・楽天（AI・撮影の道具、スパイス・調理器具）</li>
+      <li>note AI・ココナラ・クラウドワークス</li><li>食事の公式LINE・カレー会・Peatix</li><li>YouTube・TikTok・X・Threads・Facebook・Pinterest（1）</li><li>Amazon・楽天（AI・撮影の道具、スパイス・調理器具・PR）</li>
       <li>HP・WordPress・Google ビジネス：設計だけ（GO 待ち）</li></ul></div>
     <div class="panel acc"><div class="tag">アカウント2</div><h3>スポーツイベント（Muse 2・Dola 2）</h3>
       <ul><li>Instagram @macachette_sports（Claude Code だけが設定・自動投稿）</li>
-      <li>公式LINE（スポーツ）：一番大事な入口。媒体ごとの経路で数える</li>
-      <li>YouTube Shorts・TikTok：リールを流用（説明欄にアフィは PR）</li>
-      <li>X・Threads・Facebook・Pinterest：開催の告知・入口を増やす</li>
-      <li>note メイン：主催の裏側。毎日無料 → 有料</li>
-      <li>イベントアプリ：Muse 2 と Claude Code で文とトップ画像・動画</li>
-      <li>LINE スタンプ：マカスポくん8つ（申請前）</li>
-      <li>Amazon・楽天：スポーツ用品（PR 必須）</li></ul></div>
+      <li>公式LINE（スポーツ）：一番大事な入口</li><li>YouTube Shorts・TikTok：リールを流用</li>
+      <li>X・Threads・Facebook・Pinterest：告知・入口を増やす</li><li>note メイン：毎日無料 → 有料</li>
+      <li>イベントアプリ：Muse 2 と Claude Code で文とトップ画像</li><li>LINE スタンプ・Amazon・楽天（スポーツ用品・PR）</li></ul></div>
   </div>
 </section>
 
 <section>
   <h2>AI と道具 <small>担当・タスク・状態・入り方</small></h2>
   <div class="panel scroll"><table style="min-width:760px">
-    <tr><th>AI・道具</th><th>担当</th><th>タスク</th><th>状態</th><th>今の入り方</th></tr>
-    <tr><td class="n">Claude Code（33人）</td><td>全体・Instagram</td><td>8:00 数字・push・加藤さんタスク／23:55 テーマ設計・会議・翌日のストーリー・note 原稿・振り返り動画／月水 リール・カルーセル／金 翌週8・12時／日 週の会議</td><td><span class="pill ok">つながっている</span></td><td>シートと Obsidian を直接</td></tr>
-    <tr><td class="n">Muse 2</td><td>2 の Instagram 以外</td><td>12:30 枠で全媒体に投稿／22:30 速報／伸びた投稿を見本に</td><td><span class="pill ok">つながっている</span></td><td>シートに速報</td></tr>
-    <tr><td class="n">Muse 1</td><td>1 の全部</td><td>同上（@kkbirthday0129・note AI・ココナラ・食事）</td><td><span class="pill ng">まだ</span></td><td>今日の1枚 → 受け取り箱</td></tr>
-    <tr><td class="n">Dola 1</td><td>Obsidian の整理</td><td>一周した物だけ振り分け・つなぐ／勝ちパターンの見本</td><td><span class="pill ng">まだ</span></td><td>案を出す → Claude Code が動かす</td></tr>
-    <tr><td class="n">Dola 2</td><td>お金と数字の1枚</td><td>23:30 目標に対する進み・ペース警報・返事漏れ・次の1つ</td><td><span class="pill ok">つながっている</span></td><td>シート → 00_Inbox</td></tr>
-    <tr><td class="n">Grok</td><td>X の調べ係</td><td>9:00 伸びている型1行（火・金は5件）＋曲の雰囲気の言葉</td><td><span class="pill ng">まだ</span></td><td>今日の1枚 → 受け取り箱</td></tr>
-    <tr><td class="n">Grok Bot</td><td>X の下書き係</td><td>X 原稿を140字に整える（投稿はしない）</td><td><span class="pill ng">まだ</span></td><td>今日の1枚 → 受け取り箱</td></tr>
-    <tr><td class="n">Claude（無料）</td><td>スマホの相談</td><td>思いついた案を「Claude Code に渡す1枚」に</td><td><span class="pill warn">文を貼る前</span></td><td>社長_ のノート</td></tr>
-    <tr><td class="n">vidIQ</td><td>見るだけ</td><td>調べ物 週2回まで（曲・画像は作らない）</td><td><span class="pill ok">つながっている</span></td><td>Claude Code が使う</td></tr>
-    <tr><td class="n">シート</td><td>真ん中</td><td>数字・決定・投稿リスト・タスク</td><td><span class="pill warn">アカウント1 に共有が要る</span></td><td>全員</td></tr>
-    <tr><td class="n">Obsidian</td><td>保管庫</td><td>一周した知見だけ</td><td><span class="pill ok">つながっている</span></td><td>AI だけ</td></tr>
+    <tr><th>AI・道具</th><th>担当</th><th>タスク</th><th>状態</th><th>入り方</th></tr>
+    <tr><td class="n">Claude Code（33人）</td><td>全体・Instagram</td><td>8:00 数字・今日の1枚・加藤さんタスク／23:55 テーマ・会議・ストーリー・note・会話動画／Obsidian の整理（Dola の代わり）</td><td><span class="pill ok">つながっている</span></td><td>シート・Obsidian を直接</td></tr>
+    <tr><td class="n">Muse 2</td><td>2 の Instagram 以外</td><td>12:30 全媒体に投稿／22:30 速報／伸びた投稿を見本に</td><td><span class="pill ok">つながっている</span></td><td>Drive 連携（2）</td></tr>
+    <tr><td class="n">Muse 1</td><td>1 の全部</td><td>@kkbirthday0129・note AI・ココナラ・食事／22:30 速報</td><td><span class="pill ok">つながっている</span></td><td>Drive 連携（1）</td></tr>
+    <tr><td class="n">Claude（無料・1）</td><td>食事・AI の案出し</td><td>カレー会・店の告知・note AI の題・ココナラの返事の案を3つ</td><td><span class="pill ok">つながっている</span></td><td>Drive 連携</td></tr>
+    <tr><td class="n">Dola 1</td><td>見本の地図・素材の候補</td><td>振り分け案（動かすのは Claude Code）</td><td><span class="pill ok">リンクでつながっている</span></td><td>今日の1枚 → 受け取り箱</td></tr>
+    <tr><td class="n">Dola 2</td><td>お金と数字の1枚</td><td>23:30 目標に対する進み・ペース警報・返事漏れ・明日の柱</td><td><span class="pill ok">リンクでつながっている</span></td><td>今日の1枚 → 受け取り箱</td></tr>
+    <tr><td class="n">Grok・Grok Bot</td><td>X の調べ・下書き</td><td>一旦停止。X の型は Claude Code が vidIQ で、X の文も Claude Code が直接</td><td><span class="pill warn">一旦停止</span></td><td>―</td></tr>
+    <tr><td class="n">vidIQ</td><td>見るだけ</td><td>伸びている投稿の調べ（残り5クレジット・12/13 に戻る）</td><td><span class="pill ok">つながっている</span></td><td>Claude Code が使う</td></tr>
   </table></div>
   <div class="note"><b>これも大事</b><ul>
-    <li><b>Gemini は使わない</b>：調べ物は Grok、相談は Claude（無料）、整理は Dola と重なり、貼る文と確認が増えるだけ。<b>今は AI を足さない</b>。今の誰にもできない仕事が出た時だけ、1週間試してから入れる</li>
-    <li>AI どうしで直接頼まない（シートか受け取り箱）。数字が無い時は「不明」と書く</li>
-    <li>顔が分かる写真は出さない。値段・受注の最後は加藤さん</li>
+    <li>Gemini は使わない・今は AI を足さない（役割が重なり、貼る文と確認が増えるだけ）</li>
+    <li>AI どうしで直接頼まない。数字が無い時は「不明」。顔が分かる写真は出さない。値段・受注の最後は加藤さん</li>
   </ul></div>
 </section>
 
 <section>
-  <h2>1日と週の流れ <small>受け取る → する → 返す</small></h2>
-  <div class="grid">
-    <div class="panel"><h3>毎日</h3><div class="flow">
-      <div><b>8:00</b><span>Claude Code：数字・写真の仕分け・受け取り箱・今日の1枚・push・加藤さんタスク</span></div>
-      <div><b>9:00</b><span>Grok：X の型を1行</span></div>
-      <div><b>8〜19時</b><span>ストーリー自動（8・10・12・15・19時）<em>8・12時は金曜に翌週分、10・15・19時は毎回前の晩に作る</em></span></div>
-      <div><b>12:30</b><span>Muse 1・2：Instagram 以外の投稿をこの枠で全部終える<em>加藤さんの操作なし。Muse が時刻で動けない時だけ「今日の分」と1回送る</em></span></div>
-      <div><b>22:30</b><span>Muse 1・2：速報（申込・閲覧・いいね・スキ）</span></div>
-      <div><b>23:30</b><span>Dola 2：お金と数字の1枚<em>会議が「遅れているか・明日どの柱をやるか・返事漏れ」を1枚で決めるため</em></span></div>
-      <div><b>23:55</b><span>Claude Code：①テーマ設計 ②会議（1と2の表・やり方を疑う）③翌日のストーリー ④note 原稿2本 ⑤収益1つ ⑥ガイ助教の振り返り動画（会話の形）</span></div>
-    </div></div>
-    <div class="panel"><h3>週・月・開催</h3><div class="flow">
-      <div><b>月・水</b><span>21:00 リール・カルーセルを作る（固定）<em>出す日は自由。週にリール3＋カルーセル2（最低2＋2）</em></span></div>
-      <div><b>金</b><span>21:30 翌週の8・12時のストーリー</span></div>
-      <div><b>日</b><span>18:30 Muse の週の数字 → 21:00 週の会議・まとめ動画・この全体図を直す</span></div>
-      <div><b>第1日曜</b><span>月の会議：33人全員参加・1人1回以上話す<em>Obsidian へは一周した物だけ入れる</em></span></div>
-      <div><b>開催日</b><span>朝に撮影リスト → 夜に写真を投入口へ</span></div>
-      <div><b>見本</b><span>Muse 1・2＝全媒体で伸びた投稿を見本に／Dola 1＝勝ちパターン／Dola 2＝数字の表</span></div>
-    </div></div>
-  </div>
+  <h2>全 SNS の今と参考 <small>11/28・無い数字は「不明」</small></h2>
+  <div class="panel scroll"><table style="min-width:640px">
+    <tr><th>媒体</th><th>アカウント</th><th>今</th><th>状態</th></tr>
+    <tr><td class="n">Instagram</td><td>2</td><td>フォロワー296／11/27 閲覧462・プロフィール17・リンクタップ0／一番届いたリール＝11/13「バドミントン2日連続」リーチ592</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">公式LINE</td><td>2</td><td>46人</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">TikTok</td><td>2</td><td>72再生・いいね21・おすすめから93%</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">YouTube Shorts</td><td>2</td><td>7日175再生</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">note メイン</td><td>2</td><td>44閲覧・有料1本公開</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">イベントアプリ</td><td>2（＋1）</td><td>11/26 申込2／11/29 参加2</td><td><span class="pill ok">動いている</span></td></tr>
+    <tr><td class="n">アカウント1の全媒体</td><td>1</td><td>不明（Muse 1 の速報が今夜から）</td><td><span class="pill warn">準備中</span></td></tr>
+    <tr><td class="n">X・Threads・Facebook・Pinterest</td><td>1・2</td><td>―</td><td><span class="pill warn">ログイン待ち</span></td></tr>
+  </table></div>
+  <div class="panel ref"><h3>同じ分野で伸びた投稿から（vidIQ・日本語・8月〜）</h3><ol>
+    <li><b>問いで終わる</b>：「俊足、どう活かす？」→ フォロワー1,100人で220万回。<em>試す：12/1 のリールの最後を「あなたならどの種目から？」に</em></li>
+    <li><b>一言の気持ち＋曲に合わせた短いカット</b>：「何歳になっても一生懸命は格好いい」→ 270万回。<em>試す：12/3 のリール（足元・シャトル・ボールのカット）</em></li>
+    <li><b>はじめての人の体験談</b>：「人生初フットサル楽しかった」110万回／「食べ放題マラソン」7.7万回 → 1人参加とカレー会に合う</li>
+    <li><b>編集なしのラリー</b>：社会人バレーのラリーそのまま100万回 → TikTok・Shorts にぼかした15秒で</li>
+  </ol><p class="foot">まねない物：出会いアプリ系の告知・顔が分かる撮り方。</p></div>
 </section>
 
 <section>
   <h2>写真・note・音楽</h2>
   <div class="grid">
-    <div class="panel acc"><div class="tag">写真</div><h3>投入口は3つ</h3><ul><li>スポーツ：開催・コート・道具</li><li>食事：店内・料理・会の様子</li><li>AI：AI の画面・仕組みの図・<b>AI で作った画像</b>（台帳に「AI画像」、使う時は※画像はイメージです）</li><li>使い所は Claude Code。同じ写真は7日あける</li></ul></div>
-    <div class="panel acc"><div class="tag">note</div><h3>毎日・前日より上へ</h3><ul><li>目標：いいね・スキ（ハート）が前日の記事より多い</li><li>トップ画像 → 導入3行 → 目次</li><li>文の間に画像か動画（300字ごとは目安）</li><li>見本2本で Muse に登録</li></ul></div>
-    <div class="panel acc"><div class="tag">音楽</div><h3>無料で使える物だけ</h3><ul><li>主役：自作の bgm・ジングル・効果音</li><li>補い：Pixabay Music（使う前に規約を確認）</li><li>YouTube のライブラリは YouTube だけ</li><li>Suno・Udio の無料版、MusicGen は商用不可なので使わない</li></ul></div>
+    <div class="panel acc"><div class="tag">写真</div><h3>投入口3つに入れるだけ</h3><ul><li>スポーツ／食事／AI（AI で作った画像も）</li><li>台帳と使い所は Claude Code。同じ写真は7日あける</li></ul></div>
+    <div class="panel acc"><div class="tag">note</div><h3>毎日・前日より上へ</h3><ul><li>いいね・スキが前日の記事より多い</li><li>トップ画像・目次・間に画像か動画（300字は目安）</li></ul></div>
+    <div class="panel acc"><div class="tag">音楽</div><h3>無料で使える物だけ</h3><ul><li>自作の bgm・ジングルが主役</li><li>Suno・Udio の無料版は商用不可で使わない</li></ul></div>
   </div>
-</section>
-
-<section>
-  <h2>Instagram 以外の今 <small>11/29 週・Muse の速報より</small></h2>
-  <div class="panel scroll"><table style="min-width:620px">
-    <tr><th>媒体</th><th>アカウント</th><th>数字</th><th>状態</th></tr>
-    <tr><td class="n">TikTok</td><td>2</td><td>72再生・いいね21・フォロワー9</td><td><span class="pill ok">動いている</span></td></tr>
-    <tr><td class="n">YouTube Shorts</td><td>2</td><td>7日175再生・フォロワー4</td><td><span class="pill ok">動いている</span></td></tr>
-    <tr><td class="n">note メイン</td><td>2</td><td>2本・44閲覧・スキ0・有料1本公開</td><td><span class="pill ok">動いている</span></td></tr>
-    <tr><td class="n">イベントアプリ</td><td>2（＋1）</td><td>11/26 申込2／11/29 参加2・閲覧55</td><td><span class="pill ok">動いている</span></td></tr>
-    <tr><td class="n">公式LINE（スポーツ）</td><td>2</td><td>46人（+2）</td><td><span class="pill ok">動いている</span></td></tr>
-    <tr><td class="n">note AI・ココナラ・CW</td><td>1</td><td>不明（Muse 1 の速報が未着）</td><td><span class="pill warn">準備中</span></td></tr>
-    <tr><td class="n">@kkbirthday0129</td><td>1</td><td>11/29 に2週間分を作る</td><td><span class="pill warn">準備中</span></td></tr>
-    <tr><td class="n">LINE スタンプ・Amazon・楽天</td><td>1・2</td><td>スタンプ8つ済み・紹介文まだ</td><td><span class="pill warn">準備中</span></td></tr>
-    <tr><td class="n">X・Threads・Facebook・Pinterest</td><td>1・2</td><td>―</td><td><span class="pill warn">ログイン待ち</span></td></tr>
-    <tr><td class="n">HP・WordPress・Google ビジネス</td><td>1</td><td>―</td><td><span class="pill ng">止めている（GO 待ち）</span></td></tr>
-  </table></div>
 </section>
 
 <section class="sun">
   <h2>日曜の確認（5分）</h2>
   <ol>
-    <li>「まだ」の行が先週より減ったか</li>
-    <li>お金が今月の目標に届きそうか</li>
-    <li>来週の試し1つに OK を出すか</li>
+    <li>「まだ」「準備中」の行が先週より減ったか</li>
+    <li>お金が今月の目標（12月1万）に届きそうか</li>
+    <li>来週の試し（問いで終わるリール・一言＋カット）に OK か</li>
     <li>GO を出す物（HP など）があるか</li>
   </ol>
 </section>
 
-<p class="foot">元のファイル：ai_employees/kousei/18_全体図_日曜確認.md（00_目次から）。数字は 11/27〜11/29 の物。毎週日曜21:00 に作り直します。</p>
+<p class="foot">元のファイル：ai_employees/kousei/18_全体図_日曜確認.md・23_AIへの連絡スケジュール.md・24_全SNSの今と参考.md。数字は 11/27〜11/29。毎週日曜21:00 に作り直します。</p>
 </div>
