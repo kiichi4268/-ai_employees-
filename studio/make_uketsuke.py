@@ -7,31 +7,47 @@ from make_1101 import W, H, FPS, BLACK, BOLD, TEAL, YEL, NAVY, WHITE, F, text_im
 from make_flow import BG, SH, FRAME, MASK, PX, PY, PW, PH, receipt_phone, icon_circle, hl_box, fit, LINE_GREEN
 from tools.audio import add_voice_and_bgm
 
+# 背景（11/28 加藤さん「紺の背景はやだ」）：明るいクリーム地に、コートの線と水玉をうすく
+def make_bg():
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H): d.line([(0, y), (W, y)], fill=(255 - int(6 * y / H), 250 - int(14 * y / H), 236 - int(26 * y / H)))
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(o)
+    lc = TEAL + (60,)
+    g.rectangle((90, 1180, W - 90, H + 200), outline=lc, width=10); g.line((90, 1500, W - 90, 1500), fill=lc, width=10)
+    g.line((W // 2, 1180, W // 2, H), fill=lc, width=10)
+    for (x, y, r, c) in [(60, 80, 120, YEL + (110,)), (1010, 380, 160, TEAL + (45,)), (980, 1020, 70, YEL + (120,)), (70, 860, 60, TEAL + (60,))]:
+        g.ellipse((x - r, y - r, x + r, y + r), fill=c)
+    im = im.convert("RGBA"); im.alpha_composite(o); return im
+BG_LIGHT = make_bg()
+
 OUT = os.path.join(D, "out", "uketsuke"); os.makedirs(OUT, exist_ok=True)
 RED, PAYPAY, SKIN, GRAY = (226, 60, 60), (255, 0, 51), (238, 200, 170), (70, 80, 100)
 MASCOT = Image.open(os.path.join(D, "mascot", "makaspo_cutout.png")).convert("RGBA")
 
 def mascot(s): return MASCOT.resize((s, s), Image.LANCZOS)
 def sub(t, size=44): return fit(shadowed(pill([text_img(t, F(BOLD, size), WHITE)], h=int(size * 2), bg=(20, 42, 92, 235))))
-def big(t, size=62, bg=WHITE, col=NAVY): return fit(shadowed(pill([text_img(t, F(BLACK, size), col)], h=int(size * 2), bg=bg)))
+def big(t, size=62, bg=WHITE, col=NAVY):
+    im = pill([text_img(t, F(BLACK, size), col)], h=int(size * 2), bg=bg)
+    if bg == WHITE: ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, im.height - 1), im.height // 2, outline=NAVY, width=5)
+    return fit(shadowed(im, a=60))
 
 # ---------- 上の進み具合（①②③のどこにいるか） ----------
 def progress(cur):
     im = Image.new("RGBA", (900, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     labels = ["着いたら", "見せる", "払う"]
-    d.line((150, 45, 750, 45), fill=(255, 255, 255, 90), width=6)
+    d.line((150, 45, 750, 45), fill=NAVY + (90,), width=6)
     for i in range(3):
         x = 150 + 300 * i; on = i + 1 <= cur
-        d.ellipse((x - 40, 5, x + 40, 85), fill=YEL if i + 1 == cur else (TEAL if on else (40, 60, 100)), outline=WHITE, width=4)
+        d.ellipse((x - 40, 5, x + 40, 85), fill=YEL if i + 1 == cur else (TEAL if on else (170, 180, 195)), outline=NAVY, width=4)
         n = text_img(str(i + 1), F(BLACK, 46), NAVY if i + 1 == cur else WHITE); im.alpha_composite(n, (x - n.width // 2, 45 - n.height // 2 - 2))
-        l = text_img(labels[i], F(BOLD, 28), WHITE); im.alpha_composite(l, (x - l.width // 2, 90))
+        l = text_img(labels[i], F(BOLD, 30), NAVY); im.alpha_composite(l, (x - l.width // 2, 90))
     return im
 
 # ---------- 図解（デザイン部）：顔は描かない ----------
 def ill_venue():
     im = Image.new("RGBA", (760, 620), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.polygon([(80, 230), (380, 70), (680, 230)], fill=TEAL)
-    d.rectangle((110, 230, 650, 560), fill=(235, 240, 248)); d.rectangle((110, 230, 650, 270), fill=(200, 210, 225))
+    d.rectangle((110, 230, 650, 560), fill=(235, 240, 248), outline=NAVY, width=6); d.rectangle((110, 230, 650, 270), fill=(200, 210, 225))
     for x in (150, 520): d.rectangle((x, 310, x + 90, 400), fill=(150, 200, 230))
     d.rectangle((310, 380, 450, 560), fill=NAVY)
     s = text_img("体育館", F(BLACK, 54), WHITE); d.rounded_rectangle((380 - s.width // 2 - 24, 150, 380 + s.width // 2 + 24, 222), 14, fill=NAVY)
@@ -74,14 +90,14 @@ def ill_show():
 
 def ill_pay():
     im = Image.new("RGBA", (900, 520), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    l = text_img("現金", F(BLACK, 56), WHITE); im.alpha_composite(l, (200 - l.width // 2, 20))
+    l = text_img("現金", F(BLACK, 56), NAVY); im.alpha_composite(l, (200 - l.width // 2, 20))
     d.rounded_rectangle((30, 120, 370, 310), 18, fill=(225, 235, 215), outline=(120, 150, 110), width=6)
     t = text_img("1,000", F(BLACK, 60), (80, 110, 70)); im.alpha_composite(t, (200 - t.width // 2, 180))
     d.ellipse((130, 340, 260, 470), fill=(230, 190, 80), outline=(170, 130, 40), width=6)
     c = text_img("500", F(BLACK, 40), (120, 90, 20)); im.alpha_composite(c, (195 - c.width // 2, 380))
-    o = text_img("or", F(BLACK, 64), YEL); im.alpha_composite(o, (450 - o.width // 2, 220))
-    l2 = text_img("キャッシュレス", F(BLACK, 44), WHITE); im.alpha_composite(l2, (710 - l2.width // 2, 30))
-    d.rounded_rectangle((540, 120, 880, 470), 40, fill=WHITE)
+    o = text_img("or", F(BLACK, 64), RED); im.alpha_composite(o, (450 - o.width // 2, 220))
+    l2 = text_img("キャッシュレス", F(BLACK, 44), NAVY); im.alpha_composite(l2, (710 - l2.width // 2, 30))
+    d.rounded_rectangle((540, 120, 880, 470), 40, fill=WHITE, outline=NAVY, width=6)
     p = text_img("PayPay", F(BLACK, 70), PAYPAY); im.alpha_composite(p, (710 - p.width // 2, 250))
     return shadowed(im)
 
@@ -91,7 +107,7 @@ HANDLE = shadowed(pill([text_img("@macachette_sports", F(BOLD, 40), WHITE)], h=8
 def scene(sec, draw):
     def gen():
         for k in range(int(sec * FPS)):
-            c = BG.copy(); draw(c, k / FPS); yield c
+            c = BG_LIGHT.copy(); draw(c, k / FPS); yield c
     return gen
 
 def s_hook(c, t):
@@ -146,7 +162,7 @@ def s_done(c, t):
 def s_help(c, t):
     place(c, big("受付証が見つからない…？", 62), W / 2, 380, appear(t, 0))
     place(c, mascot(420), W / 2, 620, appear(t, .3))
-    place(c, big("詳しくはDMでお気軽にどうぞ", 54, bg=TEAL, col=WHITE), W / 2, 1120, appear(t, .7))
+    place(c, big("詳しくはDMでお気軽にどうぞ", 54, bg=NAVY, col=WHITE), W / 2, 1120, appear(t, .7))
     place(c, HANDLE, W / 2, 1640)
 
 def s_end(c, t):
