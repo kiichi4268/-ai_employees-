@@ -11,7 +11,7 @@
 | 直す（毎日） | Google ドキュメント（今日の1枚・受け取り箱）を Google Docs の update_doc で書き換える |
 | 移す | Drive の update_file（parentId）。人のノートは動かさない（Dola 1 の案がある時だけ） |
 ## 主な ID
-- 目次 1857yuRAxACI_yyCxr7RNWZ2FjQ1Gwb9z／入り方 1atsVqLUSs1zZHDQZ_K4UffPO8V4r279p／紐づけチェック 1zH-YPew087FhayZNsDglwqQtJXGq87tR
+- 目次 1857yuRAxACI_yyCxr7RNWZ2FjQ1Gwb9z／入り方 1atsVqLUSs1zZHDQZ_K4UffPO8V4r279p／紐づけチェック 1tCL3t6eApazvqQvAIJqHoJBnYVH2yxk4／確認ログ 1-x8Vq-uhmDxGs5eWaKlpA3tufj7-9fZU
 - 今日の1枚（ドキュメント）18w45quT1Vl9IwDZQG2yk77Z6iqwqaTYQc0XHdEK-EEo → Web の AI は https://docs.google.com/document/d/18w45quT1Vl9IwDZQG2yk77Z6iqwqaTYQc0XHdEK-EEo/export?format=txt
 - 受け取り箱（ドキュメント）1981fAfbqiv4GzFhJV4bWMqM2LQYN6N0pa9eAdtUDxfM
 - フォルダ：00_Inbox 1wQFYNMDabMe2YFIEcBqCxCiWwmOdZJ-o／01 1N9FKmyTp2uK-vRVhJ-CmGCNwwUK9Leix／02 1HhQ4zqdTYvqvminUrRzbxcjonWaWMSbl／03 1TxU6OjL3G_S2FGGs8Z-Ffitz5KVWQSSQ／80 1kLxaYkIz37t2Licyb09PkElv9y0p8Lfq／99 1oujH-qFF0y7soxpbsEXV5YzwoZpVZrZe
