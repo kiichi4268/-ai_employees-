@@ -51,7 +51,7 @@ def render(date, rows, out):
             if plus: d.text((bx0 + 8, y + 22), f"+{plus}", font=F(BLACK, 22), fill=YEL if L > 1 else NAVY, anchor="lm")
             y += 62
         y += 10
-    d.text((40, y + 20), "上がりそう：27 数値分析（あと10）・6 企画立案（あと20）", font=F(BOLD, 28), fill=RED)
+    d.text((40, y + 20), "上がりそう：27 数値分析（あと5）・6 企画立案（あと15）", font=F(BOLD, 28), fill=RED)
     d.text((40, y + 64), "低い所：リサーチ部門 → 次の会議に呼んで発言してもらう", font=F(BOLD, 28), fill=RED)
     im = im.crop((0, 0, W, y + 120)); os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out); return out
 
