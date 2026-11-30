@@ -5,6 +5,7 @@ import os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from tools.audio import add_voice_and_bgm
+from tools import mascot_overlay as MO
 
 W, H, FPS = 1080, 1920, 30
 BLACK = os.path.join(D, "fonts", "NotoSansCJK-Black.ttc"); BOLD = os.path.join(D, "fonts", "NotoSansCJK-Bold.ttc")
@@ -78,25 +79,31 @@ def seg_quote(frames):
 
 # (秒, 作る関数, 読み上げ)
 S = []
-def add(sec, maker, voice): S.append((sec, maker, voice))
-add(3.0, lambda: seg_clip(clip("96bd7101d80345dea32585cc72954439.MOV", 10, 3.0), cap("11月イベント総集編", "まとめて振り返り！", tag="11月の振り返り", col=YEL), y=700), "11月のイベントを、まとめて振り返り！")
-add(3.4, lambda: seg_clip(clip("IMG_3757.MOV", 0, 3.4), cap("11月は全12回", "初心者・1人参加 大歓迎"), y=20, card=CAL11, dark=0.45), "11月は全部で12回、開催しました。")
-add(3.0, lambda: seg_clip(clip("b1114_IMG_4809.MOV", 0, 3.0), cap("バドミントン 6回", "目黒・まもりやま・代々木・初台・巣鴨")), "バドミントンは6回。")
-add(3.0, lambda: seg_clip(clip("29da73e9795845e4aea114b14fb8c95c.MOV", 20, 3.0), cap("バレーボール 3回", "巣鴨・中野")), "バレーボールは3回。")
+def add(sec, maker, voice, mo=None): S.append((sec, maker, voice, mo))
+COVER = Image.open(os.path.join(D, "out", "covers", "nov_cover.jpg")).convert("RGB")
+def seg_cover(k, t):
+    z = 1 + 0.03 * t; im = COVER.resize((int(W * z), int(H * z)), Image.LANCZOS)
+    return im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
+add(1.6, lambda: seg_cover, "11月の全12回、まとめました。")
+add(2.6, lambda: seg_clip(clip("96bd7101d80345dea32585cc72954439.MOV", 10, 2.6), cap("11月イベント総集編", "まとめて振り返り！", tag="11月の振り返り", col=YEL), y=700), "まとめて振り返り！", ("いっしょに見よう！", "bottom"))
+add(3.4, lambda: seg_clip(clip("IMG_3757.MOV", 0, 3.4), cap("11月は全12回", "初心者・1人参加 大歓迎"), y=20, card=CAL11, dark=0.45), "11月は全部で12回、開催しました。", ("12回もあったよ", "bottom"))
+add(3.0, lambda: seg_clip(clip("b1129_200531.mp4", 0.5, 3.0), cap("バドミントン 6回", "目黒・まもりやま・代々木・初台・巣鴨")), "バドミントンは6回。", ("昨日の巣鴨！", "top"))
+add(3.0, lambda: seg_clip(clip("29da73e9795845e4aea114b14fb8c95c.MOV", 20, 3.0), cap("バレーボール 3回", "巣鴨・中野")), "バレーボールは3回。", ("バレーも！", "top"))
 add(3.0, lambda: seg_clip(clip("tt_story.mp4", 4, 3.0), cap("卓球 2回", "大久保プラザ")), "卓球は2回。")
-add(3.0, lambda: seg_clip(clip("IMG_4093.MOV", 0, 3.0), cap("野球 1回", "芝公園野球場")), "野球は1回、芝公園で。")
-add(3.4, lambda: seg_clip(clip("p23_4860.mov", 0, 3.4), cap("初心者〜経験者まで", "ほとんどが1人参加")), "初心者から経験者まで、ほとんどが1人参加です。")
+add(3.0, lambda: seg_clip(clip("IMG_4093.MOV", 0, 3.0), cap("野球 1回", "芝公園野球場")), "野球は1回、芝公園で。", ("外でも！", "top"))
+add(3.4, lambda: seg_clip(clip("p23_4860.mov", 0, 3.4), cap("初心者〜経験者まで", "ほとんどが1人参加")), "初心者から経験者まで、ほとんどが1人参加です。", ("1人でも大丈夫", "top"))
 add(3.8, lambda: seg_quote(clip("b1114_IMG_4806.MOV", 0, 3.8)), "参加した方の声。気がついたら自然と笑顔になれました。")
-add(3.6, lambda: seg_clip(clip("96bd7101d80345dea32585cc72954439.MOV", 30, 3.6), cap("12月もイベント開催！", "全10回・年末も開催"), y=20, card=CAL12, dark=0.45), "12月も、全10回開催します。")
-add(3.6, lambda: seg_clip(clip("IMG_4096.MOV", 0, 3.6), cap("予約は公式LINEから", "プロフィールのリンクから1タップ"), y=760), "予約は、プロフィールのリンクから公式ラインへ。")
+add(3.6, lambda: seg_clip(clip("96bd7101d80345dea32585cc72954439.MOV", 30, 3.6), cap("12月もイベント開催！", "全10回・年末も開催"), y=20, card=CAL12, dark=0.45), "12月も、全10回開催します。", ("12月も待ってるね", "bottom"))
+add(3.6, lambda: seg_clip(clip("IMG_4096.MOV", 0, 3.6), cap("予約は公式LINEから", "プロフィールのリンクから1タップ"), y=760), "予約は、プロフィールのリンクから公式ラインへ。", ("プロフィールから1タップ！", "bottom"))
 
 proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", RAW], stdin=subprocess.PIPE)
 last = None; lines = []; t0 = 0.0
-for sec, maker, voice in S:
+for sec, maker, voice, mo in S:
     fn = maker(); lines.append((t0 + 0.25, voice)); cur = None
     for k in range(int(sec * FPS)):
         fr = fn(k, k / FPS).convert("RGB")
+        if mo: fr = MO.draw(fr, k / FPS, mo[0], size=280, y=(620 if mo[1] == "top" else H - 90))
         if last is not None and k < 8: fr = Image.blend(last, fr, (k + 1) / 9)
         proc.stdin.write(fr.tobytes()); cur = fr
     last = cur; t0 += sec

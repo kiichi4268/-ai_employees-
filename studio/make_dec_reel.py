@@ -166,6 +166,16 @@ SEGS = [
     (3.6, photo_seg(clipA1, cap("予約は公式LINEから", "プロフィールのリンクから1タップ", size=92)), "予約は、プロフィールのリンクから公式ラインへ。"),
 ]
 XF = 0.3
+# 11/30 加藤さん：最初に加藤さんの画像（表紙）・マカスポくんを入れる
+import sys as _s; _s.path.insert(0, D)
+from tools import mascot_overlay as MO
+_COV = Image.open(os.path.join(D, "out", "covers", "dec_cover.jpg")).convert("RGB")
+def cover_seg(t, d):
+    z = 1 + 0.03 * t; im = _COV.resize((int(W * z), int(H * z)), Image.LANCZOS)
+    return im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
+SEGS.insert(0, (1.8, cover_seg, "12月のスポーツイベント。"))
+MOTXT = [None, ("全10回だよ！", "top"), ("保存してね", "bottom"), ("バド5回！", "top"), ("目黒・まもり山・巣鴨・港区", "bottom"),
+         ("バレーは中野", "top"), None, ("卓球3回！", "top"), ("野球は麻布！", "top"), None, ("年末もやるよ", "bottom"), ("予定に入れてね", "bottom"), ("プロフィールから1タップ！", "top")]
 proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                          "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
@@ -173,6 +183,8 @@ last = None
 for i, (d, fn, _v) in enumerate(SEGS):
     for k in range(int(d * FPS)):
         t = k / FPS; fr = fn(t, d)
+        mo = MOTXT[i] if i < len(MOTXT) else None
+        if mo: fr = MO.draw(fr, t, mo[0], size=260, y=(560 if mo[1] == "top" else H - 70))
         if last is not None and t < XF:
             fr = Image.blend(last, fr, t / XF)
         proc.stdin.write(fr.tobytes())

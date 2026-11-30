@@ -95,6 +95,11 @@ def validate(posts):
                 errors.append(f"{where}: feed は写真（JPG）1枚")
             if p["type"] == "reel" and ext not in VIDEO_EXT:
                 errors.append(f"{where}: reel は動画（MP4/MOV）")
+        if p.get("cover"):
+            if p["type"] != "reel":
+                errors.append(f"{where}: cover（表紙）は reel だけ")
+            elif not (MEDIA / p["cover"]).exists() or Path(p["cover"]).suffix.lower() not in IMAGE_EXT:
+                errors.append(f"{where}: cover は content/instagram/media の JPG")
     return errors
 
 
@@ -145,7 +150,10 @@ def publish(p):
                     for x in paths]
         cid = container({"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})
     elif p["type"] == "reel":
-        cid = container({"media_type": "REELS", "caption": caption, "share_to_feed": "true"}, paths[0])
+        params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true"}
+        if p.get("cover"):  # 表紙（グリッドに残る1枚・11/30 加藤さん「本の表紙みたいに」）。JPG を GitHub の公開URLで渡す
+            params["cover_url"] = public_url(MEDIA / p["cover"])
+        cid = container(params, paths[0])
     elif p["type"] == "story":
         cid = container({"media_type": "STORIES"}, paths[0])
     else:
