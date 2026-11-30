@@ -8,7 +8,7 @@ from make_1101 import BLACK, BOLD, TEAL, YEL, NAVY, WHITE, F, D
 W = 1080; CREAM, GRAY, RED, GREEN = (255, 250, 238), (110, 118, 135), (226, 60, 60), (6, 160, 85)
 LVC = {1: (150, 200, 210), 2: TEAL, 3: (230, 140, 30), 4: RED, 5: (140, 70, 180)}
 
-def render(date, rows, out):
+def render(date, rows, out, note=""):
     depts = []
     for r in rows:
         if r[2] not in depts: depts.append(r[2])
@@ -51,10 +51,10 @@ def render(date, rows, out):
             if plus: d.text((bx0 + 8, y + 22), f"+{plus}", font=F(BLACK, 22), fill=YEL if L > 1 else NAVY, anchor="lm")
             y += 62
         y += 10
-    d.text((40, y + 20), "上がった：27 数値分析 LV2（EXP 100）／上がりそう：31 逆張り（あと10）・6 企画立案（あと15）", font=F(BOLD, 28), fill=RED)
+    d.text((40, y + 20), note, font=F(BOLD, 28), fill=RED)
     d.text((40, y + 64), "低い所：リサーチ部門 → 次の会議に呼んで発言してもらう", font=F(BOLD, 28), fill=RED)
     im = im.crop((0, 0, W, y + 120)); os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out); return out
 
 if __name__ == "__main__":
     m = json.load(open(sys.argv[1], encoding="utf-8"))
-    print(render(m["date"], m["rows"], os.path.join(D, "out", "meeting", f"レベル_図解_{m['date']}.png")))
+    print(render(m["date"], m["rows"], os.path.join(D, "out", "meeting", f"レベル_図解_{m['date']}.png"), m.get("note", "")))
