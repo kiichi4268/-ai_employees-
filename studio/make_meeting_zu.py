@@ -131,6 +131,14 @@ def render(m, out):
         for ln in xl: d.text((690, yy), ln, font=f, fill=NAVY); yy += 36
         p.y += hh + 8
 
+    if m.get("voices"):
+        p.h("全員の一言（テーマで話さなかった人も必ず1回）")
+        for who, say in m["voices"]:
+            p.y = p.para(60, p.y, f"{who}：{say}", 27, NAVY, W - 120, bold=False) + 2
+    if m.get("carry"):
+        p.h("時間内に終わらず、明日に持ち越すテーマ")
+        for c in m["carry"]: p.y = p.para(60, p.y, "→ " + c, 29, RED, W - 120) + 4
+
     p.h("明日やること（決定のまとめ）")
     for s in m["summary"]:
         p.y = p.para(60, p.y, "□ " + s, 31, NAVY, W - 120, bold=False) + 6
@@ -139,6 +147,14 @@ def render(m, out):
     p.y = p.para(60, p.y, "答え合わせ：" + m["review"], 29, GRAY, W - 120) + 30
     os.makedirs(os.path.dirname(out), exist_ok=True); p.im.crop((0, 0, W, p.y)).save(out); return out
 
+def spoke(m):
+    """11/30 加藤さん「33人全員が毎回参加・最低1回は発言」。発言者の番号（"27 数値分析"→27）を集め、話していない人を返す。"""
+    who = [t[0] for th in m["themes"] for t in th["talk"]] + [v[0] for v in m.get("voices", [])]
+    nums = {int(w.split()[0]) for w in who if w.split()[0].isdigit()}
+    return [n for n in range(1, 34) if n not in nums]
+
 if __name__ == "__main__":
     m = json.load(open(sys.argv[1], encoding="utf-8"))
+    miss = spoke(m)
+    if miss: print("まだ発言していない AI 社員：", miss, "（voices に1行ずつ足す）")
     print(render(m, os.path.join(D, "out", "meeting", f"会議_図解_{m['date']}.png")))

@@ -1,4 +1,4 @@
-"""11月スケジュール リール（実写・顔ぼかし・参加方法なし）"""
+"""12月スケジュール リール（実写・顔ぼかし・声とBGM）。11/30 加藤さん「11月イベントスケジュール2 の内容で 12月イベントスケジュール」。12/29・12/30 の会場は確定版"""
 import subprocess, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
@@ -8,8 +8,8 @@ OUT = os.path.join(D, "out", "dec", "12月スケジュール_リール.mp4")
 W, H, FPS = 1080, 1920, 30
 BLACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "NotoSansCJK-Black.ttc")
 BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "NotoSansCJK-Bold.ttc")
-FRONT = cv2.CascadeClassifier(os.path.join(D, "models", "haar.xml"))
-PROF = cv2.CascadeClassifier(os.path.join(D, "models", "haar_profile.xml"))
+FRONT = cv2.CascadeClassifier(os.path.join(D, "models", "haar.xml")) if hasattr(cv2, "CascadeClassifier") else None  # 顔検出は使っていない（顔は手で指定した箱でモザイク）
+PROF = cv2.CascadeClassifier(os.path.join(D, "models", "haar_profile.xml")) if hasattr(cv2, "CascadeClassifier") else None
 
 # ---------- face hiding ----------
 def detect(img_rgb, min_px=14):
@@ -152,30 +152,49 @@ base = Photo(Image.open(os.path.join(C, "IMG_4049.JPG")), extra_boxes=[(440, 356
 
 YE = (513, 860, 440)
 SEGS = [
-    (2.6, photo_seg(clipA1, cap("12月の予定、もう決めた？", "社会人スポーツイベント 全10回予定", size=92))),
-    (3.0, cal_seg(clipA2, FULL, FULL, cap("12月のスポーツイベント", "初心者・1人参加 大歓迎"))),
-    (1.8, photo_seg(clipB1, cap("バドミントン", "12月は5回開催予定！", size=96))),
-    (3.4, cal_seg(clipB2, FULL, BAD, cap("バドミントン 5回", "目黒・まもり山・巣鴨 ＋12/29港区（仮）"))),
-    (1.8, photo_seg(gym, cap("バレーボール", "12/26(土) 中野で開催！", size=96))),
-    (3.0, cal_seg(gym, BAD, VOL, cap("バレーボール 1回", "中野区中部コミュニティプラザ"))),
-    (1.6, photo_seg(tt, cap("卓球", "12/6・12/19・12/27 大久保プラザ", size=96))),
-    (1.6, photo_seg(base, cap("野球", "12/30(水) 港区内で調整中", tag="仮・調整中", size=96))),
-    (3.2, cal_seg(base, VOL, TAK, cap("卓球 3回・野球 1回", "大久保プラザ ＋12/30港区（仮）"))),
-    (3.2, cal_seg(clipA1, TAK, YE, cap("年末も開催予定！", "12/29バド・12/30野球 会場は港区で調整中", tag="仮・調整中"))),
-    (3.2, cal_seg(clipA3, YE, FULL, cap("保存して予定に入れよう！", "@macachette_sports", tag="保存推奨"))),
+    (2.8, photo_seg(clipA1, cap("12月の予定、もう決めた？", "社会人スポーツイベント 全10回", size=92)), "12月の予定、もう決めた？社会人スポーツイベント、全10回です。"),
+    (3.2, cal_seg(clipA2, FULL, FULL, cap("12月のスポーツイベント", "初心者・1人参加 大歓迎")), "初心者も、1人参加も大歓迎。"),
+    (2.0, photo_seg(clipB1, cap("バドミントン", "12月は5回開催！", size=96)), "バドミントンは5回。"),
+    (3.6, cal_seg(clipB2, FULL, BAD, cap("バドミントン 5回", "目黒・まもり山・巣鴨・港区")), "目黒、まもり山、巣鴨、港区で開催します。"),
+    (2.0, photo_seg(gym, cap("バレーボール", "12/26(土) 中野で開催！", size=96)), "バレーボールは12月26日、中野。"),
+    (2.6, cal_seg(gym, BAD, VOL, cap("バレーボール 1回", "中野区中部コミュニティプラザ")), ""),
+    (2.0, photo_seg(tt, cap("卓球", "12/6・12/19・12/27 大久保プラザ", size=96)), "卓球は3回、大久保プラザ。"),
+    (2.0, photo_seg(base, cap("野球", "12/30(水) 麻布運動場", size=96)), "野球は12月30日、麻布運動場。"),
+    (3.0, cal_seg(base, VOL, TAK, cap("卓球 3回・野球 1回", "大久保プラザ・麻布運動場")), ""),
+    (3.4, cal_seg(clipA1, TAK, YE, cap("年末も開催！", "12/29 バド・12/30 野球")), "年末の29日と30日も開催します。"),
+    (3.4, cal_seg(clipA3, YE, FULL, cap("保存して予定に入れよう！", "参加費1,500円（当日 現金・PayPay）", tag="保存推奨")), "保存して、予定に入れてね。"),
+    (3.6, photo_seg(clipA1, cap("予約は公式LINEから", "プロフィールのリンクから1タップ", size=92)), "予約は、プロフィールのリンクから公式ラインへ。"),
 ]
 XF = 0.3
+# 11/30 加藤さん：最初に加藤さんの画像（表紙）・マカスポくんを入れる
+import sys as _s; _s.path.insert(0, D)
+from tools import mascot_overlay as MO
+_COV = Image.open(os.path.join(D, "out", "covers", "dec_cover.jpg")).convert("RGB")
+def cover_seg(t, d):
+    z = 1 + 0.03 * t; im = _COV.resize((int(W * z), int(H * z)), Image.LANCZOS)
+    return im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
+SEGS.insert(0, (1.8, cover_seg, "12月のスポーツイベント。"))
+MOTXT = [None, ("全10回だよ！", "top"), ("保存してね", "bottom"), ("バド5回！", "top"), ("目黒・まもり山・巣鴨・港区", "bottom"),
+         ("バレーは中野", "top"), None, ("卓球3回！", "top"), ("野球は麻布！", "top"), None, ("年末もやるよ", "bottom"), ("予定に入れてね", "bottom"), ("プロフィールから1タップ！", "top")]
 proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                          "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 last = None
-for i, (d, fn) in enumerate(SEGS):
+for i, (d, fn, _v) in enumerate(SEGS):
     for k in range(int(d * FPS)):
         t = k / FPS; fr = fn(t, d)
+        mo = MOTXT[i] if i < len(MOTXT) else None
+        if mo: fr = MO.draw(fr, t, mo[0], size=260, y=(560 if mo[1] == "top" else H - 70))
         if last is not None and t < XF:
             fr = Image.blend(last, fr, t / XF)
         proc.stdin.write(fr.tobytes())
         cur = fr
     last = cur
 proc.stdin.close(); proc.wait()
-print("done", OUT, sum(d for d, _ in SEGS))
+import sys; sys.path.insert(0, D)
+from tools.audio import add_voice_and_bgm, narrate
+lines, t0 = [], 0.0
+for d_, _, v in SEGS:
+    if v: lines.append((t0 + 0.25, v))
+    t0 += d_
+print("done", add_voice_and_bgm(OUT, lines, out=OUT.replace(".mp4", "_声BGM.mp4"), mood="pop_bright", bgm_level=0.22, speed=1.4), t0)

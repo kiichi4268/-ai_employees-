@@ -1,4 +1,4 @@
-"""12月カレンダー：11月カレンダー画像を元に日程を差し替え（12/29・12/30は仮）"""
+"""12月カレンダー：11月カレンダー画像を元に日程を差し替え（12/29 港区スポーツセンター・12/30 麻布運動場は 11/13・11/14 加藤さん確定）"""
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from make_1101 import brush, D
@@ -54,13 +54,15 @@ bad = [("12/5", "土", "19:00-22:00", "目黒区民センター", False),
        ("12/12", "土", "15:00-17:00", "まもり山テラス", False),
        ("12/13", "日", "18:00-21:00", "巣鴨体育館", False),
        ("12/24", "木", "18:00-21:00", "まもり山テラス", False),
-       ("12/29", "火", "13:00-15:00", "港区内の体育館", True)]
+       ("12/29", "火", "13:00-15:00", "港区スポーツセンター", False)]
 y = 596
 for i, (dt, wd, tm, vn, k) in enumerate(bad):
     xe = date_pill(34, y, dt, wd, GREEN)
     d.text((xe + 12, y + 20), tm, font=F(MED, 20), fill=INK, anchor="lm")
     pin(156, y + 48, GREEN, 20)
-    d.text((184, y + 58), vn, font=F(BLD, 19), fill=INK, anchor="lm")
+    fv = F(BLD, 19)
+    while d.textlength(vn, font=fv) > 152: fv = F(BLD, fv.size - 1)
+    d.text((184, y + 58), vn, font=fv, fill=INK, anchor="lm")
     if k: kari(34, y + 49, "仮")
     if i < len(bad) - 1: dotted(40, 330, y + 92, (140, 205, 120))
     y += 101
@@ -78,15 +80,16 @@ dotted(378, 650, y + 152, (245, 180, 120))
 d.rounded_rectangle((380, 770, 646, 950), 18, fill="white", outline=ORANGE, width=3)
 d.text((513, 800), "年末も開催！", font=F(BLK, 30), fill=ORANGE, anchor="mm")
 d.text((513, 846), "12/29 バドミントン", font=F(BLD, 21), fill=INK, anchor="mm")
-d.text((513, 878), "12/30 野球", font=F(BLD, 21), fill=INK, anchor="mm")
-d.text((513, 920), "港区で会場を調整中（仮）", font=F(BLD, 17), fill=(226, 60, 60), anchor="mm")
+d.text((513, 874), "港区スポーツセンター", font=F(BLD, 17), fill=INK, anchor="mm")
+d.text((513, 906), "12/30 野球", font=F(BLD, 21), fill=INK, anchor="mm")
+d.text((513, 932), "麻布運動場", font=F(BLD, 17), fill=INK, anchor="mm")
 
 # ---------- table tennis / baseball column ----------
 d.rectangle((692, 596, 1000, 1024), fill=(237, 248, 253))
 tt = [("12/6", "日", "12:20-15:20", "卓球＠大久保プラザ", "tt", False),
       ("12/19", "土", "12:20-15:20", "卓球＠大久保プラザ", "tt", False),
       ("12/27", "日", "12:20-15:20", "卓球＠大久保プラザ", "tt", False),
-      ("12/30", "水", "12:00-14:00", "野球＠港区内", "bb", True)]
+      ("12/30", "水", "12:00-14:00", "野球＠麻布運動場", "bb", False)]
 y = 606
 for i, (dt, wd, tm, vn, ic, k) in enumerate(tt):
     xe = date_pill(700, y, dt, wd, BLUE)
