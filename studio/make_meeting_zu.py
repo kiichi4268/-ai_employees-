@@ -19,7 +19,7 @@ def wrap(d, text, font, maxw):
     return lines + [cur] if cur else lines
 
 class Page:
-    def __init__(s): s.im = Image.new("RGB", (W, 12000), CREAM); s.d = ImageDraw.Draw(s.im); s.y = 0
+    def __init__(s): s.im = Image.new("RGB", (W, 60000), CREAM); s.d = ImageDraw.Draw(s.im); s.y = 0
     def box(s, xy, fill, outline=NAVY, r=24, w=4): s.d.rounded_rectangle(xy, r, fill=fill, outline=outline, width=w)
     def para(s, x, y, text, size, fill, maxw, bold=True, gap=10):
         f = F(BOLD if bold else BLACK, size)
@@ -58,8 +58,8 @@ def render(m, out):
         for ln in lines: d.text((130, yy), ln, font=f, fill=NAVY); yy += 44
         p.y += hh + 10
 
-    p.h("見られてから LINE まで（全部の段）")
-    fn = m["funnel"]
+    fn = m.get("funnel") or []
+    if fn: p.h("見られてから LINE まで（全部の段）")
     for i, st in enumerate(fn):
         bad = st.get("bad"); hh = 104
         p.box((40, p.y, W - 40, p.y + hh), RED if bad else WHITE, RED if bad else NAVY, 20, 4)
@@ -77,6 +77,15 @@ def render(m, out):
             for ln in lines: d.text((300, yy), ln, font=F(BOLD, 28), fill=GRAY); yy += 38
             p.y += gh
 
+    if m.get("linktap"): p.y = linktap(p, d, m)
+    cuts = [p.y]
+    for i, t in enumerate(m["themes"], 1):
+        cuts.append(p.y); theme(p, d, t, i)
+    p.y = rest(p, d, m)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    return save_split(p.im, p.y, cuts, out)
+
+def linktap(p, d, m):
     p.h("リンクタップを数える（Instagram・7日）")
     days = m["linktap"]["days"]; line = dict(m["linktap"].get("line", []))
     mx = max([v for _, v in days] + list(line.values()) + [1]); n = len(days)
@@ -93,8 +102,9 @@ def render(m, out):
     p.y = base + 70
     for s in m["linktap"]["notes"]:
         p.y = p.para(60, p.y, "・" + s, 30, NAVY, W - 120) + 4
+    return p.y
 
-    for i, t in enumerate(m["themes"], 1):
+def theme(p, d, t, i):
         p.h(t["title"], f"{i}")
         if t.get("data"): p.y = p.para(60, p.y, "数字：" + t["data"], 28, GRAY, W - 120) + 8
         KIND = {"意見": TEAL, "反論": RED, "質問": (230, 140, 30), "答え": (60, 120, 200), "返し": (60, 120, 200), "まとめ": NAVY}
@@ -109,14 +119,25 @@ def render(m, out):
             yy = p.y + (hh - len(lines) * 40) / 2
             for ln in lines: d.text((340, yy), ln, font=f, fill=NAVY); yy += 40
             p.y += hh + 10
-        dec = t["decision"] + (f"（担当：{t['owner']}・{t['due']}）" if t.get("owner") else "")
+        if t.get("all"):
+            # 33人全員の一言（11/30 社長：1テーマごとに全員が必ず1回発言）
+            f = F(BOLD, 23); cw = (W - 100) // 2
+            for k in range(0, len(t["all"]), 2):
+                pair = t["all"][k:k + 2]; ls = [wrap(d, x, f, cw - 20) for x in pair]; hh = 12 + max(len(l) for l in ls) * 31
+                for j, l in enumerate(ls):
+                    x0 = 40 + j * (cw + 20); p.box((x0, p.y, x0 + cw, p.y + hh), WHITE, (200, 205, 215), 12, 2)
+                    yy = p.y + 6
+                    for ln in l: d.text((x0 + 12, yy), ln, font=f, fill=NAVY); yy += 31
+                p.y += hh + 6
+        dec = t.get("landing") or t["decision"] + (f"（担当：{t['owner']}・{t['due']}）" if t.get("owner") else "")
         f = F(BLACK, 32); lines = wrap(d, dec, f, W - 170); hh = 66 + len(lines) * 44
         p.box((40, p.y, W - 40, p.y + hh), YEL, NAVY, 20, 5)
-        d.text((66, p.y + 14), "決定", font=F(BLACK, 28), fill=RED)
+        d.text((66, p.y + 14), "【着地】" if t.get("landing") else "決定", font=F(BLACK, 28), fill=RED)
         yy = p.y + 54
         for ln in lines: d.text((66, yy), ln, font=f, fill=NAVY); yy += 44
         p.y += hh + 6
 
+def rest(p, d, m):
     p.h("Instagram 以外の SNS・アプリ")
     for name, acc, num, state, nxt in m["sns"]:
         col = {"good": GREEN, "bad": RED}.get(state, GRAY)
@@ -145,11 +166,25 @@ def render(m, out):
     p.h("確かめ方 ／ 前の晩の答え合わせ")
     p.y = p.para(60, p.y, "確かめ方：" + m["check"], 29, GREEN, W - 120) + 8
     p.y = p.para(60, p.y, "答え合わせ：" + m["review"], 29, GRAY, W - 120) + 30
-    os.makedirs(os.path.dirname(out), exist_ok=True); p.im.crop((0, 0, W, p.y)).save(out); return out
+    return p.y
+
+def save_split(im, end, cuts, out, lim=7400):
+    """SendUserFile は 8,000px を超えると縮むので、テーマの切れ目で 7,400px 以下に分けて保存する。"""
+    marks = sorted(set(cuts[1:])) + [end]; outs = []; top = 0; last = 0
+    for c in marks:
+        if c - top > lim and last > top: outs.append((top, last)); top = last
+        last = c
+    outs.append((top, end))
+    if len(outs) == 1:
+        im.crop((0, 0, W, end)).save(out); return out
+    names = []
+    for k, (a, b) in enumerate(outs, 1):
+        n = out.replace(".png", f"_{k}of{len(outs)}.png"); im.crop((0, a, W, b)).save(n); names.append(n)
+    return "\n".join(names)
 
 def spoke(m):
     """11/30 加藤さん「33人全員が毎回参加・最低1回は発言」。発言者の番号（"27 数値分析"→27）を集め、話していない人を返す。"""
-    who = [t[0] for th in m["themes"] for t in th["talk"]] + [v[0] for v in m.get("voices", [])]
+    who = [t[0] for th in m["themes"] for t in th["talk"]] + [v[0] for v in m.get("voices", [])] + [a for th in m["themes"] for a in th.get("all", [])]
     nums = {int(w.split()[0]) for w in who if w.split()[0].isdigit()}
     return [n for n in range(1, 34) if n not in nums]
 
