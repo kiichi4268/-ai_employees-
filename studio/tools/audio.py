@@ -190,7 +190,10 @@ def music_for(tm, day):
     # 11/26 加藤さん「曲をもっと増やそう」（K11）：時間帯ごとに候補を持ち、日替わりで回す（同じ曲が続かない）。曲が増えたら候補に足す
     # 11/27 加藤さん「曲は無料の方法で」：bgm()（その場で作曲・無料・権利はこちら）で作った bgm_* を候補に足す
     ROT = {"08": ["acoustic_morning", "pop_bright", "bgm_fresh_a"], "15": ["acoustic_morning", "lofi_evening", "bgm_gentle_a"],
-           "19": ["lofi_evening", "citypop_night", "bgm_lofi_a"], "else": ["pop_bright", "citypop_night", "acoustic_morning", "bgm_happy_a", "bgm_happy_b", "bgm_indie_a"]}
+           "19": ["lofi_evening", "citypop_night", "bgm_lofi_a"],
+           # 12/1 社長「本数はそのまま・24時間で振り分け」：17:00・20:00・22:00 の枠
+           "17": ["acoustic_morning", "lofi_evening", "bgm_gentle_a"], "20": ["citypop_night", "lofi_evening", "bgm_lofi_a"],
+           "22": ["lofi_evening", "bgm_lofi_a", "citypop_night"], "else": ["pop_bright", "citypop_night", "acoustic_morning", "bgm_happy_a", "bgm_happy_b", "bgm_indie_a"]}
     cand = ROT.get(tm[:2], ROT["else"])
     name = cand[int(day) % len(cand)]
     return name, (int(day) * 7) % 40
