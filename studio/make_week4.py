@@ -93,6 +93,7 @@ DAILY = {
 }
 # 11/25 の夜から：新しい並べ方（上の札と矢印なし・見出し＋1行＋値段の3つまで）と K7（QR は 8:00・19:00 だけ。ほかの③は質問の答えか次の開催）
 QR_SLOTS = ("0800", "1900")
+# 12/2 から：追加の3枠は 17:00・20:00・22:00（12/1 社長「本数はそのまま、24時間の中で振り分け」・フォロワーが一番見ている夜に寄せる）。QR は 20:00 だけ
 def FB3(key, lines, line, mark=None, seed=1):
     return (full_bleed, dict(key=key, kicker=None, lines=lines, chips=[line, FEE], mark=mark, seed=seed, brand=False))
 DAILY["1126"] = {
