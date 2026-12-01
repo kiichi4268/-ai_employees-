@@ -1,0 +1,254 @@
+<title>マカシェット運用の全体図</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 体育館のスコアボード風。濃紺の帯＝見出し、コートの線（ティール）で区切り、黄色はゴールの数字だけ */
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --ink:#142a5c; --muted:#5b6b86; --line:#d6dee8;
+  --teal:#18a0b2; --yel:#ffec1e; --band:#142a5c; --bandink:#ffffff;
+  --good:#06a055; --warn:#d98a12; --bad:#d93c3c; --soft:#e6f4f6;
+  --display:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1428; --panel:#132042; --ink:#e8eefb; --muted:#9fb0d0; --line:#26365f;
+  --teal:#3cc4d6; --yel:#ffe94d; --band:#0a1022; --bandink:#ffffff;
+  --good:#3ccf86; --warn:#f0a83a; --bad:#ff6b6b; --soft:#16324a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1428; --panel:#132042; --ink:#e8eefb; --muted:#9fb0d0; --line:#26365f;
+  --teal:#3cc4d6; --yel:#ffe94d; --band:#0a1022; --bandink:#ffffff;
+  --good:#3ccf86; --warn:#f0a83a; --bad:#ff6b6b; --soft:#16324a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header.hero{background:var(--band);color:var(--bandink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:1.8rem}
+.hero .wrap{padding-block:0}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:.02em;text-wrap:balance}
+.hero p{margin:.4rem 0 0;color:#cfe0ff}
+.goal{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.1rem}
+.goal span{background:var(--yel);color:#142a5c;font-weight:700;padding:.25rem .7rem;border-radius:6px;font-size:14px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:.25rem .7rem;border-radius:999px;font-size:13px;font-weight:700}
+nav.toc a:focus-visible,nav.toc a:hover{border-color:var(--teal);outline:none}
+section{margin-top:34px}
+h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px;text-wrap:balance}
+h2 .n{background:var(--teal);color:#fff;font-family:var(--body);font-weight:700;font-size:13px;border-radius:6px;padding:.1rem .5rem}
+.lead{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.flow{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step b{background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step div{padding:10px 14px;min-width:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th{background:var(--band);color:var(--bandink);text-align:left;padding:8px 10px;font-weight:700;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--soft)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:.05rem .55rem;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--good)}.wait{color:var(--warn)}.ng{color:var(--bad)}.off{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h3{margin:0 0 8px;font-size:15px}
+.dept{margin-bottom:10px}
+.emp{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar i.lv2{background:var(--good)}.bar i.lv3{background:var(--warn)}
+.emp span:last-child{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.big{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi .from{color:var(--muted);font-size:13px}
+.kpi .arrow{color:var(--teal);font-weight:700}
+.fc{display:grid;gap:10px}
+.fcrow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.fcbar{position:relative;height:26px;background:var(--line);border-radius:6px}
+.fcbar .now{position:absolute;left:0;top:0;bottom:0;background:var(--muted);opacity:.45;border-radius:6px}
+.fcbar .to{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:6px;opacity:.9}
+.fcbar span{position:absolute;right:8px;top:3px;font-weight:700;font-variant-numeric:tabular-nums}
+ul.list{margin:0;padding-left:1.2em}
+ul.list li{margin:4px 0}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+@media (max-width:560px){.emp{grid-template-columns:110px minmax(0,1fr) 52px}.fcrow{grid-template-columns:1fr}.step{grid-template-columns:84px minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.bar i,.fcbar .to{transition:width .6s ease}}
+</style>
+
+<header class="hero"><div class="wrap">
+  <h1>マカシェット運用の全体図</h1>
+  <p>2026年12月2日時点。アカウント1・2の全部の媒体、33人のAI社員とレベル、12月末の予測、ここまでに決めたこと。</p>
+  <div class="goal"><span>各媒体 月10万円</span><span>星1 LV100＝月30万円</span><span>星2 LV100＝月60万円</span><span>1本ごと閲覧100以上</span></div>
+</div></header>
+
+<nav class="toc" aria-label="目次"><div class="wrap">
+  <a href="#flow">流れ</a><a href="#media">全媒体</a><a href="#time">時間割</a><a href="#levels">レベル</a><a href="#exp">EXPの配点</a><a href="#forecast">12月末の予測</a><a href="#rules">決めたこと</a><a href="#asks">社長へのお願い</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="flow">
+  <h2><span class="n">1</span>毎日まわる1周</h2>
+  <p class="lead">材料が入ってから、次の日の改善まで。毎晩23:55 の会議で1周を閉じます。</p>
+  <div class="flow">
+    <div class="step"><b>材料</b><div>Drive の投入口（写真・動画）、知識ドキュメント「知識_ここに貼るだけ」、Muse の見本、Instagram の数字（毎晩23:50 に保存）</div></div>
+    <div class="step"><b>企画</b><div>33人の会議（毎晩23:55）。1テーマずつ全員が発言し、全員が合意したら次へ。各テーマの【着地】に収益へのつながりを1行</div></div>
+    <div class="step"><b>制作</b><div>Claude Code：ストーリー（毎晩）、リール・カルーセル（月・水21:00）、8時と12時の分（金21:30）。動画は声と自作曲つき</div></div>
+    <div class="step"><b>確かめ</b><div>品質チェック100点、顔のモザイク、日時・会場・参加費1,500円（画像内）、30 監督</div></div>
+    <div class="step"><b>投稿</b><div>PR → Merge（push は朝8:00 と夜の制作の回だけ）→ GitHub Actions が毎時5分に自動投稿</div></div>
+    <div class="step"><b>数字</b><div>シート「Instagram日次結果」に毎日。いいね・保存・フォロワー・LINE で EXP も足す</div></div>
+    <div class="step"><b>改善</b><div>会議で次の1つを決め、翌日の投稿に入れる。会議とレベルの図解を社長へ送る</div></div>
+  </div>
+</section>
+
+<section id="media">
+  <h2><span class="n">2</span>アカウント1・2と全部の媒体</h2>
+  <p class="lead">アカウント1＝食事・AI、アカウント2＝スポーツ。CTA は1つ（スポーツは公式LINE）。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>媒体</th><th>アカウント</th><th>担当</th><th>状態</th><th>今</th><th>次の一手</th></tr></thead>
+    <tbody>
+      <tr><td>Instagram</td><td>2 @macachette_sports</td><td>Claude Code</td><td><span class="pill ok">動いている</span></td><td>フォロワー299。リール140・160、カルーセル108。ストーリー約14</td><td>17・20・22時に変更、返信欄の誘い、表紙の型</td></tr>
+      <tr><td>Instagram</td><td>1 @kkbirthday0129</td><td>Muse 1</td><td><span class="pill ok">再開</span></td><td>投稿リスト済み。12/2 12:30 カレー1本目</td><td>共同投稿でアカウント2と連携</td></tr>
+      <tr><td>公式LINE（スポーツ）</td><td>2</td><td>社長</td><td><span class="pill ok">動いている</span></td><td>47人。経路のURL 17件</td><td>経路ごとの人数を日曜に</td></tr>
+      <tr><td>YouTube Shorts</td><td>2</td><td>Muse 2</td><td><span class="pill ok">伸びた</span></td><td>1本 202再生が一番</td><td>リールの使い回し、「昨日は〜」の題</td></tr>
+      <tr><td>TikTok</td><td>2</td><td>Muse 2</td><td><span class="pill wait">弱い</span></td><td>0〜72再生、遅れあり</td><td>時刻どおり。12/13 に続けるか判断</td></tr>
+      <tr><td>note</td><td>1（AI）・2（メイン）</td><td>Muse 1・2</td><td><span class="pill wait">あと一歩</span></td><td>有料1本目の下書き完成</td><td>社長の本人情報登録 → 公開</td></tr>
+      <tr><td>クラウドワークス／ココナラ</td><td>1</td><td>Muse 1</td><td><span class="pill wait">あと一歩</span></td><td>提案文5本。ログイン未確認</td><td>社長のログイン確認 → 毎日1本提案</td></tr>
+      <tr><td>LINE スタンプ</td><td>2</td><td>Muse 2・社長</td><td><span class="pill wait">準備中</span></td><td>申請文済み、絵8個</td><td>静止画16個（12/6）→ 申請。動く8個は次</td></tr>
+      <tr><td>イベントアプリ</td><td>2</td><td>Muse 2</td><td><span class="pill ng">直す</span></td><td>閲覧78、日程の誤表示</td><td>12/3 までに直す</td></tr>
+      <tr><td>X・Threads・Facebook・Pinterest</td><td>1・2</td><td>Muse</td><td><span class="pill off">ログイン待ち</span></td><td>―</td><td>ログインできたら投稿リストへ</td></tr>
+      <tr><td>HP・WordPress・Googleビジネス</td><td>―</td><td>―</td><td><span class="pill off">触らない</span></td><td>設計だけ</td><td>―</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="time">
+  <h2><span class="n">3</span>毎日・毎週の時間割</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>いつ</th><th>誰が</th><th>何をする</th></tr></thead>
+    <tbody>
+      <tr><td>8:00</td><td>Claude Code</td><td>数字をシートへ、知識ドキュメントを読む、push・PR・Merge、今日の社長タスク</td></tr>
+      <tr><td>8・12・17・20・22時</td><td>GitHub Actions</td><td>ストーリーを3本ずつ自動投稿（1日15本。17・20・22時は12/2から）</td></tr>
+      <tr><td>12:30ごろ</td><td>Muse 1・2</td><td>Instagram 以外の投稿</td></tr>
+      <tr><td>22:30</td><td>Muse 1・2</td><td>他の媒体の速報</td></tr>
+      <tr><td>23:50</td><td>GitHub Actions</td><td>Instagram の数字を保存</td></tr>
+      <tr><td>23:55</td><td>Claude Code＋33人</td><td>会議（全テーマ）、明日のストーリー、EXP、図解を送る</td></tr>
+      <tr><td>月・水 21:00</td><td>Claude Code</td><td>リール・カルーセル（週3＋2、最低2＋2）</td></tr>
+      <tr><td>金 21:30</td><td>Claude Code</td><td>翌週の8:00・12:00 のストーリー</td></tr>
+      <tr><td>日 18:30／21:00</td><td>Muse／Claude Code</td><td>他SNSの週の数字／週の会議とこの全体図</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="levels">
+  <h2><span class="n">4</span>33人・7部署のレベル（12/1 夜）</h2>
+  <p class="lead">星1は100 EXP ごとに LV が1つ上がる。LV100 の次は星2 の LV1（1LV＝200 EXP）。上限はない。</p>
+  <div class="legend"><span><i style="background:var(--teal)"></i>LV1</span><span><i style="background:var(--good)"></i>LV2</span><span><i style="background:var(--warn)"></i>LV3</span><span>バーの長さ＝EXP（220で最大）</span></div>
+  <div class="grid2" id="depts"></div>
+</section>
+
+<section id="exp">
+  <h2><span class="n">5</span>EXP の配点（12/2 社長）</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>どんな時</th><th>誰に</th><th>点</th></tr></thead>
+    <tbody>
+      <tr><td>毎日の仕事（した時に）</td><td>した人</td><td>+10</td></tr>
+      <tr><td>会議で発言</td><td>発言した人</td><td>+10</td></tr>
+      <tr><td>提案が採用された</td><td>提案した人</td><td>+20</td></tr>
+      <tr><td>前の日より閲覧・保存が伸びた投稿</td><td>関わった全員</td><td>+40</td></tr>
+      <tr><td>いいね／コメント／保存／シェアが付いた投稿</td><td>関わった全員</td><td>各 +10</td></tr>
+      <tr><td>閲覧100を超えたストーリー1本</td><td>関わった全員</td><td>+20</td></tr>
+      <tr><td>フォロワー1人ごと</td><td>33人全員</td><td>+5</td></tr>
+      <tr><td>公式LINE の友だち1人ごと</td><td>33人全員</td><td>+10</td></tr>
+      <tr><td>収益1件</td><td>33人全員</td><td>+50</td></tr>
+      <tr><td>週の本数（リール3＋カルーセル2）を守った週</td><td>33人全員</td><td>+30</td></tr>
+      <tr><td>同じ失敗をくり返した</td><td>した人</td><td>−40</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="forecast">
+  <h2><span class="n">6</span>12月末（12/31）の予測</h2>
+  <p class="lead">今の伸び方からの見込みです。外れることもあります。灰色＝今、ティール＝12月末。</p>
+  <div class="kpis">
+    <div class="card kpi"><div class="from">AI社員の平均EXP</div><div class="big">約2,400</div><div class="note">今 約105 → <span class="arrow">LV24前後</span>（LV13〜36）</div></div>
+    <div class="card kpi"><div class="from">LV1 の人数</div><div class="big">0人</div><div class="note">今 21人 → 12/2〜3 に0人</div></div>
+    <div class="card kpi"><div class="from">星1 LV100（月30万の目印）</div><div class="big">4月ごろ</div><div class="note">1日 約+70 EXP のペース</div></div>
+    <div class="card kpi"><div class="from">収益（イベント抜き）</div><div class="big">数千円〜4万円</div><div class="note">note 公開とクラウドワークス1件しだい</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="fc" id="fc"></div>
+  <p class="note" style="margin:10px 0 0">ストーリー1本の閲覧100は、12月中は届かない見込みです。リールでフォロワーを増やすのが近道です。</p></div>
+</section>
+
+<section id="rules">
+  <h2><span class="n">7</span>ここまでに決めたこと</h2>
+  <div class="grid2">
+    <div class="card"><h3>目的とお金</h3><ul class="list">
+      <li>各媒体で月10万円ずつ。イベントの収益は数えない</li>
+      <li>星1 LV100＝月30万円、星2 LV100＝月60万円</li>
+      <li>会議の全テーマを収益に近づける</li>
+      <li>12月＝1件目の受注、1月＝月3万円</li></ul></div>
+    <div class="card"><h3>投稿の中身</h3><ul class="list">
+      <li>顔は必ず隠す（写真は顔だけモザイク、動画は全体を強くぼかす）</li>
+      <li>参加費1,500円を画像内に。見ていない事は書かない</li>
+      <li>CTA は公式LINE 1つ。初心者7割・経験者3割くらい</li>
+      <li>表紙＝問いかけ1行＋数字＋マカスポくん</li>
+      <li>AI っぽさを消す（1枚に1か所だけ手書き風）</li></ul></div>
+    <div class="card"><h3>本数と時刻</h3><ul class="list">
+      <li>ストーリー1日15本（8・12・17・20・22時に3本ずつ）</li>
+      <li>リール週3＋カルーセル週2（最低2＋2）</li>
+      <li>目標：1本ごとに閲覧100以上</li>
+      <li>リンクタップは判断に使わない（記録は続ける）</li></ul></div>
+    <div class="card"><h3>音楽</h3><ul class="list">
+      <li>自動の動画は自作曲だけ。市販の曲は入れない</li>
+      <li>社長の40曲は雰囲気の見本（好きな所・速さ）</li>
+      <li>手動の曲付けはしない</li>
+      <li>明るい曲を12/4、跳ねるリズムを12/6 に足す</li></ul></div>
+    <div class="card"><h3>会議</h3><ul class="list">
+      <li>毎晩23:55。33人全員が各テーマで発言</li>
+      <li>決める人＝33人全員（導くのは30 監督）</li>
+      <li>各テーマに【着地】、終わらない物は翌日へ</li>
+      <li>中身は図解で送る。日曜はこの全体図も</li></ul></div>
+    <div class="card"><h3>仕組み</h3><ul class="list">
+      <li>push は朝8:00 と夜の制作の回だけ（1日2回まで）</li>
+      <li>知識ドキュメントとフォルダを毎日8:00・23:55 に全部読み、取り込んだら消す</li>
+      <li>AI 画像の指示文は Claude Code（実写が先）</li>
+      <li>LINE スタンプは16個以上、動く物も。申請は社長か Muse</li>
+      <li>共同投稿者 @kkbirthday0129 は相手側で承認</li>
+      <li>HP・WordPress・Googleビジネスは触らない。ログインは全部社長</li></ul></div>
+  </div>
+</section>
+
+<section id="asks">
+  <h2><span class="n">8</span>社長にお願いしている事</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>何を</th><th>いつまで</th><th>これで動く物</th></tr></thead>
+    <tbody>
+      <tr><td>note の本人情報を登録</td><td>12/6</td><td>有料記事1本目の公開（収益1件目）</td></tr>
+      <tr><td>クラウドワークスにログインできるか確かめ、Muse 1 に伝える</td><td>12/4</td><td>毎日1本の提案</td></tr>
+      <tr><td>開催の日の写真6枚＋10秒動画</td><td>12/5・12/6</td><td>12/7 のレポート</td></tr>
+      <tr><td>LINE スタンプの値段・販売地域・同意</td><td>絵ができたら</td><td>スタンプの申請</td></tr>
+      <tr><td>鍵の作業（META・cron-job・LINE）</td><td>12/5 から最後に</td><td>自動投稿の安定</td></tr>
+    </tbody>
+  </table></div>
+  <footer>出どころ：シート「大元の配信先」、data/insights（Instagram の数字）、Muse 1 の進み具合（12/1）、会議の記録（kousei/25）。予測は見込みで、確かな数字ではありません。</footer>
+</section>
+
+</main>
+
+<script>
+const EMP=[[1,"市場調査","リサーチ・分析",70],[2,"競合調査","リサーチ・分析",75],[3,"投稿収集","リサーチ・分析",70],[4,"トレンド調査","リサーチ・分析",75],[5,"視聴者分析","リサーチ・分析",75],[6,"企画立案","企画・設計",105],[7,"テーマ選定","企画・設計",80],[8,"構成設計","企画・設計",75],[9,"CTA・導線設計","企画・設計",140],[10,"フック作成","制作・ライティング",150],[11,"台本作成","制作・ライティング",85],[12,"タイトル作成","制作・ライティング",85],[13,"キャプション作成","制作・ライティング",100],[14,"台本レビュー","品質・校正",75],[15,"事実確認","品質・校正",135],[16,"表現チェック","品質・校正",85],[17,"品質確認","品質・校正",135],[18,"素材収集","ビジュアル・動画制作",90],[19,"画像生成","ビジュアル・動画制作",130],[20,"図解作成","ビジュアル・動画制作",90],[21,"字幕作成","ビジュアル・動画制作",85],[22,"動画編集","ビジュアル・動画制作",120],[23,"音声調整","ビジュアル・動画制作",90],[33,"音楽制作","ビジュアル・動画制作",170],[24,"投稿管理","運用・分析・改善",80],[25,"進行管理","運用・分析・改善",85],[26,"コメント分析","運用・分析・改善",95],[27,"数値分析","運用・分析・改善",110],[28,"改善提案","運用・分析・改善",80],[29,"管理数値","管理・監督",85],[30,"監督","管理・監督",220],[31,"逆張り発想","管理・監督",105],[32,"投稿保守","管理・監督",95]];
+const host=document.getElementById("depts"),groups={};
+EMP.forEach(e=>{(groups[e[2]]=groups[e[2]]||[]).push(e)});
+for(const [name,list] of Object.entries(groups)){
+  const avg=Math.round(list.reduce((s,e)=>s+e[3],0)/list.length);
+  const c=document.createElement("div");c.className="card dept";
+  c.innerHTML=`<h3>${name}<span class="note">　平均 ${avg} EXP</span></h3>`+list.map(e=>{const lv=Math.floor(e[3]/100)+1;return `<div class="emp"><span>${e[0]} ${e[1]}</span><span class="bar"><i class="lv${lv}" style="width:${Math.round(e[3]/220*100)}%"></i></span><span>LV${lv}・${e[3]}</span></div>`}).join("");
+  host.appendChild(c);
+}
+const FC=[["フォロワー",299,330,"人",400],["公式LINE",47,58,"人",80],["ストーリー1本の閲覧",14,25,"",100],["リール1本の閲覧",150,160,"",200]];
+const fc=document.getElementById("fc");
+FC.forEach(([l,n,t,u,mx])=>{const r=document.createElement("div");r.className="fcrow";
+  r.innerHTML=`<div>${l}<div class="note">今 ${n}${u} → 12月末 ${t}${u}${l.includes("ストーリー")?"（目標100）":""}</div></div><div class="fcbar"><div class="to" style="width:${t/mx*100}%"></div><div class="now" style="width:${n/mx*100}%"></div><span>${t}${u}</span></div>`;fc.appendChild(r)});
+</script>
