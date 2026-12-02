@@ -27,10 +27,10 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 4.977 **EXP の配点（12/2 社長・GROWTH.md 1.4）**：仕事 +10・発言 +10・採用 +20 はその回に。23:55 に media.csv・account_daily.csv を前の日と比べ、伸びた投稿の関係者 +40、いいねが増えた投稿・コメントが増えた投稿の関係者 +10 ずつ、フォロワー1人増えるごとに全員 +5。保存・シェアが付いた投稿の関係者 +10、LINE 友だち1人ごとに全員 +10（line_daily.csv）、収益1件で全員 +50、閲覧100超えのストーリー1本ごとに関係者 +20（GROWTH.md 1.4）。
 4.978 **ストーリーの追加3枠は 17:00・20:00・22:00（12/2 から・12/1 社長）**：DAILY のキーは "1700"・"2000"・"2200"。17:00＝仕事終わり前（今日・明日の開催）／20:00＝次の開催＋公式LINE（QR）／22:00＝寝る前（安心材料・保存したくなる話）。
 4.9782 **31 逆張り発想（12/3 社長・監督と同じ重さ）**：会議の各テーマで 31 の反論・別の角度を必ず入れ、【着地】に「31 の案：採用／採らない理由」を1行。明日のストーリーも 31 が「AI っぽい・ありきたり」を1つ見つけて直す（EXP_NOTE に書く）。
-4.9781 **連絡帳（12/3 社長・kousei/28）**：回の最初に Obsidian 00_Inbox の「連絡帳_Muse1→ClaudeCode」「連絡帳_Muse2→ClaudeCode」を読み、答え・指示は「連絡帳_ClaudeCode→Muse1／2」の一番上に足す（update_file）。済んだ行に「済」。
+4.9781 **連絡帳（12/3 社長・kousei/28）**：回の最初に Obsidian 00_Inbox の「連絡帳_Muse1→ClaudeCode」「連絡帳_Muse2→ClaudeCode」を読み、答え・指示は「連絡帳_ClaudeCode→Muse1／2」の一番上に足す（中身は書き換えられないので、古い連絡帳を trash_file → 同じ名前で create_file。ID は kousei/28 を直す）。済んだ行に「済」。
 4.9783 **会議の報告は Artifact（12/2 社長）**：content/meeting/会議_日付.json（themes：title・data・talk・all（33人）・landing・money・material／asks）→ `python3 studio/make_meeting_html.py 会議json レベルjson` → docs/artifacts/meeting.html を Artifact で publish（同じ URL：https://claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs ）。チャットはリンクと数行だけ。
 4.9784 **Obsidian の Muse の調べ物も使う（12/2 社長）**：会議の各テーマ・明日の投稿の題材ごとに、00_Inbox の Muse_知識_* と「ドキュメントから移した調べ物」を search_files（fullText）で探し、合う所だけ読んで使う。使った物は会議の図解に「材料」として1行。
-4.9785 **Obsidian のハブ（12/2 社長「グラフビューで全部つなげて」）**：保管庫の一番上の「00_全部つなぐ_ハブ.md」（Drive 1ybLpf43o5zlou65rV5Dpb2TK5YGO7HQS）に、新しく入ったノートを [[名前]] で毎晩足す（update_file）。
+4.9785 **Obsidian のハブ（12/2 社長「グラフビューで全部つなげて」）**：保管庫の一番上の「00_全部つなぐ_ハブ.md」（Drive 1vcIAchV6IPnGE8Wha0GAUle3VcmrIs2y）に、新しく入ったノートを [[名前]] で毎晩足す（update_file）。
 4.979 **知識の一気読み（11/30 加藤さん）**：Obsidian `00_Inbox/知識_入れるだけ`（1XMy7HmRzur-sxfsUcqhyOMAS7HhXk-dX）で前の回より後に入った物を全部読み、必要な物だけ KNOWLEDGE.md に3行で要約、ai_employees/knowledge_読んだ物.md に1行。読み終わった物は消す（できなければ「読み済み（消せなかった物）」へ。KNOWLEDGE.md の入れ方）。8:00 の回も同じ。
 4.98 **写真の仕分け・2アカウント集計（11/28 加藤さん）**：回の最初に投入口2つを名前だけで一覧し、新しい物を ai_employees/photos/台帳.md へ（kousei/08）。受け取り箱を読んで振り分け、AI_共通_今日の1枚（Google ドキュメント 18w45quT1Vl9IwDZQG2yk77Z6iqwqaTYQc0XHdEK-EEo・update_doc で書き直す）を書き直す（kousei/17）。会議は kousei/13 の表（1と2・一番落ちた段）と3つの問いの1つ目まで。
 5. 大きな改善案は日曜に回す（加藤さんの声かけは除く）。報告は2〜3行（今週の進み具合を含める）。夜中に push はしない。
