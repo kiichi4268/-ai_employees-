@@ -26,6 +26,7 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 4.97 **収益タスク（11/25 加藤さん）**：ai_employees/income/03_毎日の収益タスク.md の今日の行（23:55 の回）を1つ実行し、状態を済にする。報告に1行。
 4.977 **EXP の配点（12/2 社長・GROWTH.md 1.4）**：仕事 +10・発言 +10・採用 +20 はその回に。23:55 に media.csv・account_daily.csv を前の日と比べ、伸びた投稿の関係者 +40、いいねが増えた投稿・コメントが増えた投稿の関係者 +10 ずつ、フォロワー1人増えるごとに全員 +5。保存・シェアが付いた投稿の関係者 +10、LINE 友だち1人ごとに全員 +10（line_daily.csv）、収益1件で全員 +50、閲覧100超えのストーリー1本ごとに関係者 +20（GROWTH.md 1.4）。
 4.978 **ストーリーの追加3枠は 17:00・20:00・22:00（12/2 から・12/1 社長）**：DAILY のキーは "1700"・"2000"・"2200"。17:00＝仕事終わり前（今日・明日の開催）／20:00＝次の開催＋公式LINE（QR）／22:00＝寝る前（安心材料・保存したくなる話）。
+4.9783 **会議の報告は Artifact（12/2 社長）**：content/meeting/会議_日付.json（themes：title・data・talk・all（33人）・landing・money・material／asks）→ `python3 studio/make_meeting_html.py 会議json レベルjson` → docs/artifacts/meeting.html を Artifact で publish（同じ URL：https://claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs ）。チャットはリンクと数行だけ。
 4.9784 **Obsidian の Muse の調べ物も使う（12/2 社長）**：会議の各テーマ・明日の投稿の題材ごとに、00_Inbox の Muse_知識_* と「ドキュメントから移した調べ物」を search_files（fullText）で探し、合う所だけ読んで使う。使った物は会議の図解に「材料」として1行。
 4.9785 **Obsidian のハブ（12/2 社長「グラフビューで全部つなげて」）**：保管庫の一番上の「00_全部つなぐ_ハブ.md」（Drive 1ybLpf43o5zlou65rV5Dpb2TK5YGO7HQS）に、新しく入ったノートを [[名前]] で毎晩足す（update_file）。
 4.979 **知識の一気読み（11/30 加藤さん）**：Obsidian `00_Inbox/知識_入れるだけ`（1XMy7HmRzur-sxfsUcqhyOMAS7HhXk-dX）で前の回より後に入った物を全部読み、必要な物だけ KNOWLEDGE.md に3行で要約、ai_employees/knowledge_読んだ物.md に1行。読み終わった物は消す（できなければ「読み済み（消せなかった物）」へ。KNOWLEDGE.md の入れ方）。8:00 の回も同じ。
