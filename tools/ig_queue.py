@@ -100,6 +100,12 @@ def validate(posts):
                 errors.append(f"{where}: cover（表紙）は reel だけ")
             elif not (MEDIA / p["cover"]).exists() or Path(p["cover"]).suffix.lower() not in IMAGE_EXT:
                 errors.append(f"{where}: cover は content/instagram/media の JPG")
+        if p.get("collaborators") is not None:
+            cl = p["collaborators"]
+            if p["type"] not in ("carousel", "reel", "feed"):
+                errors.append(f"{where}: collaborators（共同投稿者）は carousel・reel・feed だけ")
+            elif not isinstance(cl, list) or not 1 <= len(cl) <= 3 or not all(isinstance(x, str) and x.replace("_", "").replace(".", "").isalnum() for x in cl):
+                errors.append(f"{where}: collaborators は ID（@ なし）の配列で1〜3人")
     return errors
 
 
@@ -141,6 +147,17 @@ def container(params, path=None):
 container.poll_sec = 10
 
 
+def with_collab(params, p, path=None):
+    """共同投稿者（12/1 社長・@kkbirthday0129 と連携）。付けて失敗したら、外してもう一度作る（投稿は止めない）。"""
+    if not p.get("collaborators"):
+        return container(params, path)
+    try:
+        return container(dict(params, collaborators=json.dumps(p["collaborators"])), path)
+    except q.ApiError as e:
+        print(f"  ! 共同投稿者を付けられなかったので外して投稿します（{e}）")
+        return container(params, path)
+
+
 def publish(p):
     token, ig = q.need("INSTAGRAM_ACCESS_TOKEN"), q.need("INSTAGRAM_USER_ID")
     paths = [MEDIA / name for name in p["media"]]
@@ -148,16 +165,16 @@ def publish(p):
     if p["type"] == "carousel":
         children = [container({"is_carousel_item": "true"} | ({"media_type": "VIDEO"} if kind(x.name) == "video" else {}), x)
                     for x in paths]
-        cid = container({"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})
+        cid = with_collab({"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption}, p)
     elif p["type"] == "reel":
         params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true"}
         if p.get("cover"):  # 表紙（グリッドに残る1枚・11/30 加藤さん「本の表紙みたいに」）。JPG を GitHub の公開URLで渡す
             params["cover_url"] = public_url(MEDIA / p["cover"])
-        cid = container(params, paths[0])
+        cid = with_collab(params, p, paths[0])
     elif p["type"] == "story":
         cid = container({"media_type": "STORIES"}, paths[0])
     else:
-        cid = container({"caption": caption}, paths[0])
+        cid = with_collab({"caption": caption}, p, paths[0])
     media_id = q.http("POST", f"{q.META_API}/{ig}/media_publish", params={"creation_id": cid, "access_token": token})["id"]
     return q.http("GET", f"{q.META_API}/{media_id}", params={"fields": "permalink", "access_token": token}).get(
         "permalink", media_id)
