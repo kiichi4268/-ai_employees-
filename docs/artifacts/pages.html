@@ -1,0 +1,115 @@
+<title>マカシェットのページ9つ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 図書館の棚：9冊のページを「今も正しい／一部古い／昔の記録」で色分け。黄色は今の正しい答え */
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#142a5c;--muted:#5b6b86;--line:#d6dee8;--teal:#18a0b2;--yel:#fff3a6;--band:#142a5c;
+--ok:#06a055;--warn:#d98a12;--old:#8a94a8;--d:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;--b:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1428;--panel:#132042;--ink:#e8eefb;--muted:#9fb0d0;--line:#26365f;--teal:#3cc4d6;--yel:#4a4410;--band:#0a1022;--ok:#3ccf86;--warn:#f0a83a;--old:#7d88a3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1428;--panel:#132042;--ink:#e8eefb;--muted:#9fb0d0;--line:#26365f;--teal:#3cc4d6;--yel:#4a4410;--band:#0a1022;--ok:#3ccf86;--warn:#f0a83a;--old:#7d88a3;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:15px;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 44px}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:1.6rem}
+header .wrap{padding-block:0}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(26px,5vw,40px);margin:0}
+header p{margin:.4rem 0 0;color:#cfe0ff;max-width:65ch}
+h2{font-family:var(--d);font-weight:400;font-size:21px;margin:30px 0 8px}
+.lead{color:var(--muted);margin:0 0 12px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h3{margin:0 0 4px;font-size:16px}
+.card a{color:var(--teal);font-weight:700;word-break:break-all;font-size:13px}
+.meta{font-size:13px;color:var(--muted);margin:4px 0}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 .55rem;border:1px solid currentColor;margin-right:6px}
+.s-ok{color:var(--ok)} .s-part{color:var(--warn)} .s-old{color:var(--old)}
+.card ul{margin:6px 0 0;padding-left:1.1em;font-size:14px}
+.now{background:var(--yel);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th{background:var(--band);color:#fff;text-align:left;padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+td.old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--old)}
+td.new{font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+</style>
+
+<header><div class="wrap">
+  <h1>マカシェットのページ9つ</h1>
+  <p>11月から作ってきた Artifact 9つを、12/3 の今の状態で見直しました。どれが今も正しいか、どこが古くなったか、今の正しい答えを1ページに。</p>
+</div></header>
+
+<main class="wrap">
+
+<h2>結論：見るのは2つだけ</h2>
+<div class="grid">
+  <div class="card"><h3><span class="pill s-ok">今の正本</span>マカシェット運用の全体図（12/2）</h3>
+    <a href="https://claude.ai/artifact/TJGfaFnBQoVFT4rXA3hS72" target="_blank" rel="noopener">claude.ai/artifact/TJGfaFnBQoVFT4rXA3hS72</a>
+    <p class="meta">全部の媒体・時間割・33人のレベル・EXP の配点・12月末の予測・決めたこと・社長と確かめた事。毎週日曜に更新。</p></div>
+  <div class="card"><h3><span class="pill s-ok">毎晩更新</span>AI社員会議の報告（12/2〜）</h3>
+    <a href="https://claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs" target="_blank" rel="noopener">claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs</a>
+    <p class="meta">毎晩23:55 の会議。テーマごとの話し合い・33人全員の一言・着地・社長へのお願い・レベル。</p></div>
+</div>
+<p class="note">ほかの7つは、作った日の記録として残します（消さない）。古い所は下の表で今の答えに読みかえてください。</p>
+
+<h2>9つの今の状態</h2>
+<div class="grid">
+  <div class="card"><h3>1 AI社員会議の報告</h3><span class="pill s-ok">今も正しい</span><span class="meta">12/2</span>
+    <a href="https://claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs" target="_blank" rel="noopener">開く</a>
+    <ul><li>毎晩同じリンクで更新</li><li>12/3 から 31 逆張り発想の「採用／採らない理由」を各テーマに1行足す</li></ul></div>
+  <div class="card"><h3>2 マカシェット運用の全体図（12/2）</h3><span class="pill s-ok">今も正しい</span><span class="meta">12/2</span>
+    <a href="https://claude.ai/artifact/TJGfaFnBQoVFT4rXA3hS72" target="_blank" rel="noopener">開く</a>
+    <ul><li>12/2 夜の社長の答え13個はまだ入っていない（次の日曜 12/6 に入れる）</li></ul>
+    <div class="now">今の答え：社長タスクは夜と休日／Threads は自動投稿へ／X は予約投稿／会議の報告は Artifact／note 500円・スタンプ120円</div></div>
+  <div class="card"><h3>3 マカシェット運用の全体図（11/28）</h3><span class="pill s-old">昔の記録</span><span class="meta">11/28</span>
+    <a href="https://claude.ai/artifact/BrT67nVo9CyCyVQdRJWcZk" target="_blank" rel="noopener">開く</a>
+    <ul><li>2 の古い版。2 に置きかわった</li></ul></div>
+  <div class="card"><h3>4 手取り25万円の地図</h3><span class="pill s-part">一部古い</span><span class="meta">11/26</span>
+    <a href="https://claude.ai/artifact/VPtcWxHH25gSj2sdtLM14F" target="_blank" rel="noopener">開く</a>
+    <ul><li>柱（代行・note・単発・アフィ・スタンプ）と月ごとの目標は今も使える</li><li>note 980円×月100本 → 1本目は500円から</li><li>新しい柱が3つ増えた</li></ul>
+    <div class="now">今の答え：月30万円（星1 LV100）・月60万円（星2 LV100）。12月＝1件目、1月＝月3万円。順番より「とにかく稼ぐ」</div></div>
+  <div class="card"><h3>5 AI社員の会社の地図（11/27）</h3><span class="pill s-part">一部古い</span><span class="meta">11/27</span>
+    <a href="https://claude.ai/artifact/KKeNpg327qRrR1MRE6EKLv" target="_blank" rel="noopener">開く</a>
+    <ul><li>アカウント1・2の分け方と写真の置き場は今も正しい</li><li>Muse 1日4回・ストーリー 8〜19時・Dola 2 の23:30 は古い</li></ul>
+    <div class="now">今の答え：Muse は 12:30 投稿・19:00 社長への連絡・22:30 速報／ストーリーは 8・12・17・20・22時</div></div>
+  <div class="card"><h3>6 AI社員の会社の地図（11/25）</h3><span class="pill s-old">昔の記録</span><span class="meta">11/25</span>
+    <a href="https://claude.ai/artifact/QJmykrWAJLYFQuuhzy7uZD" target="_blank" rel="noopener">開く</a>
+    <ul><li>5 の古い版。5 と 2 に置きかわった</li></ul></div>
+  <div class="card"><h3>7 マカシェットAI社員の会社</h3><span class="pill s-part">一部古い</span><span class="meta">11/22（中身は11/11〜23）</span>
+    <a href="https://claude.ai/artifact/MkH6wxC7FDSwMpJB5QX6Ap" target="_blank" rel="noopener">開く</a>
+    <ul><li>33席のフロア（席を押すと役割が出る）は今も使える</li><li>「6人毎日・20人制作・7人週1」は古い</li><li>月曜の週報で更新するページ</li></ul>
+    <div class="now">今の答え：33人全員が毎日動き、全員が毎晩の会議で発言。LV1 は0人（全員 LV2 以上）。31 逆張り発想は監督と同じ重さ</div></div>
+  <div class="card"><h3>8 マカシェット運用マップ</h3><span class="pill s-old">昔の記録</span><span class="meta">11/18</span>
+    <a href="https://claude.ai/artifact/Ji6J88CjCb4rvjLKYA7qD5" target="_blank" rel="noopener">開く</a>
+    <ul><li>11/18 時点の流れ。2 の全体図に置きかわった</li></ul></div>
+  <div class="card"><h3>9 マカシェット note 運用マップ</h3><span class="pill s-old">昔の記録</span><span class="meta">11/15</span>
+    <a href="https://claude.ai/artifact/QsTjpmQ7Q3oiLrFjBYgQqf" target="_blank" rel="noopener">開く</a>
+    <ul><li>note の始め方の記録。今は note メイン（Muse 2）・note AI（Muse 1）の2つ</li></ul>
+    <div class="now">今の答え：note 有料1本目は下書き完成・500円・社長の本人情報の登録待ち</div></div>
+</div>
+
+<h2>古くなった所と、今の答え</h2>
+<div class="tbl"><table>
+  <thead><tr><th>項目</th><th>前のページ</th><th>今（12/3）</th></tr></thead>
+  <tbody>
+    <tr><td>ストーリーの時刻</td><td class="old">8・10・12・15・19時</td><td class="new">8・12・17・20・22時（1日15本）</td></tr>
+    <tr><td>AI社員の動き方</td><td class="old">6人毎日・20人制作・7人週1</td><td class="new">33人全員が毎日・毎晩の会議で全員が発言</td></tr>
+    <tr><td>レベル</td><td class="old">LV2 が3人</td><td class="new">全員 LV2 以上（最高は 30 監督 LV3・255）</td></tr>
+    <tr><td>EXP の配点</td><td class="old">関わった回ごとに +5</td><td class="new">仕事 +10・発言 +10・採用 +20・いいね／保存など +10・フォロワー1人 +5・LINE 1人 +10・収益1件 +50</td></tr>
+    <tr><td>会議</td><td class="old">5〜7人・15行</td><td class="new">33人全員・テーマごとに全員合意・Artifact で報告・31 は監督と同じ重さ</td></tr>
+    <tr><td>Muse の動き</td><td class="old">1日4回</td><td class="new">12:30 投稿・19:00 社長への連絡・22:30 速報・調べ物は1日2回</td></tr>
+    <tr><td>Muse とのやりとり</td><td class="old">チャットで社長が中継</td><td class="new">Obsidian の連絡帳4冊（12/3〜）</td></tr>
+    <tr><td>知識の入れ方</td><td class="old">チャットに貼る</td><td class="new">Google ドキュメント（社長と Muse）→ 毎日 8:00・23:55 に読んで消す</td></tr>
+    <tr><td>X・Threads</td><td class="old">ログイン待ち</td><td class="new">X＝予約投稿（無料）／Threads＝Claude Code の自動投稿へ（12/7）</td></tr>
+    <tr><td>収益の柱</td><td class="old">5つ</td><td class="new">8つ（自作曲の BGM 販売・告知テンプレ販売・用具のアフィリエイトを追加）</td></tr>
+    <tr><td>社長の作業の時間</td><td class="old">毎朝</td><td class="new">夜（19時以降）と休日だけ</td></tr>
+  </tbody>
+</table></div>
+
+<h2>考えのまとめ（12/3）</h2>
+<div class="grid">
+  <div class="card"><h3>うまくいっている</h3><ul><li>Instagram の自動投稿は失敗0</li><li>リール・カルーセルは毎回閲覧100超え</li><li>33人全員がレベル2以上</li><li>Obsidian は全部のノートがハブでつながった</li></ul></div>
+  <div class="card"><h3>まだ弱い</h3><ul><li>収益は0円（note の登録・クラウドワークスのログイン待ち）</li><li>ストーリーは1本約14〜26で、100は遠い</li><li>Muse との三者の連絡が詰まっていた（連絡帳で直し中）</li></ul></div>
+  <div class="card"><h3>次の一手</h3><ul><li>note 有料1本目（500円）を出す</li><li>ココナラに「Instagram 運用代行」を出品（12/6）</li><li>スタンプ16個（12/6）→ 申請</li><li>Threads の自動投稿（12/7）</li></ul></div>
+</div>
+<p class="note">このページは、9つのページの今の状態をまとめた物です。古い7つは消さずに残しています。</p>
+</main>
