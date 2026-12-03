@@ -61,14 +61,14 @@ svg.flow{width:100%;height:auto;display:block}
 .flow .nd rect{fill:#ffffff;stroke:none} .flow .nd text{fill:#142a5c;font-family:var(--body);font-weight:900;font-size:15px}
 .flow .nd text.s{font-weight:700;font-size:11px;fill:#56637f}
 .flow .nd.busy rect{stroke:#ffec1e;stroke-width:4}
-.flow path.ln{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.5;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
-.flow path.ln.mu{stroke:rgba(180,140,240,.55)} .flow path.ln.ob{stroke:rgba(162,155,254,.55)}
+.flow .ln{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.5;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+.flow .ln.mu{stroke:rgba(180,140,240,.55)} .flow .ln.ob{stroke:rgba(162,155,254,.55)}
 @keyframes dash{to{stroke-dashoffset:-12}}
 .feed{margin:10px 0 0;padding:0;list-style:none;font-size:13px;min-height:6.6em}
 .feed li{opacity:.9;padding:2px 0;border-top:1px solid rgba(255,255,255,.12);animation:fadein .6s}
 .feed li b{color:var(--hi);font-variant-numeric:tabular-nums;margin-right:8px}
 @keyframes fadein{from{opacity:0;transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.flow path.ln,.dot,.feed li{animation:none}.flow .pk{display:none}}
+@media (prefers-reduced-motion: reduce){.flow .ln,.dot,.feed li{animation:none}.flow .pk{display:none}}
 .depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:700px){.depts{grid-template-columns:1fr}}
 .dept{background:var(--surface);border-radius:10px;padding:16px 18px;min-width:0}
@@ -96,53 +96,58 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
       <div class="nowjob"><span class="dot"></span>いま：<i id="nowjob">―</i></div>
       <div class="clock" id="clock">--:--</div>
     </div>
-    <svg class="flow" viewBox="0 0 1000 430" role="img" aria-label="社長と知識ドキュメントから Claude Code、GitHub、Instagram、公式LINE へ。Obsidian の連絡帳で Muse 1・2 とつながり、Muse が他の媒体へ出す流れ">
+    <svg class="flow" viewBox="0 0 1000 430" role="img" aria-label="社長から Claude Code へ指示。社長と Muse 1・2 がシート・知識に入れ、Claude Code が読む。Claude Code から GitHub、Instagram・Threads、数字、公式LINE へ。Claude Code と Obsidian、Obsidian と Muse 1・2 は行き来。Obsidian から Facebook・X・YouTube・TikTok・note、数字、公式LINE へ">
       <defs>
-        <path id="p1" d="M140,90 C220,90 230,90 300,90"/>
-        <path id="p2" d="M420,90 C470,90 480,90 530,90"/>
-        <path id="p3" d="M650,90 C700,90 710,90 760,90"/>
-        <path id="p4" d="M820,115 C820,150 820,160 820,190"/>
-        <path id="p5" d="M820,245 C820,280 820,290 820,320"/>
-        <path id="p6" d="M760,215 C600,260 520,270 420,300"/>
-        <path id="p7" d="M360,280 C360,240 360,170 360,120"/>
-        <path id="p8" d="M300,320 C240,340 220,345 170,345"/>
-        <path id="p9" d="M110,320 C110,300 110,290 110,250"/>
+        <path id="q1" d="M140,58 L330,58"/>
+        <path id="q2a" d="M80,86 C80,140 140,180 160,190"/>
+        <path id="q2b" d="M80,300 C80,250 140,210 160,205"/>
+        <path id="q3" d="M280,190 C330,180 360,140 370,110"/>
+        <path id="q4a" d="M460,70 L530,70"/>
+        <path id="q4b" d="M650,70 L720,70"/>
+        <path id="q4c" d="M790,98 L790,165"/>
+        <path id="q4d" d="M860,193 L880,193"/>
+        <path id="q5" d="M410,110 L410,250"/>
+        <path id="q6" d="M330,300 C250,320 200,330 140,328"/>
+        <path id="q7a" d="M470,285 L520,285"/>
+        <path id="q7b" d="M700,285 L720,293"/>
+        <path id="q7c" d="M860,293 C910,290 935,260 935,221"/>
       </defs>
-      <path class="ln" d="M140,90 C220,90 230,90 300,90"/>
-      <path class="ln" d="M140,178 C220,178 260,140 300,110"/>
-      <path class="ln" d="M420,90 C470,90 480,90 530,90"/>
-      <path class="ln" d="M650,90 C700,90 710,90 760,90"/>
-      <path class="ln" d="M820,115 C820,150 820,160 820,190"/>
-      <path class="ln" d="M820,245 C820,280 820,290 820,320"/>
-      <path class="ln ob" d="M760,215 C600,260 520,270 420,300"/>
-      <path class="ln ob" d="M360,280 C360,240 360,170 360,120"/>
-      <path class="ln mu" d="M300,320 C240,340 220,345 170,345"/>
-      <path class="ln mu" d="M110,320 C110,300 110,290 110,250"/>
+      <use href="#q1" class="ln"/><use href="#q2a" class="ln"/><use href="#q2b" class="ln mu"/><use href="#q3" class="ln"/>
+      <use href="#q4a" class="ln"/><use href="#q4b" class="ln"/><use href="#q4c" class="ln"/><use href="#q4d" class="ln"/>
+      <use href="#q5" class="ln ob"/><use href="#q6" class="ln mu"/>
+      <use href="#q7a" class="ln ob"/><use href="#q7b" class="ln ob"/><use href="#q7c" class="ln ob"/>
 
-      <g class="nd" id="n-kato"><rect x="20" y="62" width="120" height="56" rx="10"/><text x="80" y="88" text-anchor="middle">社長</text><text class="s" x="80" y="106" text-anchor="middle">夜と休日に決定・写真</text></g>
-      <g class="nd" id="n-sheet"><rect x="20" y="150" width="120" height="56" rx="10"/><text x="80" y="176" text-anchor="middle">シート・知識</text><text class="s" x="80" y="194" text-anchor="middle">決定264件・ドキュメント</text></g>
-      <g class="nd" id="n-claude"><rect x="300" y="40" width="120" height="80" rx="10"/><text x="360" y="68" text-anchor="middle">Claude Code</text><text class="s" x="360" y="86" text-anchor="middle">33人が毎日・</text><text class="s" x="360" y="100" text-anchor="middle">毎晩の会議</text></g>
-      <g class="nd" id="n-gh"><rect x="530" y="62" width="120" height="56" rx="10"/><text x="590" y="88" text-anchor="middle">GitHub</text><text class="s" x="590" y="106" text-anchor="middle">下書き→Merge</text></g>
-      <g class="nd" id="n-ig"><rect x="760" y="62" width="120" height="56" rx="10"/><text x="820" y="88" text-anchor="middle">Instagram</text><text class="s" x="820" y="106" text-anchor="middle">毎時:05 自動・失敗0</text></g>
-      <g class="nd" id="n-data"><rect x="760" y="190" width="120" height="56" rx="10"/><text x="820" y="216" text-anchor="middle">数字</text><text class="s" x="820" y="234" text-anchor="middle">毎晩23:50 保存</text></g>
-      <g class="nd" id="n-line"><rect x="760" y="320" width="120" height="56" rx="10"/><text x="820" y="346" text-anchor="middle">公式LINE</text><text class="s" x="820" y="364" text-anchor="middle">ゴール・友だち48人</text></g>
-      <g class="nd" id="n-obs"><rect x="300" y="280" width="120" height="70" rx="10"/><text x="360" y="306" text-anchor="middle">Obsidian</text><text class="s" x="360" y="324" text-anchor="middle">ノート約340・ハブ</text><text class="s" x="360" y="338" text-anchor="middle">連絡帳4冊</text></g>
-      <g class="nd" id="n-muse"><rect x="50" y="320" width="120" height="56" rx="10"/><text x="110" y="346" text-anchor="middle">Muse 1・2</text><text class="s" x="110" y="364" text-anchor="middle">12:30 に投稿</text></g>
-      <g class="nd" id="n-sns"><rect x="20" y="226" width="230" height="26" rx="6"/><text class="s" x="135" y="244" text-anchor="middle" style="font-size:13px">Facebook・X・YouTube・TikTok・note…</text></g>
+      <g class="nd" id="n-kato"><rect x="20" y="30" width="120" height="56" rx="10"/><text x="80" y="56" text-anchor="middle">社長</text><text class="s" x="80" y="74" text-anchor="middle">方針・最終判断・GO</text></g>
+      <g class="nd" id="n-sheet"><rect x="160" y="165" width="120" height="56" rx="10"/><text x="220" y="191" text-anchor="middle">シート・知識</text><text class="s" x="220" y="209" text-anchor="middle">決定・知識が集まる</text></g>
+      <g class="nd" id="n-claude"><rect x="330" y="30" width="130" height="80" rx="10"/><text x="395" y="60" text-anchor="middle">Claude Code</text><text class="s" x="395" y="78" text-anchor="middle">33人が設計・制作</text><text class="s" x="395" y="92" text-anchor="middle">毎晩の会議</text></g>
+      <g class="nd" id="n-gh"><rect x="530" y="42" width="120" height="56" rx="10"/><text x="590" y="68" text-anchor="middle">GitHub</text><text class="s" x="590" y="86" text-anchor="middle">原版・下書き→Merge</text></g>
+      <g class="nd" id="n-ig"><rect x="720" y="42" width="140" height="56" rx="10"/><text x="790" y="66" text-anchor="middle">Instagram・Threads</text><text class="s" x="790" y="86" text-anchor="middle">自動投稿・失敗0</text></g>
+      <g class="nd" id="n-data"><rect x="720" y="165" width="140" height="56" rx="10"/><text x="790" y="191" text-anchor="middle">数字</text><text class="s" x="790" y="209" text-anchor="middle">毎晩23:50 保存</text></g>
+      <g class="nd" id="n-line"><rect x="880" y="165" width="110" height="56" rx="10"/><text x="935" y="191" text-anchor="middle">公式LINE</text><text class="s" x="935" y="209" text-anchor="middle">ゴール・48人</text></g>
+      <g class="nd" id="n-obs"><rect x="330" y="250" width="140" height="70" rx="10"/><text x="400" y="276" text-anchor="middle">Obsidian</text><text class="s" x="400" y="294" text-anchor="middle">外の記憶・ハブ</text><text class="s" x="400" y="308" text-anchor="middle">連絡帳4冊</text></g>
+      <g class="nd" id="n-muse"><rect x="20" y="300" width="120" height="56" rx="10"/><text x="80" y="326" text-anchor="middle">Muse 1・2</text><text class="s" x="80" y="344" text-anchor="middle">集める・投稿・確認</text></g>
+      <g class="nd" id="n-sns"><rect x="520" y="250" width="180" height="70" rx="10"/><text x="610" y="274" text-anchor="middle">他のSNS</text><text class="s" x="610" y="292" text-anchor="middle">Facebook・X・YouTube</text><text class="s" x="610" y="306" text-anchor="middle">TikTok・note</text></g>
+      <g class="nd" id="n-data2"><rect x="720" y="265" width="140" height="56" rx="10"/><text x="790" y="291" text-anchor="middle">数字</text><text class="s" x="790" y="309" text-anchor="middle">Muse がシートへ</text></g>
 
-      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#3cc4d6"><animateMotion dur="2s" begin=".3s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#4cd38a"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#b48cf0"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle></g>
-      <g class="pk"><circle r="6" fill="#b48cf0"><animateMotion dur="2s" begin="1.8s" repeatCount="indefinite"><mpath href="#p9"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#q1"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite"><mpath href="#q2a"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#b48cf0"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite"><mpath href="#q2b"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#3cc4d6"><animateMotion dur="2.2s" begin=".8s" repeatCount="indefinite"><mpath href="#q3"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite"><mpath href="#q4a"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#ffec1e"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite"><mpath href="#q4b"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#3cc4d6"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#q4c"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#4cd38a"><animateMotion dur="1.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#q4d"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#q5"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#q5"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#b48cf0"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#q6"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#b48cf0"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#q6"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite"><mpath href="#q7a"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#a29bfe"><animateMotion dur="1.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#q7b"/></animateMotion></circle></g>
+      <g class="pk"><circle r="6" fill="#4cd38a"><animateMotion dur="1.8s" begin="1.5s" repeatCount="indefinite"><mpath href="#q7c"/></animateMotion></circle></g>
     </svg>
     <ul class="feed" id="feed" aria-live="polite"></ul>
   </div>
-  <p class="sub" style="margin-top:8px;font-size:13px">上の時計は日本時間。その時刻の予定に合わせて「いま」と光る場所が変わります。下に流れる文は、予定どおりの動きの例です。</p>
+  <p class="sub" style="margin-top:8px;font-size:13px">流れ（12/3 社長）：社長→Claude Code／社長・Muse→シート・知識→Claude Code／Claude Code→GitHub→Instagram・Threads→数字→公式LINE／Claude Code⇄Obsidian⇄Muse 1・2／Obsidian→他のSNS→数字→公式LINE。上の時計は日本時間。その時刻の予定に合わせて「いま」と光る場所が変わります。下に流れる文は、予定どおりの動きの例です。</p>
 </section>
 
 <section>
@@ -286,13 +291,13 @@ const JOBS=[ // [開始(分), 終了(分), 曜日(空=毎日), 名前, 光るノ
  [0,8*H,"","夜中：数字の保存だけ",["n-data"],["数字を保存しました（Instagram・公式LINE）"]],
  [8*H,8*H+40,"","朝8:00の回：読む → 数字 → Merge",["n-sheet","n-obs","n-claude","n-gh","n-data"],["知識ドキュメントを読んで、要る物だけ取り込む","受け取り箱と連絡帳を読む","前日の数字を確かめる","下書きを push → PR → Merge しました","今日の加藤さんタスクを出す（夜と休日だけ）"]],
  [8*H+40,12*H+30,"","投稿の時間：予約どおり自動",["n-ig","n-line"],["8:00 ストーリー3本を投稿","12:00 安心材料の3本を投稿","プロフィールから公式LINE へ"]],
- [12*H+30,13*H+30,"","Muse の回（12:30）：連絡帳 → 他の媒体へ",["n-obs","n-muse","n-sns"],["Muse が連絡帳を読んで「済・途中・まだ」","Facebook はクラウドで自動投稿","YouTube・TikTok へリールを流用","進み具合を Obsidian に記録"]],
+ [12*H+30,13*H+30,"","Muse の回（12:30）：連絡帳 → 他の媒体へ",["n-obs","n-muse","n-sns","n-data2"],["Muse が連絡帳を読んで「済・途中・まだ」","Facebook はクラウドで自動投稿","YouTube・TikTok へリールを流用","進み具合を Obsidian に記録"]],
  [13*H+30,19*H,"","投稿の時間：予約どおり自動",["n-ig","n-line"],["17:00 ストーリー3本を投稿","18:00 カルーセル（共同投稿）","保存されると翌朝も伸びる"]],
- [19*H,21*H,"","社長への連絡（19:00）・20時のストーリー",["n-muse","n-kato","n-ig"],["Muse が社長への連絡をまとめる","20:00 QR つきのストーリー","社長タスクは夜と休日に"]],
+ [19*H,21*H,"","社長への連絡（19:00）・20時のストーリー",["n-kato","n-sheet","n-muse","n-obs","n-ig"],["Muse が社長への連絡をまとめる","20:00 QR つきのストーリー","社長タスクは夜と休日に"]],
  [21*H,23*H,"1,3","制作の回（月・水）：リール・カルーセル",["n-claude","n-gh"],["テーマ案を3つ・31 が別の角度を1つ","フックと台本を書く","画像・動画・読み上げ・自作の曲","顔・日時・参加費を確かめる","push → PR → Merge"]],
  [21*H+30,23*H,"5","制作の回（金）：翌週のストーリー",["n-claude","n-gh"],["翌週の 8:00・12:00 を作る","顔と参加費を確かめる","push → PR → Merge"]],
  [21*H,23*H,"0","週次PDCA（日）：全体図を更新",["n-claude","n-obs","n-muse","n-gh"],["Muse の週の数字を読む（18:30 に入った物）","先週の勝ち・負けを判定","マカシェット運用の全体図を更新","第1日曜は Obsidian を一周"]],
- [21*H,23*H+50,"","夜の投稿：22時のストーリー・22:30 速報",["n-ig","n-muse"],["22:00 返信欄に一言を誘うストーリー","22:30 Muse が他の媒体の速報をシートへ"]],
+ [21*H,23*H+50,"","夜の投稿：22時のストーリー・22:30 速報",["n-ig","n-muse","n-sns","n-data2"],["22:00 返信欄に一言を誘うストーリー","22:30 Muse が他の媒体の速報をシートへ"]],
  [23*H+50,23*H+55,"","数字の保存（23:50）",["n-data"],["Instagram と公式LINE の数字を保存しました"]],
  [23*H+55,24*H,"","23:55：会議と明日の分",["n-claude","n-data","n-obs","n-sheet"],["社長へ「会議を始めます」","1テーマずつ33人全員が発言して合意","31 逆張りと 30 監督の両方が納得して【着地】","会議の報告を Artifact で","明日のストーリーを作る","新しいノートをハブに足す"]],
 ];
