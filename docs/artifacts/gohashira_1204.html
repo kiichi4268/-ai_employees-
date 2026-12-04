@@ -1,0 +1,127 @@
+<title>マカシェット 5つの柱</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work（社内の確認資料）
+   IDEA 会社の「方針書」：1枚目にゴールへの階段、その下に5つの柱
+   PICTURE 12月1万→5月25万の階段（月ごとの目標の棒）
+   COLOUR マカシェットの紺の地・ティール・黄色1点
+   TYPE M PLUS 1p 800 + Noto Sans JP
+   LAYOUT 上に題とゴール、すぐ下に階段を全幅。スマホは縦に積む */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1830);--ink:light-dark(#142a5c,#eef3fb);--sub:light-dark(#4a5a7c,#a9b7d3);--line:light-dark(#d9e1ef,#2a3d63);--teal:#18a0b2;--yel:#ffec1e;--navy:#142a5c;--panel:light-dark(#f3f7fc,#13234a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+h1{font:800 clamp(32px,5vw,50px)/1.1 "M PLUS 1p",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{font-size:17px;max-width:62ch;margin:0;color:#dbe6f7}
+.lead b{color:var(--yel)}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:22px}
+.goal div{border-top:2px solid rgba(255,255,255,.25);padding-top:8px}
+.goal .n{font:800 clamp(30px,4vw,44px)/1 "M PLUS 1p",sans-serif;white-space:nowrap}
+.goal .n.y{color:var(--yel)}
+.goal .l{font-size:14px;color:#c4d2ea}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:260px;margin-top:26px}
+.st{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.bar{background:var(--teal);border-radius:6px 6px 0 0;position:relative}
+.st:last-child .bar{background:var(--yel)}
+.v{font:800 18px "M PLUS 1p",sans-serif;margin-bottom:4px;white-space:nowrap}
+.m{font-size:14px;color:#c4d2ea;margin-top:6px}
+.cap{font-size:14px;color:#c4d2ea;margin:12px 0 0}
+h2{font:800 clamp(22px,3vw,30px)/1.2 "M PLUS 1p",sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card h3{font:800 19px/1.3 "M PLUS 1p",sans-serif;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.card h3 span{color:var(--teal);font-size:15px;white-space:nowrap}
+.card p,.card li{margin:0 0 6px}
+.card ul{padding-left:1.2em;margin:0}
+.concept{font:800 clamp(20px,2.6vw,26px)/1.45 "M PLUS 1p",sans-serif;border-left:6px solid var(--teal);padding-left:14px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:700}
+td.t{font-weight:700;white-space:nowrap}
+td.num{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--teal) 18%,transparent);white-space:nowrap}
+.tag.w{background:color-mix(in srgb,var(--yel) 45%,transparent);color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}
+.flow b{background:var(--navy);color:#fff;border-radius:6px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.flow i{font-style:normal;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sub);font-weight:400}.stairs{height:200px;gap:6px}.v{font-size:14px}}
+</style>
+
+<section class="band hero"><div class="wrap">
+  <h1>月30万円の固定収益をつくる仕組み</h1>
+  <p class="lead">アプリ募集の<b>月5万円は達成済みで別枠</b>。残り<b>月25万円</b>を、note・ココナラ／クラウドワークス・アフィリエイト・LINE スタンプで積み上げる。2026年12月4日 社長の指示書より。</p>
+  <div class="goal">
+    <div><div class="n">30万</div><div class="l">ゴール（月・固定）</div></div>
+    <div><div class="n">5万</div><div class="l">アプリ募集・達成済み（数えない）</div></div>
+    <div><div class="n y">25万</div><div class="l">これから積む分</div></div>
+    <div><div class="n">2027年5月</div><div class="l">25万に届く月</div></div>
+  </div>
+  <div class="stairs" id="stairs" aria-label="月ごとの目標：12月1万、1月4万、2月8万、3月13万、4月19万、5月25万"></div>
+  <p class="cap">残り25万の月ごとの目標。月の半ばで7割に届かなければ、短くする手を1つ足す。</p>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card">
+    <h3><span>1</span>内容の確認</h3>
+    <div class="flow"><b>社長</b><i>→</i><b>シート・知識</b><i>→</i><b>Claude Code</b><i>→</i><b>GitHub</b><i>→</i><b>Instagram・Threads</b></div>
+    <div class="flow"><b>Claude Code</b><i>⇄</i><b>Obsidian（ハブ・連絡帳4冊）</b><i>⇄</i><b>Muse 1・2</b></div>
+    <ul>
+      <li>AI 同士は直接つながず、Obsidian のハブとルールを通してそろえる</li>
+      <li>毎日 8:00・23:55 に読む：連絡帳・知識ドキュメント①〜⑪（⑤は欠番、⑫以降は必要になったら足す）</li>
+      <li>毎晩 23:55 の会議 → PDCA → 運用マップ12月と図解を更新</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span>2</span>コンセプト</h3>
+    <p class="concept">AI と現場のリアルをつなぎ、ムダなく回しながら日々進化する仕組み</p>
+    <p>33人の AI 社員とほかの AI・道具を役割とハブでつなぐ。人の手間と使用量を最小にしたまま、現場の数字を毎日入れて「完成度1 → 1億」へ上げていく。</p>
+  </div>
+  <div class="card">
+    <h3><span>3</span>ゴール</h3>
+    <p><b>月30万円の固定収益を、安定して作る仕組みを作る。</b></p>
+    <ul>
+      <li>スポーツイベントのアプリ募集（月5万）は達成済み。土台として続けるが、目標には数えない</li>
+      <li>食事のイベントの収益も数えない</li>
+      <li>残り月25万を、下の柱で積み上げる</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span>4</span>Claude Code のルール</h3>
+    <ul>
+      <li><b>使用量を最小に：</b>.claudeignore を守る。重い写真・動画・大きなログは読まない。チャットは長くしない。セッションは手でリセットしない</li>
+      <li><b>チャットは2点だけ：</b>「会議のテーマ確認と追加」「何かあった際の注意」。長い整理はファイルと Artifact へ</li>
+      <li><b>役割と安全：</b>設計・制作・分析・改善案まで。勝手に外へ公開しない。止めている所は動かさない。契約・決済・最後の受注は人の仕事</li>
+      <li><b>PDCA：</b>回し方は Claude Code が、今より良くなる形に自分から作り直す</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>5 収益の目処（残り25万の内訳）</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>柱</th><th>役割と進め方</th><th>担当</th><th>目処（月）</th><th>今</th></tr></thead>
+    <tbody>
+    <tr><td class="t" data-l="柱">アプリ募集（スポーツ）</td><td data-l="役割">達成済みの土台。25万とは分けて管理</td><td data-l="担当">Muse 2</td><td class="num" data-l="目処">5万（別枠）</td><td data-l="今"><span class="tag">達成</span></td></tr>
+    <tr><td class="t" data-l="柱">ココナラ・クラウドワークス</td><td data-l="役割">運用代行と単発の制作。出品文・提案文は Claude Code、ログイン・受注・お金は社長</td><td data-l="担当">Claude Code・社長</td><td class="num" data-l="目処">12.8万＋3.6万</td><td data-l="今"><span class="tag w">12/5 出品</span></td></tr>
+    <tr><td class="t" data-l="柱">note</td><td data-l="役割">無料で接点と信頼 → 有料へ。有料は 500円 → 10部で980円 → 30部で1,980円。本数は固定せず会議で直す</td><td data-l="担当">Claude Code（文）・Muse 1（公開）</td><td class="num" data-l="目処">7.8万</td><td data-l="今"><span class="tag">公開中</span></td></tr>
+    <tr><td class="t" data-l="柱">アフィリエイト</td><td data-l="役割">ジャンルに合う物を冒頭「PR」で。note の無料部分・YouTube 通常動画の説明欄・X・Threads。公式LINE の配信には貼らない</td><td data-l="担当">Claude Code（選ぶ・文）・Muse（貼る）</td><td class="num" data-l="目処">1万</td><td data-l="今"><span class="tag w">A8・楽天 登録済み／Amazon 審査待ち</span></td></tr>
+    <tr><td class="t" data-l="柱">公式LINE・LINE スタンプ</td><td data-l="役割">公式LINE は全部の媒体のゴール（導線の整理）。スタンプは小口のストック</td><td data-l="担当">Muse 2・19・22</td><td class="num" data-l="目処">0.5〜1万</td><td data-l="今"><span class="tag w">16個を準備</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">目処は 11/27 の試算。毎晩の会議で数字を見て直す。<b>止めている所（OK が出るまで触らない）：</b>食事のイベント告知・HP・WordPress・Google ビジネスプロフィール。Peatix は止めない（12/4 社長）。OK が出たら少しずつ合流させる。</p>
+</div></section>
+
+<script>
+{
+  const d=[["12月",1],["1月",4],["2月",8],["3月",13],["4月",19],["5月",25]];
+  const max=25;
+  document.getElementById('stairs').innerHTML=d.map(([m,v])=>`<div class="st"><div class="v">${v}万</div><div class="bar" style="height:${Math.max(4,v/max*78)}%"></div><div class="m">${m}</div></div>`).join('');
+}
+</script>
