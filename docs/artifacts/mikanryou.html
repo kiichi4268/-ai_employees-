@@ -1,0 +1,73 @@
+<title>終わっていない内容</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, calm。社長が「何が残っていて、だれの番か」を一目で分かる
+   IDEA 付箋のボード：だれの番かで3列（社長／Muse／Claude Code）
+   PICTURE 上の3つの数（社長の番・Muse の番・Claude Code の番）と、列ごとのカード
+   COLOUR 白地・紺の文字・赤＝社長・黄＝Muse・青＝Claude Code
+   TYPE M PLUS 1p
+   LAYOUT 上に数、その下に3列（スマホは1列で社長→Muse→Claude Code） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14223d,#e8eef8);--sub:light-dark(#5a6680,#a9b6cc);--card:light-dark(#f5f7fb,#16243a);--line:light-dark(#dfe4ec,#2b3a55);--ka:#e5484d;--mu:#e0b800;--cc:#1c6fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1180px;margin:0 auto;padding-block:28px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 6px;font-weight:800}
+.lead{color:var(--sub);margin:0 0 18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.num{border-radius:14px;padding:12px 14px;color:#fff}
+.num b{display:block;font-size:clamp(34px,6vw,52px);line-height:1;font-weight:800}
+.num span{font-size:14px;font-weight:700}
+.n-ka{background:var(--ka)}.n-mu{background:var(--mu);color:#14223d}.n-cc{background:var(--cc)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col h2{font-size:20px;margin:0 0 8px;padding-bottom:6px;border-bottom:4px solid var(--c)}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.item h3{font-size:16px;margin:0 0 4px;line-height:1.35}
+.meta{font-size:13px;color:var(--sub);margin:0 0 4px}
+.meta b{color:var(--ink);white-space:nowrap}
+.why{font-size:14px;margin:0}
+.done{font-size:14px;color:var(--sub);margin-top:24px}
+.done li{margin:2px 0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.nums{gap:8px}.num{padding:10px}}
+</style>
+
+<div class="band">
+  <h1>終わっていない内容</h1>
+  <p class="lead">12/8 夜の時点。だれの番かで分けた。会議のあとに毎回直す。</p>
+  <div class="nums" id="nums"></div>
+  <div class="cols" id="cols"></div>
+  <div class="done"><b>12/8 に終わった物：</b><ul id="done"></ul></div>
+</div>
+
+<script>
+{
+const W={ka:"社長の番",mu:"Muse の番",cc:"Claude Code の番"};
+const T=[
+ ["ka","新しい時間割を確かめる","今夜の会議の結果を見てから","12/9","会議で33人が5つの点で見る。社長の OK で決まる。3時間ごとの回は保留中"],
+ ["ka","X に投稿（スポーツ A2-11・A2-5、食事・AI AI17）","Chrome","12/8 夜","クラウドから X に入れないため"],
+ ["ka","Facebook に予約（スポーツ A2-4・A2-10）","Meta Business Suite","12/8 夜","クラウドではログインが続かないため"],
+ ["ka","Muse 1・2・3 に「連絡帳タブの自分の番号を毎日」と貼る","各 Muse","12/8 夜","貼るまで Muse の新しい時刻（7:30・10:00・15:00・18:00 など）が始まらない"],
+ ["ka","Facebook（食事・AI）のページをつなぐ","Facebook","いつでも","個人のページしか無く、投稿できない"],
+ ["ka","Threads（スポーツ）のトークンを入れる","GitHub の Secret","いつでも","トークンが来たら次の制作の回で自動投稿を作る"],
+ ["ka","食事のイベント告知を出すか決める","―","いつでも","OK が出るまで止めている（赤）"],
+ ["mu","食事・AI を全部青に：AI12〜AI16 を投稿","Muse 1","12/8 22:30","Instagram・TikTok・YouTube・Threads・note"],
+ ["mu","まさAI の見積りを送る（5,000円・3日）","Muse 1","12/8 12:30 予定","送ったかまだ分からない（収益の動きに1行が来ていない）"],
+ ["mu","CW のプロフィールを出す","Muse 1","12/8 12:30 予定","出したかまだ分からない"],
+ ["mu","楽天【PR】を note（スポーツ）に1本","Muse 2","12/8 12:30 予定","貼ったかまだ分からない"],
+ ["mu","CW の新着から3件をタブへ（毎日）","Muse 1","今夜 22:30 から","1日3本の提案の元になる"],
+ ["cc","CW の提案文を書く（毎日）","23:55・8:00","今夜から","Muse 1 が 10:00 に送る"],
+ ["cc","Web の入口（HP・WordPress・Google ビジネス）を動かす設計","次の制作の回","12/9 21:00","12/8 社長 OK。食事の店の入口。何をどこから始めるかを1枚に"],
+ ["cc","運用代行の実績の画像1枚","制作の回","12/9 21:00","ココナラ②と CW の提案に付ける"],
+ ["cc","LINE スタンプの見本4個","制作の回","12/9 21:00","16個の予定（12/6）が遅れている"],
+ ["cc","GitHub に送る（コミット10件）","朝の回","12/9 8:00","送れるのは朝8:00と夜の制作の回だけ。24時間の予約確認もここから始まる"]
+];
+const D=["連絡帳をシートのタブ1つにした","食事・AI の1本目（画像と20秒の動画）と原稿 AI12〜18","CW の案件と提案のタブを作った","使っていない Artifact 35個を消した","「だれがいつ動くか」を作った"];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C={ka:"var(--ka)",mu:"var(--mu)",cc:"var(--cc)"};
+document.getElementById('nums').innerHTML=["ka","mu","cc"].map(k=>`<div class="num n-${k}"><b>${T.filter(t=>t[0]===k).length}</b><span>${W[k]}</span></div>`).join('');
+document.getElementById('cols').innerHTML=["ka","mu","cc"].map(k=>`<div class="col" style="--c:${C[k]}"><h2>${W[k]}</h2>${T.filter(t=>t[0]===k).map(([,a,w,d,y])=>`<div class="item"><h3>${esc(a)}</h3><p class="meta"><b>${esc(d)}</b>　${esc(w)}</p><p class="why">${esc(y)}</p></div>`).join('')}</div>`).join('');
+document.getElementById('done').innerHTML=D.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+</script>
