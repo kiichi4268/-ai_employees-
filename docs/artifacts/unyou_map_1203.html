@@ -111,6 +111,63 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
   <p class="sub" style="margin-top:8px;font-size:13px">見方：左から「人 → まとめ役・置き場 → Muse → 媒体 → ゴール」。線の色は中身、<b>白い太枠と動く丸○＝いまの時間に動いている所だけ</b>。2つのアカウントは同じ枠で並べ、公式LINE は共通の1つ。赤（OK が出るまで触らない所）は、OK が出たら入る場所（食事・AI の「Web の入口」など）にそのまま置いた。黄の箱にさわると、青になるまでに足りない物が出る（下の表にも）。<b>全部が青になったら一区切り → 次の修正へ。</b></p>
 </section>
 
+
+<section id="kyou">
+  <h2>12/8 社長への説明：だれが・いつ動いていて、いつ止まっているか</h2>
+  <p class="sub">青い帯＝動いている時間。帯のない所＝止まっている時間（平日・火曜の例）。</p>
+  <style>
+  .tb{margin:6px 0 4px} .tb-row{display:grid;grid-template-columns:128px 1fr;gap:8px;align-items:center;margin:6px 0}
+  .tb-name{font-size:13px;font-weight:700} .tb-bar{position:relative;height:30px;border-radius:8px;background:rgba(128,128,128,.16)}
+  .tb-on{position:absolute;top:0;bottom:0;background:#1c6fd1;border-radius:6px;min-width:4px;overflow:hidden;font-style:normal}
+  .tb-on span{display:block;color:#fff;font-size:11px;line-height:30px;padding:0 5px;white-space:nowrap}
+  .tb-ticks{position:relative;height:16px;margin-left:136px} .tb-ticks b{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:400;opacity:.7}
+  .kyou-card{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .kyou-card h3{margin:0 0 6px;font-size:16px} .kyou-card ol,.kyou-card ul{margin:0;padding-left:20px} .kyou-card li{margin:4px 0}
+  @media (max-width:600px){.tb-row{grid-template-columns:84px 1fr} .tb-ticks{margin-left:92px} .tb-name{font-size:11px} .tb-on span{font-size:9px;padding:0 2px}}
+  </style>
+  <div class="scroll"><div class="tb" style="min-width:560px"><div class="tb-row"><div class="tb-name">Claude Code</div><div class="tb-bar"><i class="tb-on" style="left:0.00%;width:3.96%" title="会議の続き"><span>会議の続き</span></i><i class="tb-on" style="left:33.33%;width:2.92%" title="朝の回"><span>朝の回</span></i><i class="tb-on" style="left:99.58%;width:0.42%" title="会議"><span>会議</span></i></div></div><div class="tb-row"><div class="tb-name">自動（GitHub）</div><div class="tb-bar"><i class="tb-on" style="left:33.33%;width:62.92%" title="予約どおり自動投稿・毎時の見張り"><span>予約どおり自動投稿・毎時の見張り</span></i><i class="tb-on" style="left:99.29%;width:0.71%" title=""><span></span></i></div></div><div class="tb-row"><div class="tb-name">Muse 1（食事・AI）</div><div class="tb-bar"><i class="tb-on" style="left:52.08%;width:4.17%" title="投稿"><span>投稿</span></i><i class="tb-on" style="left:79.17%;width:2.50%" title="連絡"><span>連絡</span></i><i class="tb-on" style="left:93.75%;width:2.50%" title="数字"><span>数字</span></i></div></div><div class="tb-row"><div class="tb-name">Muse 2（スポーツ）</div><div class="tb-bar"><i class="tb-on" style="left:52.08%;width:4.17%" title="投稿"><span>投稿</span></i><i class="tb-on" style="left:79.17%;width:2.50%" title="連絡"><span>連絡</span></i><i class="tb-on" style="left:93.75%;width:2.50%" title="数字"><span>数字</span></i></div></div><div class="tb-row"><div class="tb-name">Muse 3（見本・情報）</div><div class="tb-bar"><i class="tb-on" style="left:27.08%;width:2.92%" title="調べ"><span>調べ</span></i><i class="tb-on" style="left:52.08%;width:2.50%" title="調べ"><span>調べ</span></i><i class="tb-on" style="left:89.58%;width:2.92%" title="調べ"><span>調べ</span></i></div></div><div class="tb-row"><div class="tb-name">社長</div><div class="tb-bar"><i class="tb-on" style="left:79.17%;width:20.83%" title="社長タスクの時間（夜）"><span>社長タスクの時間（夜）</span></i></div></div><div class="tb-ticks"><b style="left:0.00%">0</b><b style="left:12.50%">3</b><b style="left:25.00%">6</b><b style="left:37.50%">9</b><b style="left:50.00%">12</b><b style="left:62.50%">15</b><b style="left:75.00%">18</b><b style="left:87.50%">21</b><b style="left:100.00%">24</b></div></div></div>
+  <p class="sub" style="font-size:13px">ほかに Claude Code が動く日：月・水 21:00（リール・カルーセル）／金 21:30（翌週のストーリー）／日 21:00（週のふりかえり）。</p>
+
+  <div class="kyou-card"><h3>① Claude Code が昼に止まっている理由（3つ）</h3>
+  <ol><li><b>使用量を減らすため</b>（12/3 社長「週の使用量を最小に」）。決まった回だけ動く。</li>
+  <li><b>GitHub に送れるのは朝8:00と夜の制作の回だけ</b>。昼に作っても公開は夜になる。</li>
+  <li><b>ログインできない</b>。サイトに入って投稿するのは Muse と社長の仕事。昼の投稿は「予約」で自動に出ている。</li></ol>
+  <p class="sub" style="margin:6px 0 0">→ 止まっている間も、ストーリー・リール・カルーセルは予約どおり出ている（失敗0）。</p></div>
+
+  <div class="kyou-card"><h3>② Muse の空いている時間に足す案（今夜の会議・テーマ1で決める）</h3>
+  <ul><li>0:00〜6:30：わざと休み（見る人が少ない時間）</li>
+  <li>10:00 Muse 1：ココナラ・CW の新しい案件を3件シートへ／Muse 2：公式LINE・イベントアプリの朝チェック</li>
+  <li>15:00 Muse 1：ココナラ・CW のメッセージに1時間以内に返事（売上に一番効く）／Muse 2：コメント返信・アフィのクリック確認</li>
+  <li>16:00 Muse 3：売れている出品・アフィの実例を1つ</li></ul></div>
+
+  <div class="kyou-card"><h3>③ まだやっていない事と、やる理由</h3>
+  <div class="scroll"><table>
+  <tr><th>まだの事</th><th>なぜまだ</th><th>なぜ必要</th></tr>
+  <tr><td>Threads（スポーツ）</td><td>社長のトークン待ち</td><td>スポーツで青くない最後の1つ</td></tr>
+  <tr><td>LINE スタンプ（16個）</td><td>遅れている（12/6 の予定）</td><td>売上の柱の1つ</td></tr>
+  <tr><td>CW の提案（毎日1本）</td><td>文を書く時間が決まっていない</td><td>1件目の売上に一番近い</td></tr>
+  <tr><td>朝の Obsidian の受け取り箱・今日の1枚</td><td>今朝は使用量のため省いた</td><td>他の AI がそこを見て動く</td></tr>
+  <tr><td>知識ドキュメントを読む（8:00）</td><td>今朝は省いた</td><td>毎日きのうより良くする決まり</td></tr>
+  <tr><td>Facebook（食事・AI）</td><td>ページがつながっていない</td><td>社長がつなげば、すぐ青にできる</td></tr>
+  <tr><td>イベントアプリ（食事）</td><td>社長の OK 待ちで止めている</td><td>OK が出たら青にできる</td></tr>
+  </table></div></div>
+
+  <div class="kyou-card"><h3>④ 今夜：食事・AI を全部青に</h3>
+  <p class="sub" style="margin:0 0 6px">「AI に投稿を任せたら、増えたのは確かめる時間」の1本を、画像と20秒の動画にして全部の媒体へ回す（原稿はシート「Muse投稿リスト_AI」の AI12〜AI18）。</p>
+  <div class="scroll"><table>
+  <tr><th>媒体</th><th>だれが</th><th>今夜</th></tr>
+  <tr><td>Instagram（kkbirthday0129）</td><td>Muse 1</td><td>AI12 を投稿 → 青</td></tr>
+  <tr><td>TikTok（@macachette）</td><td>Muse 1</td><td>AI13 を投稿 → 青</td></tr>
+  <tr><td>YouTube</td><td>Muse 1</td><td>AI14 を投稿 → 青</td></tr>
+  <tr><td>Threads</td><td>Muse 1</td><td>AI15（今週分）→ 青のまま</td></tr>
+  <tr><td>note</td><td>Muse 1</td><td>AI16 記録5（今週分）→ 青のまま</td></tr>
+  <tr><td>X</td><td><b>社長の Chrome</b></td><td>AI17 を投稿 → 青</td></tr>
+  <tr><td>Facebook</td><td><b>社長</b></td><td>ページをつないだら AI18 → 青</td></tr>
+  <tr><td>イベントアプリ（食事）</td><td><b>社長</b></td><td>OK が出たら（今は赤のまま）</td></tr>
+  </table></div>
+  <p style="margin:8px 0 0"><b>社長がする事：</b>①Muse 1 に「連絡帳タブの9番をやって」と送る ②X に AI17 を投稿 ③Facebook ページをつなぐか決める</p></div>
+</section>
+
 <section id="kiiro">
   <h2>黄 → 青になるまでに足りない物</h2>
   <p class="sub">黄は、足りない物がそろうまで青にしない。全部が青になったら一区切りで、次の修正に進む。</p>
