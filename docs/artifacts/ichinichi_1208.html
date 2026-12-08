@@ -1,0 +1,101 @@
+<title>だれがいつ動くか</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, calm. 社長が一目で「いま誰が動いているか・止まっている時はなぜか」を分かるように
+   IDEA 駅の時刻表：役割ごとに1本の線、動いている時間だけ色がつく。今の時刻に赤い縦線
+   PICTURE 6人分の24時間の帯（今の時刻の線つき）
+   COLOUR 白地・紺の文字・青＝動いている・灰＝止まっている・赤＝いま
+   TYPE M PLUS 1p
+   LAYOUT 上に「いま」の一文、その下に帯、その下に役割ごとのカード（PC は2列、スマホは1列） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14223d,#e8eef8);--sub:light-dark(#5a6680,#a9b6cc);--on:light-dark(#1c6fd1,#4a95ec);--off:light-dark(#e7ebf2,#24324a);--now:#e5484d;--card:light-dark(#f5f7fb,#16243a);--line:light-dark(#dfe4ec,#2b3a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1100px;margin:0 auto;padding-block:28px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 6px;font-weight:800}
+.lead{color:var(--sub);margin:0 0 18px}
+.nowbox{border:2px solid var(--now);border-radius:14px;padding:12px 16px;margin:0 0 22px}
+.nowbox b{color:var(--now)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--sub);margin:0 0 8px}
+.key i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.tl{position:relative}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.nm{font-weight:700;font-size:14px;line-height:1.25}
+.bar{position:relative;height:34px;background:var(--off);border-radius:8px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--on);border-radius:5px;min-width:5px}
+.ticks{position:relative;height:18px;margin-left:128px;font-size:13px;color:var(--sub)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nowline{position:absolute;top:-4px;bottom:16px;width:3px;background:var(--now);border-radius:2px;pointer-events:none}
+.nowline::after{content:"いま";position:absolute;top:-20px;left:50%;transform:translateX(-50%);color:var(--now);font-size:13px;font-weight:800;white-space:nowrap}
+.tlwrap{padding-top:20px}
+h2{font-size:24px;margin:34px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card .st{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:1px 10px;margin-left:6px;vertical-align:2px}
+.st.on{background:var(--on);color:#fff}.st.off{background:var(--off);color:var(--ink)}
+.lbl{font-size:14px;font-weight:800;margin:8px 0 2px}
+.lbl.g{color:var(--on)}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.t{font-weight:700;white-space:nowrap;margin-right:6px}
+.why{background:var(--bg);border-left:4px solid var(--sub);padding:6px 10px;border-radius:4px;margin-top:4px;font-size:15px}
+.foot{color:var(--sub);font-size:14px;margin-top:20px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:78px minmax(0,1fr)}.ticks{margin-left:88px}.nm{font-size:12px}.ticks .odd{display:none}}
+</style>
+
+<div class="band">
+  <h1>だれが、いつ動いているか</h1>
+  <p class="lead">1日（平日）の24時間。青い所が「動いている時間」、灰色が「止まっている時間」。</p>
+  <div class="nowbox" id="nowbox">いまの時刻を読み込み中…</div>
+  <div class="key"><span><i style="background:var(--on)"></i>動いている</span><span><i style="background:var(--off)"></i>止まっている</span><span><i style="background:var(--now)"></i>いまの時刻</span></div>
+  <div class="tlwrap"><div class="tl" id="tl"></div></div>
+
+  <h2>1人ずつ：いつ動く・止まっている時はなぜ</h2>
+  <div class="cards" id="cards"></div>
+  <p class="foot">Claude Code は曜日で増える：月・水 21:00（リール・カルーセルを作る）／金 21:30（翌週のストーリーを作る）／日 21:00（1週間のふりかえり）。</p>
+</div>
+
+<script>
+{
+const R=[
+ {n:"Claude Code",s:[[0,0.95],[8,8.7],[23.9,24]],
+  on:[["8:00","前の日の数字を見る・作った投稿を予約に入れる・社長への連絡"],["23:55〜0:55","33人の会議・明日のストーリーを作る・地図を直す"]],
+  why:"使用量を少なくする決まり（12/3）。投稿は予約で自動に出るので、昼にいなくても止まらない。サイトへのログインもできないので、手で入れる投稿は Muse の仕事。"},
+ {n:"自動（予約）",s:[[8,23.1],[23.83,24]],
+  on:[["8:00〜22:00","ストーリー・リール・カルーセルを予約どおり出す（毎時見張る）"],["23:50","Instagram と公式LINE の数字を保存"]],
+  why:"夜中はフォロワーが見ていない時間（2〜5時が一番少ない）なので、出さない。"},
+ {n:"Muse 1（食事・AI）",s:[[12.5,13.5],[19,19.6],[22.5,23.1]],
+  on:[["12:30","連絡帳を見て、食事・AI の投稿をする"],["19:00","社長への連絡をまとめる"],["22:30","数字と「収益の動き」をシートに書く"]],
+  why:"決まった時刻だけ動く設定。空いている時間に何をするかは、今夜の会議で決める（案：10:00 新しい案件探し、15:00 ココナラ・CW の返事）。"},
+ {n:"Muse 2（スポーツ）",s:[[12.5,13.5],[19,19.6],[22.5,23.1]],
+  on:[["12:30","連絡帳を見て、スポーツの他SNS に投稿する"],["19:00","社長への連絡をまとめる"],["22:30","他SNS の数字をシートに書く"]],
+  why:"Muse 1 と同じ。案：10:00 公式LINE・イベントアプリの確認、15:00 コメント返信とアフィのクリック確認。"},
+ {n:"Muse 3（見本・調べ物）",s:[[6.5,7.2],[12.5,13.1],[21.5,22.2]],
+  on:[["6:30","朝の調べ物"],["12:30","昼の調べ物"],["21:30","夜の調べ物（日曜は今週の1番）"]],
+  why:"調べ物は1日3回で足りる。案：16:00 に売れている出品・アフィの実例を1つ足す。"},
+ {n:"社長",s:[[19,24]],
+  on:[["19:00〜","社長タスク（予約・承認・ログイン）。休日はいつでも"]],
+  why:"平日の昼は本業で動けない（12/2）。だから社長の仕事は夜と休日にだけ置く。"}
+];
+const pct=h=>h/24*100;
+const tl=document.getElementById('tl');
+tl.innerHTML=R.map(r=>`<div class="row"><div class="nm">${r.n}</div><div class="bar">${r.s.map(([a,b])=>`<i style="left:${pct(a)}%;width:${pct(b-a)}%"></i>`).join('')}</div></div>`).join('')
+ +`<div class="ticks">${[0,3,6,9,12,15,18,21,24].map(h=>`<span class="${h%6?'odd':''}" style="left:${pct(h)}%">${h}時</span>`).join('')}</div><div class="nowline" id="nl"></div>`;
+const cards=document.getElementById('cards');
+function jst(){const n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+540)*60000);}
+function render(){
+ const t=jst(),h=t.getHours()+t.getMinutes()/60,hm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+ const busy=r=>r.s.some(([a,b])=>h>=a&&h<b);
+ const nl=document.getElementById('nl');const bar=tl.querySelector('.bar');
+ nl.style.left=(bar.offsetLeft+bar.offsetWidth*h/24-1)+'px';
+ const on=R.filter(busy).map(r=>r.n);
+ document.getElementById('nowbox').innerHTML=`<b>いま ${hm}</b>　動いているのは：${on.length?on.join('・'):'だれもいない（夜中の休み）'}`;
+ cards.innerHTML=R.map(r=>`<div class="card"><h3>${r.n}<span class="st ${busy(r)?'on':'off'}">${busy(r)?'いま動いている':'いま止まっている'}</span></h3>
+  <div class="lbl g">動く時間</div><ul>${r.on.map(([a,b])=>`<li><span class="t">${a}</span>${b}</li>`).join('')}</ul>
+  <div class="lbl">それ以外の時間に止まっている理由</div><div class="why">${r.why}</div></div>`).join('');
+}
+render();setInterval(render,60000);new ResizeObserver(render).observe(tl);
+}
+</script>
