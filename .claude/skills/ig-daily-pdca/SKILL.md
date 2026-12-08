@@ -28,7 +28,7 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 4.978 **ストーリーの追加3枠は 17:00・20:00・22:00（12/2 から・12/1 社長）**：DAILY のキーは "1700"・"2000"・"2200"。17:00＝仕事終わり前（今日・明日の開催）／20:00＝次の開催＋公式LINE（QR）／22:00＝寝る前（安心材料・保存したくなる話）。
 4.9782 **31 逆張り発想（12/3 社長・監督と同じ重さ）**：会議の各テーマで 31 の反論・別の角度を必ず入れ、【着地】に「31 の案：採用／採らない理由」を1行。明日のストーリーも 31 が「AI っぽい・ありきたり」を1つ見つけて直す（EXP_NOTE に書く）。
 4.9781 **連絡帳（12/3 社長・kousei/28）**：回の最初に Obsidian 00_Inbox の「連絡帳_Muse1→ClaudeCode」「連絡帳_Muse2→ClaudeCode」を読み、答え・指示は「連絡帳_ClaudeCode→Muse1／2」の一番上に足す（中身は書き換えられないので、古い連絡帳を trash_file → 同じ名前で create_file。ID は kousei/28 を直す）。済んだ行に「済」。
-4.9783 **会議の報告は Artifact（12/2 社長）**：content/meeting/会議_日付.json（themes：title・data・talk・all（33人）・landing・money・material／asks）→ `python3 studio/make_meeting_html.py 会議json レベルjson` → docs/artifacts/meeting.html を Artifact で publish（同じ URL：https://claude.ai/artifact/SSrjJgwmYPKDcVCqsCLREs ）。チャットはリンクと数行だけ。
+4.9783 **会議の報告は Artifact（12/2 社長）**：content/meeting/会議_日付.json（themes：title・data・talk・all（33人）・landing・money・material／asks）→ `python3 studio/make_meeting_html.py 会議json レベルjson` → docs/artifacts/meeting.html を Artifact で publish（同じ URL：https://claude.ai/artifact/8ZHHqf5mojWGhmxNLNqU5F（運用マップ 12月に一本化・12/3） ）。チャットはリンクと数行だけ。
 4.9784 **Obsidian の Muse の調べ物も使う（12/2 社長）**：会議の各テーマ・明日の投稿の題材ごとに、00_Inbox の Muse_知識_* と「ドキュメントから移した調べ物」を search_files（fullText）で探し、合う所だけ読んで使う。使った物は会議の図解に「材料」として1行。
 4.9785 **Obsidian のハブ（12/2 社長「グラフビューで全部つなげて」）**：保管庫の一番上の「00_全部つなぐ_ハブ.md」（Drive 1vcIAchV6IPnGE8Wha0GAUle3VcmrIs2y）に、新しく入ったノートを [[名前]] で毎晩足す（update_file）。
 4.979 **知識の一気読み（11/30 加藤さん）**：Obsidian `00_Inbox/知識_入れるだけ`（1XMy7HmRzur-sxfsUcqhyOMAS7HhXk-dX）で前の回より後に入った物を全部読み、必要な物だけ KNOWLEDGE.md に3行で要約、ai_employees/knowledge_読んだ物.md に1行。読み終わった物は消す（できなければ「読み済み（消せなかった物）」へ。KNOWLEDGE.md の入れ方）。8:00 の回も同じ。
