@@ -9,7 +9,7 @@ on:
   pull_request:
     paths: ["content/instagram/**", "tools/ig_queue.py"]
   schedule:
-    - cron: "5 23,0-14 * * *"  # UTC。日本時間 8:05〜23:05 の毎時
+    - cron: "5 * * * *"  # UTC。24時間の毎時（12/8 社長「全部の時間帯に活用」。夜中は予約が無ければ何もしない）
   workflow_dispatch:
     inputs:
       dry_run:
