@@ -1,0 +1,180 @@
+<title>マカシェット会議室</title>
+<meta name="claude:search" content="ビデオ通話の形の会議室ページ。社長が声か文字で議題を伝えると、議長と5人の AI メンバーが順に声で意見を出し、5つのステップで決定事項とタスクまでまとめる。暗い通話画面に参加者の枠が並び、話している人が光って字幕が出る。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work（社内の会議・夜に使う）
+   IDEA ビデオ通話アプリの画面そのもの
+   PICTURE 参加者6人＋社長の枠のグリッド。話している枠が光る
+   COLOUR 夜の紺 #0e1422、枠 #1d2740、話し中の緑 #4fd27a、うちの黄 #ffec1e
+   TYPE Noto Sans JP 700 + 400
+   LAYOUT 上に会議名とステップ、真ん中に枠、下に字幕と操作。スマホは枠2列 */
+:root{color-scheme:dark;--bg:#0e1422;--tile:#1d2740;--line:#2c3858;--ink:#eef2fa;--sub:#9fabc6;--on:#4fd27a;--yel:#ffec1e;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) 20px max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.meta{color:var(--sub);font-size:13px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line)}
+.steps span.now{background:var(--yel);color:#14223d;font-weight:700;border-color:var(--yel)}
+.steps span.done{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.t{position:relative;background:var(--tile);border:2px solid var(--tile);border-radius:14px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .2s}
+.t.on{border-color:var(--on);box-shadow:0 0 0 3px rgba(79,210,122,.25)}
+.av{width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:clamp(16px,3vw,28px);color:#fff}
+.nm{position:absolute;left:10px;bottom:8px;font-size:12px;right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{position:absolute;right:10px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--on);display:none}
+.t.on .dot{display:block}
+.cap{margin-top:12px;background:#000;border-radius:14px;padding:12px 16px;min-height:96px}
+.cap b{color:var(--yel);display:block;font-size:14px}
+.cap p{margin:4px 0 0;font-size:16px}
+.box{margin-top:12px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h2{font-size:16px;margin:0 0 8px}
+.box ul{margin:0;padding-left:20px}
+.opt{display:block;margin:4px 0;color:var(--sub)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+textarea{flex:1 1 260px;font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:#141c2e;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;resize:vertical}
+button{font-weight:700;font-size:15px;font-family:inherit;border:0;border-radius:99px;padding:12px 18px;min-height:46px;cursor:pointer;background:#33405f;color:var(--ink)}
+button.go{background:var(--yel);color:#14223d}
+button.mic.rec{background:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+.log{margin-top:12px}
+.log details{background:var(--tile);border-radius:14px;padding:10px 16px}
+.log li{margin:6px 0}
+.log small{color:var(--sub)}
+.note{color:var(--sub);font-size:13px;margin-top:8px}
+.lobby{text-align:center;padding:28px 0 8px}
+.lobby p{color:var(--sub);margin:6px 0 16px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nm{font-size:11px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t{aspect-ratio:16/10}}
+</style>
+
+<div class="wrap">
+  <header><div><h1>マカシェット会議室</h1><div class="meta" id="meta">日曜 23:55 の会議のあと・5ステップ</div></div><div class="meta" id="clock">00:00</div></header>
+  <div class="steps" id="steps"></div>
+  <div class="grid" id="grid"></div>
+  <div class="cap" id="cap"><b>議長（Claude Code）</b><p>「会議に入る」を押すと始まります。</p></div>
+  <div id="panel"></div>
+  <div class="bar" id="bar">
+    <button class="go" id="enter">会議に入る</button>
+  </div>
+  <p class="note">Muse 1〜3 は外部のアプリのため、ここでは担当と連絡帳の内容をもとに代役の AI が話します。本人の意見は翌朝 7:00 に連絡帳で返します。結果は保存され、Claude Code が翌朝 8:00 に読みます。</p>
+  <div class="log"><details><summary>会議の記録</summary><ol id="log"></ol></details></div>
+</div>
+
+<script>
+{
+const CONTEXT = `会社：マカシェット（運営 BARマカシェット）。東京で社会人向けのスポーツイベント（バド・卓球・バレー・野球、参加費1,500円、ほとんど1人参加、初心者7割・経験者3割くらい）を開く。
+目標：イベント以外の収益で月25万円。今はイベント以外の売上0円。
+数字（12/10）：Instagram @macachette_sports フォロワー304・閲覧312・プロフィールアクセス7・リンクタップ0。公式LINE 53人。
+収益の状態：ココナラ2件（30日の閲覧29・問い合わせ0）。②に「まず診断3,000円」を足す予定。クラウドワークス：まさAIへ台本1本5,000円の見積もり済み・返事待ち。案件候補は3日0件。note 有料は段階価格。A8・楽天のリンク0本。LINEスタンプ準備中。
+媒体：Threads と Facebook は社長の鍵の作業待ち。X は社長の Chrome で投稿。
+開催：12/12 まもり山テラス 13名で開催、12/13 巣鴨体育館 3名で開催確定、次は 12/19 卓球。
+決まり：開催・人数・お金・契約は社長が決める。見ていない事は書かない。31 逆張りは 30 監督と同じ重さ。会議のテーマは「全媒体を青に」「収益を出すには」が毎晩の柱。`;
+const P = [
+ {id:"chair",name:"議長（Claude Code）",ab:"CC",c:"#18a0b2",v:"buttery",role:"議長。進行・制作・投稿の自動化を担当。Instagram は Claude Code だけで回している"},
+ {id:"m1",name:"Muse 1（代役）",ab:"M1",c:"#e0b800",v:"airy",role:"食事・AI の投稿と集計、ココナラ・クラウドワークス担当。毎日22:30に確認。昼カレー会（12/13・16・20・23・27・30）の告知準備中"},
+ {id:"m2",name:"Muse 2（代役）",ab:"M2",c:"#6ebe5a",v:"glassy",role:"スポーツの他SNS投稿と集計、イベントアプリ7媒体、公式LINE朝チェック。Facebook のスポーツのページが見えない問題を抱える"},
+ {id:"m3",name:"Muse 3（代役）",ab:"M3",c:"#f08c3c",v:"rounded",role:"見本と情報集め。プロラインを読み込み中。Instagram はログインなしでは見られない。ココナラの売れ筋は入口3,000円から段階"},
+ {id:"k30",name:"30 監督",ab:"30",c:"#e5484d",v:"buttery",role:"品質と決定を導く。全員が同じ考えになるよう論点をまとめる"},
+ {id:"k31",name:"31 逆張り",ab:"31",c:"#966ed2",v:"glassy",role:"ありきたり・AIっぽい・周りと同じを疑い、別の角度を1つ出す"}];
+const STEPS=["議題とゴール","初期意見","すり合わせ","社長の確認","結論とタスク"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let step=-1, rec=[], theme="", goal="", issues=[], owner=[], t0=0, sample=null, tts=null, dict=null, db=null, docId="";
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+function grid(on){
+  const host=`<div class="t ${on==="kato"?"on":""}"><div class="av" style="background:#14223d;border:2px solid #ffec1e">社長</div><span class="nm">加藤（オーナー）</span><i class="dot"></i></div>`;
+  $("grid").innerHTML=host+P.map(p=>`<div class="t ${on===p.id?"on":""}"><div class="av" style="background:${p.c}">${p.ab}</div><span class="nm">${esc(p.name)}</span><i class="dot"></i></div>`).join("")+`<div class="t"><div class="av" style="background:#2c3858">…</div><span class="nm">ほか 33人（AI社員）</span></div>`;
+}
+function steps(){ $("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===step?"now":i<step?"done":""}">${i+1}. ${s}</span>`).join(""); }
+function say(who,text){ const n=who==="kato"?"社長":byId[who].name; $("cap").innerHTML=`<b>${esc(n)}</b><p>${esc(text)}</p>`; rec.push({step:step+1,who:n,text}); const li=document.createElement("li"); li.innerHTML=`<small>${esc(STEPS[step]||"")}</small> <b>${esc(n)}</b>：${esc(text)}`; $("log").appendChild(li); grid(who); }
+async function speakAll(lines){ // lines: [{who,text}]
+  if(!tts){ for(const l of lines){ say(l.who,l.text); await new Promise(r=>setTimeout(r,Math.min(9000,1200+l.text.length*90))); } return; }
+  const off=tts.onLine(({id})=>{ const l=lines[+id]; if(l) say(l.who,l.text); });
+  try{ await tts.speak(lines.map((l,i)=>({text:l.text,voice:byId[l.who]?.v||"buttery",id:String(i),language:"ja"})),{rate:1.15}); }
+  catch(e){ lines.forEach(l=>{ if(!rec.find(r=>r.text===l.text)) say(l.who,l.text); }); }
+  finally{ off&&off(); }
+}
+function roster(){ return P.map(p=>`${p.id}：${p.name}＝${p.role}`).join("\n"); }
+async function ask(task,shape){
+  $("cap").innerHTML=`<b>議長（Claude Code）</b><p>考えています…</p>`;
+  const prompt=`あなたは社内のAI会議を進める台本係です。日本語で、短く具体的に。褒め合いだけで終わらせない。推測で数字を作らない。\n【前提】\n${CONTEXT}\n【メンバー】\n${roster()}\n【今日の議題】${theme}\n【ゴール】${goal||"（未定）"}\n【ここまでの記録】\n${rec.slice(-30).map(r=>r.who+"："+r.text).join("\n")}\n【社長の指示】${owner.join(" / ")||"なし"}\n【今やること】${task}\n【返す形】JSON だけ：${shape}`;
+  return await sample.json(prompt,{modelTier:"default",cache:false});
+}
+function bar(html){ $("bar").innerHTML=html; }
+let cur=null, micSet=false;
+function micInto(area){
+  cur=area; const b=$("mic"); if(!dict){ b.hidden=true; return; }
+  b.onclick=()=>{ if(dict.active()){ dict.stop(); return; } dict.start({language:"ja"}).catch(()=>{}); };
+  if(!micSet){ micSet=true;
+    dict.onFinal(({text})=>{ if(cur) cur.value=(cur.value?cur.value+text:text.trim()); });
+    dict.onState(({state})=>{ const m=$("mic"); if(!m) return; m.classList.toggle("rec",state==="listening"); m.textContent=state==="listening"?"止める":"🎙 話す"; }); }
+}
+function inputBar(ph,label,fn){
+  bar(`<textarea id="in" placeholder="${esc(ph)}"></textarea><button class="mic" id="mic">🎙 話す</button><button class="go" id="send">${esc(label)}</button>`);
+  micInto($("in")); $("send").onclick=()=>{ const v=$("in").value.trim(); if(dict?.active()) dict.stop(); fn(v); };
+}
+async function save(final){
+  if(!db) return;
+  try{ await db.doc("meetings/"+docId).set({date:docId.slice(0,10),theme,goal,step:step+1,owner,records:rec,issues,final:final||null,savedAt:new Date().toLocaleString("ja-JP")}); }catch(e){}
+}
+function fail(e){ $("cap").innerHTML=`<b>議長（Claude Code）</b><p>うまく返事が来ませんでした（${esc(e?.code||"error")}）。もう一度押してください。</p>`; }
+// 1
+async function s1(v){
+  if(!v) return; theme=v; step=0; steps(); say("kato",v);
+  try{ const r=await ask("議題を受けて、今回達成すべきゴールを1文で宣言する（何を・いつまでに・どの数字か）。",'{"goal":"..."}'); goal=r.goal; await speakAll([{who:"chair",text:"今回の議題は「"+theme+"」。ゴールは、"+goal}]); save(); s2(); }catch(e){ fail(e); inputBar("議題をもう一度","議題を伝える",s1); }
+}
+// 2
+async function s2(){
+  step=1; steps(); bar(`<button disabled>メンバーが意見を出しています…</button>`);
+  try{ const r=await ask("m1・m2・m3・k30・k31 の5人が、それぞれの担当の視点から『具体案』と『懸念点・見落とし』を1つずつ出す。各80字以内。",'{"items":[{"who":"m1","plan":"...","concern":"..."}]}');
+    await speakAll(r.items.filter(x=>byId[x.who]).map(x=>({who:x.who,text:"案："+x.plan+"。懸念："+x.concern}))); save(); s3();
+  }catch(e){ fail(e); bar(`<button class="go" id="re">もう一度</button>`); $("re").onclick=s2; }
+}
+// 3
+async function s3(){
+  step=2; steps(); bar(`<button disabled>すり合わせ中…</button>`);
+  try{ const r=await ask("出た案にメンバー同士で反論・改善案を出し合う（5〜7発言、31 は必ず1回、最後は 30 が論点を整理）。そのあと社長に聞くべき争点を2〜3個、それぞれ選択肢2〜3個で出す。",'{"talk":[{"who":"k31","text":"..."}],"issues":[{"issue":"...","options":["A：...","B：..."]}]}');
+    await speakAll(r.talk.filter(x=>byId[x.who]).map(x=>({who:x.who,text:x.text}))); issues=r.issues||[]; save(); s4();
+  }catch(e){ fail(e); bar(`<button class="go" id="re">もう一度</button>`); $("re").onclick=s3; }
+}
+// 4
+async function s4(){
+  step=3; steps();
+  $("panel").innerHTML=`<div class="box"><h2>社長に決めてほしい所</h2><ul>${issues.map((x,i)=>`<li><b>${i+1}. ${esc(x.issue)}</b>${(x.options||[]).map(o=>`<span class="opt">${esc(o)}</span>`).join("")}</li>`).join("")}</ul></div>`;
+  await speakAll([{who:"chair",text:"ここで区切ります。争点は"+issues.length+"つです。画面の選択肢を見て、指示や方向修正を声か文字でお願いします。"}]);
+  inputBar("例：1はA、2はBで。○○も考えて","指示を反映する",async v=>{
+    if(!v) return; owner.push(v); say("kato",v); bar(`<button disabled>反映しています…</button>`);
+    try{ const r=await ask("社長の指示を反映して、メンバーが2〜4発言で再調整する。まだ社長に聞くべき争点があれば issues に（無ければ空）。",'{"talk":[{"who":"k30","text":"..."}],"issues":[{"issue":"...","options":["..."]}]}');
+      await speakAll(r.talk.filter(x=>byId[x.who]).map(x=>({who:x.who,text:x.text}))); issues=r.issues||[]; save();
+      if(issues.length) s4(); else ready5();
+    }catch(e){ fail(e); s4(); }
+  });
+  const b=document.createElement("button"); b.textContent="このまま結論へ"; b.onclick=s5; $("bar").appendChild(b);
+}
+function ready5(){ $("panel").innerHTML=""; bar(`<button class="go" id="fin">結論をまとめる</button>`); $("fin").onclick=s5; }
+// 5
+async function s5(){
+  step=4; steps(); $("panel").innerHTML=""; bar(`<button disabled>まとめています…</button>`);
+  try{ const r=await ask("会議を締める。決定事項・残った論点（次回送り・保留）・タスク（担当は Claude Code／Muse 1／Muse 2／Muse 3／社長、優先は 高／中／低、期限つき）をまとめる。社長が決めていない事は決定にしない。",'{"decisions":["..."],"open":["..."],"tasks":[{"task":"...","owner":"Muse 1","priority":"高","due":"12/14"}]}');
+    $("panel").innerHTML=`<div class="box"><h2>決定事項</h2><ul>${(r.decisions||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box"><h2>残った論点</h2><ul>${(r.open||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>なし</li>"}</ul></div><div class="box"><h2>次のタスク</h2><ul>${(r.tasks||[]).map(x=>`<li><b>[${esc(x.priority)}]</b> ${esc(x.task)} <small>— ${esc(x.owner)}・${esc(x.due||"")}</small></li>`).join("")}</ul></div>`;
+    await speakAll([{who:"chair",text:"決定事項は"+(r.decisions||[]).length+"つ、タスクは"+(r.tasks||[]).length+"つです。画面にまとめました。お疲れさまでした。"}]);
+    step=5; steps(); await save(r); bar(`<span class="meta">${db?"保存しました。Claude Code が翌朝 8:00 に読みます。":"この画面では保存できませんでした。画面を残しておいてください。"}</span>`);
+  }catch(e){ fail(e); bar(`<button class="go" id="re">もう一度</button>`); $("re").onclick=s5; }
+}
+grid(""); steps();
+setInterval(()=>{ if(!t0) return; const s=Math.floor((Date.now()-t0)/1000); $("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); },1000);
+$("enter").onclick=async()=>{
+  t0=Date.now(); const d=new Date(); docId=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}_${d.getHours()}${String(d.getMinutes()).padStart(2,"0")}`;
+  bar(`<button disabled>つないでいます…</button>`);
+  const use=n=>(window.claude?.use?window.claude.use(n):Promise.resolve(null)).catch(()=>null);
+  [sample,tts,dict,db]=await Promise.all([use("sample"),use("tts"),use("dictation"),use("db")]);
+  if(!sample){ $("cap").innerHTML=`<b>議長（Claude Code）</b><p>この画面では AI メンバーを呼べません。claude.ai でサインインして開いてください。</p>`; bar(""); return; }
+  await speakAll([{who:"chair",text:"会議を始めます。社長、今日の議題とゴールを教えてください。"}]);
+  inputBar("例：12月中に収益1件目を取るには","議題を伝える",s1);
+};
+}
+</script>
