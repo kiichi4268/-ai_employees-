@@ -55,7 +55,7 @@ button:disabled{opacity:.45;cursor:default}
   <header><div><h1>マカシェット会議室</h1><div class="meta" id="meta">日曜 23:55 の会議のあと・5ステップ</div></div><div class="meta" id="clock">00:00</div></header>
   <div class="steps" id="steps"></div>
   <div class="grid" id="grid"></div>
-  <div class="cap" id="cap"><b>議長（Claude Code）</b><p>「会議に入る」を押すと始まります。</p></div>
+  <div class="cap" id="cap"><b>議長</b><p>「会議に入る」を押すと始まります。</p></div>
   <div id="panel"></div>
   <div class="bar" id="bar">
     <button class="go" id="enter">会議に入る</button>
@@ -74,7 +74,7 @@ const CONTEXT = `会社：マカシェット（運営 BARマカシェット）�
 開催：12/12 まもり山テラス 13名で開催、12/13 巣鴨体育館 3名で開催確定、次は 12/19 卓球。
 決まり：開催・人数・お金・契約は社長が決める。見ていない事は書かない。31 逆張りは 30 監督と同じ重さ。会議のテーマは「全媒体を青に」「収益を出すには」が毎晩の柱。`;
 const P = [
- {id:"chair",name:"議長（Claude Code）",ab:"CC",c:"#18a0b2",v:"buttery",role:"議長。進行・制作・投稿の自動化を担当。Instagram は Claude Code だけで回している"},
+ {id:"chair",name:"議長",ab:"議",c:"#18a0b2",v:"buttery",role:"議長。会議の進行と論点の整理だけを行う"},
  {id:"m1",name:"Muse 1（代役）",ab:"M1",c:"#e0b800",v:"airy",role:"食事・AI の投稿と集計、ココナラ・クラウドワークス担当。毎日22:30に確認。昼カレー会（12/13・16・20・23・27・30）の告知準備中"},
  {id:"m2",name:"Muse 2（代役）",ab:"M2",c:"#6ebe5a",v:"glassy",role:"スポーツの他SNS投稿と集計、イベントアプリ7媒体、公式LINE朝チェック。Facebook のスポーツのページが見えない問題を抱える"},
  {id:"m3",name:"Muse 3（代役）",ab:"M3",c:"#f08c3c",v:"rounded",role:"見本と情報集め。プロラインを読み込み中。Instagram はログインなしでは見られない。ココナラの売れ筋は入口3,000円から段階"},
@@ -87,7 +87,7 @@ let step=-1, rec=[], theme="", goal="", issues=[], owner=[], t0=0, sample=null, 
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 function grid(on){
   const host=`<div class="t ${on==="kato"?"on":""}"><div class="av" style="background:#14223d;border:2px solid #ffec1e">社長</div><span class="nm">加藤（オーナー）</span><i class="dot"></i></div>`;
-  $("grid").innerHTML=host+P.map(p=>`<div class="t ${on===p.id?"on":""}"><div class="av" style="background:${p.c}">${p.ab}</div><span class="nm">${esc(p.name)}</span><i class="dot"></i></div>`).join("")+`<div class="t"><div class="av" style="background:#2c3858">…</div><span class="nm">ほか 33人（AI社員）</span></div>`;
+  $("grid").innerHTML=host+P.map(p=>`<div class="t ${on===p.id?"on":""}"><div class="av" style="background:${p.c}">${p.ab}</div><span class="nm">${esc(p.name)}</span><i class="dot"></i></div>`).join("");
 }
 function steps(){ $("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===step?"now":i<step?"done":""}">${i+1}. ${s}</span>`).join(""); }
 function say(who,text){ const n=who==="kato"?"社長":byId[who].name; $("cap").innerHTML=`<b>${esc(n)}</b><p>${esc(text)}</p>`; rec.push({step:step+1,who:n,text}); const li=document.createElement("li"); li.innerHTML=`<small>${esc(STEPS[step]||"")}</small> <b>${esc(n)}</b>：${esc(text)}`; $("log").appendChild(li); grid(who); }
@@ -100,7 +100,7 @@ async function speakAll(lines){ // lines: [{who,text}]
 }
 function roster(){ return P.map(p=>`${p.id}：${p.name}＝${p.role}`).join("\n"); }
 async function ask(task,shape){
-  $("cap").innerHTML=`<b>議長（Claude Code）</b><p>考えています…</p>`;
+  $("cap").innerHTML=`<b>議長</b><p>考えています…</p>`;
   const prompt=`あなたは社内のAI会議を進める台本係です。日本語で、短く具体的に。褒め合いだけで終わらせない。推測で数字を作らない。\n【前提】\n${CONTEXT}\n【メンバー】\n${roster()}\n【今日の議題】${theme}\n【ゴール】${goal||"（未定）"}\n【ここまでの記録】\n${rec.slice(-30).map(r=>r.who+"："+r.text).join("\n")}\n【社長の指示】${owner.join(" / ")||"なし"}\n【今やること】${task}\n【返す形】JSON だけ：${shape}`;
   return await sample.json(prompt,{modelTier:"default",cache:false});
 }
@@ -121,7 +121,7 @@ async function save(final){
   if(!db) return;
   try{ await db.doc("meetings/"+docId).set({date:docId.slice(0,10),theme,goal,step:step+1,owner,records:rec,issues,final:final||null,savedAt:new Date().toLocaleString("ja-JP")}); }catch(e){}
 }
-function fail(e){ $("cap").innerHTML=`<b>議長（Claude Code）</b><p>うまく返事が来ませんでした（${esc(e?.code||"error")}）。もう一度押してください。</p>`; }
+function fail(e){ $("cap").innerHTML=`<b>議長</b><p>うまく返事が来ませんでした（${esc(e?.code||"error")}）。もう一度押してください。</p>`; }
 // 1
 async function s1(v){
   if(!v) return; theme=v; step=0; steps(); say("kato",v);
@@ -172,7 +172,7 @@ $("enter").onclick=async()=>{
   bar(`<button disabled>つないでいます…</button>`);
   const use=n=>(window.claude?.use?window.claude.use(n):Promise.resolve(null)).catch(()=>null);
   [sample,tts,dict,db]=await Promise.all([use("sample"),use("tts"),use("dictation"),use("db")]);
-  if(!sample){ $("cap").innerHTML=`<b>議長（Claude Code）</b><p>この画面では AI メンバーを呼べません。claude.ai でサインインして開いてください。</p>`; bar(""); return; }
+  if(!sample){ $("cap").innerHTML=`<b>議長</b><p>この画面では AI メンバーを呼べません。claude.ai でサインインして開いてください。</p>`; bar(""); return; }
   await speakAll([{who:"chair",text:"会議を始めます。社長、今日の議題とゴールを教えてください。"}]);
   inputBar("例：12月中に収益1件目を取るには","議題を伝える",s1);
 };
