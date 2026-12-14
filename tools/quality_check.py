@@ -64,9 +64,9 @@ def check_post(p, media_dir=MEDIA):
         else:
             if "公式LINE" not in cap: minus(15, "cta", "CTA（プロフィールのリンクから公式LINEへ）がない")
             jan_only = re.search(r"(?<![0-9/])1/\d{1,2}\(", cap) and not re.search(r"12/\d{1,2}\(", cap)  # 12/14 社長：1月開催の告知から金額・受付証は書かない
-            if jan_only:
-                if "1,500円" in cap or "受付証" in cap or "合言葉" in cap: minus(15, "fact", "1月開催の告知に参加費の金額・参加受付証・合言葉を書いている（12/14 社長）", True)
-            elif "1,500円" not in cap and t != "reel": minus(5, "fact", "参加費（1,500円・当日 現金またはPayPay）がない")
+            if jan_only and ("受付証" in cap or "合言葉" in cap or "500円" in cap.replace("1,500円", "") or "1,000円" in cap):
+                minus(15, "fact", "1月開催の告知に参加受付証・合言葉・参加費の内訳（500円＋1,000円）を書いている（12/14 社長）", True)
+            if "1,500円" not in cap and t != "reel": minus(5, "fact", "参加費（1,500円）がない")
             tags = re.findall(r"#\S+", cap)
             if len(tags) > 15: minus(5, "hashtag", f"ハッシュタグが多すぎる（{len(tags)}個。15個まで）")
             if len(tags) < 3: minus(3, "hashtag", "ハッシュタグが少ない（3個以上）")
