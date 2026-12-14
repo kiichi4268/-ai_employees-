@@ -79,7 +79,7 @@ dotted(378, 650, y + 152, (245, 180, 120))
 d.rounded_rectangle((380, 770, 646, 950), 18, fill="white", outline=ORANGE, width=3)
 d.text((513, 806), "参加費", font=F(BLK, 28), fill=ORANGE, anchor="mm")
 d.text((513, 856), "1,500円", font=F(BLK, 44), fill=INK, anchor="mm")
-d.text((513, 906), "当日 現金・PayPay", font=F(BLD, 20), fill=INK, anchor="mm")
+d.text((513, 906), "申込は公式LINEから", font=F(BLD, 20), fill=INK, anchor="mm")  # 12/14 社長：1月は内訳・当日払いを書かない
 
 # ---------- table tennis column ----------
 d.rectangle((692, 596, 1000, 1024), fill=(237, 248, 253))
@@ -101,15 +101,15 @@ for yy in range(300, 373):
 d.text((880, 338), "卓球", font=F(BLK, 42), fill="white", anchor="mm", stroke_width=3, stroke_fill=(10, 60, 130))
 # 1月のまとめカード
 d.rounded_rectangle((706, 830, 988, 1004), 18, fill="white", outline=BLUE, width=3)
-d.text((847, 866), "1月は全8回！", font=F(BLK, 32), fill=BLUE, anchor="mm")
-d.text((847, 914), "バドミントン 5回", font=F(BLD, 20), fill=INK, anchor="mm")
-d.text((847, 942), "卓球 2回・バレー 1回", font=F(BLD, 20), fill=INK, anchor="mm")
-d.text((847, 976), "日程はまだ増えます！", font=F(BLD, 18), fill=ORANGE, anchor="mm")
+d.text((847, 866), "1月は全11回！", font=F(BLK, 32), fill=BLUE, anchor="mm")
+d.text((847, 908), "バド5・卓球2・バレー1", font=F(BLD, 20), fill=INK, anchor="mm")
+d.text((847, 936), "野球 1/10・1/24", font=F(BLD, 20), fill=INK, anchor="mm"); d.text((847, 958), "フットサル 1/24", font=F(BLD, 18), fill=INK, anchor="mm")  # 12/11 追加分
+d.text((847, 984), "日程はまだ増えます！", font=F(BLD, 18), fill=ORANGE, anchor="mm")
 
 # ---------- how-to box ----------
 boxes = [(284, 444, ["プロフィールの", "リンクから", "公式LINEを追加"]),
          (463, 589, ["イベント", "カレンダーから", "予約・フォーム入力"]),
-         (608, 734, ["合言葉を送ると", "受付証が届く！"])]
+         (608, 734, ["受付で名前を", "伝えて支払う！"])]  # 12/14 社長：参加受付証は廃止
 for i, (x0, x1, lines) in enumerate(boxes):
     y1 = 1270 if i == 2 else 1318
     d.rectangle((x0 + 4, 1227, x1 - 4, y1), fill=(232, 244, 252))

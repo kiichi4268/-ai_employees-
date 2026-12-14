@@ -151,7 +151,7 @@ tt = Photo(tt_src, extra_boxes=[(97, 102, 52, 62), (211, 78, 28, 30), (287, 108,
 
 YE = (513, 860, 440)
 SEGS = [
-    (2.8, photo_seg(clipA1, cap("1月の予定、もう決めた？", "社会人スポーツイベント 全8回", size=92)), "1月の予定、もう決めた？社会人スポーツイベント、全8回です。"),
+    (2.8, photo_seg(clipA1, cap("1月の予定、もう決めた？", "社会人スポーツイベント 全11回", size=92)), "1月の予定、もう決めた？社会人スポーツイベント、全11回です。"),
     (3.2, cal_seg(clipA2, FULL, FULL, cap("1月のスポーツイベント", "初心者・1人参加 大歓迎")), "初心者も、1人参加も大歓迎。"),
     (2.0, photo_seg(clipB1, cap("バドミントン", "1月は5回開催！", size=96)), "バドミントンは5回。"),
     (3.6, cal_seg(clipB2, FULL, BAD, cap("バドミントン 5回", "代々木・雑司が谷・まもり山")), "代々木の杜、雑司が谷、まもり山テラスで開催します。"),
@@ -159,7 +159,8 @@ SEGS = [
     (2.6, cal_seg(gym, BAD, VOL, cap("バレーボール 1回", "中野区中部コミュニティプラザ")), ""),
     (2.0, photo_seg(tt, cap("卓球", "1/9・1/16 大久保プラザ", size=96)), "卓球は2回、大久保プラザ。"),
     (2.6, cal_seg(tt, VOL, TAK, cap("卓球 2回", "大久保プラザ")), ""),
-    (3.2, cal_seg(clipA1, TAK, YE, cap("参加費 1,500円", "当日 現金・PayPay")), "参加費は1500円。当日、現金かペイペイで払えます。"),
+    (2.6, photo_seg(clipA3, cap("野球・フットサルも", "野球 1/10・1/24 ／ フットサル 1/24", size=84)), "野球は2回、フットサルは1回あります。"),  # 12/11 追加分
+    (3.2, cal_seg(clipA1, TAK, YE, cap("参加費 1,500円", "申込は公式LINEから")), "参加費は1500円。申し込みは公式ラインからです。"),  # 12/14 社長：1月は内訳・当日払いを書かない
     (3.4, cal_seg(clipA3, YE, FULL, cap("保存して予定に入れよう！", "1月の日程はまだ増えます", tag="保存推奨")), "日程はまだ増えるので、保存して予定に入れてね。"),
     (3.6, photo_seg(clipA1, cap("予約は公式LINEから", "プロフィールのリンクから1タップ", size=92)), "予約は、プロフィールのリンクから公式ラインへ。"),
 ]
@@ -172,8 +173,8 @@ def cover_seg(t, d):
     z = 1 + 0.03 * t; im = _COV.resize((int(W * z), int(H * z)), Image.LANCZOS)
     return im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
 SEGS.insert(0, (1.8, cover_seg, "1月のスポーツイベント。"))
-MOTXT = [None, ("全8回だよ！", "top"), ("保存してね", "bottom"), ("バド5回！", "top"), ("代々木・雑司が谷・まもり山", "bottom"),
-         ("バレーは中野", "top"), None, ("卓球2回！", "top"), None, ("1,500円だよ", "bottom"), ("まだ増えるよ", "bottom"), ("プロフィールから1タップ！", "top")]
+MOTXT = [None, ("全11回だよ！", "top"), ("保存してね", "bottom"), ("バド5回！", "top"), ("代々木・雑司が谷・まもり山", "bottom"),
+         ("バレーは中野", "top"), None, ("卓球2回！", "top"), None, ("野球とフットサルも", "top"), ("1,500円だよ", "bottom"), ("まだ増えるよ", "bottom"), ("プロフィールから1タップ！", "top")]
 proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                          "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
