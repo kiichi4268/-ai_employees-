@@ -63,7 +63,10 @@ def check_post(p, media_dir=MEDIA):
         if not cap.strip(): minus(40, "caption", "キャプションが空", True)
         else:
             if "公式LINE" not in cap: minus(15, "cta", "CTA（プロフィールのリンクから公式LINEへ）がない")
-            if "1,500円" not in cap and t != "reel": minus(5, "fact", "参加費（1,500円・当日 現金またはPayPay）がない")
+            jan_only = re.search(r"(?<![0-9/])1/\d{1,2}\(", cap) and not re.search(r"12/\d{1,2}\(", cap)  # 12/14 社長：1月開催の告知から金額・受付証は書かない
+            if jan_only:
+                if "1,500円" in cap or "受付証" in cap or "合言葉" in cap: minus(15, "fact", "1月開催の告知に参加費の金額・参加受付証・合言葉を書いている（12/14 社長）", True)
+            elif "1,500円" not in cap and t != "reel": minus(5, "fact", "参加費（1,500円・当日 現金またはPayPay）がない")
             tags = re.findall(r"#\S+", cap)
             if len(tags) > 15: minus(5, "hashtag", f"ハッシュタグが多すぎる（{len(tags)}個。15個まで）")
             if len(tags) < 3: minus(3, "hashtag", "ハッシュタグが少ない（3個以上）")
