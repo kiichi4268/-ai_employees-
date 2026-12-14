@@ -109,3 +109,8 @@
 - 社長が手で使うなら：PhotoSplice（ブラウザで PSD）・Concat（CapCut の代わり・透かしなし）。
 - 使わない：OpenHiggsfield・ArtCraft・Pixelle-Video・Wan2GP・LTX-Video・CogVideoX（AI がまるごと作る型は「AIっぽい」・顔が出る心配・重い）。NotchPrompter（Mac 用・今は不要）。no-cost-ai の一覧は、note（AI の記事）のネタ帳としてだけ。
 - 注意：一覧のリンク先に「github.locker」という github.com ではない所がある。**そこからは入れない**（本物の github.com で同じ名前を探す）。星の数は確かめていない（不明）。
+- **12/14 夜の試し（studio/out/test1214・投稿はしていない）**：
+  - givemotion：ここで動く（Node＋入っている Chromium）。リール17秒が約20秒で書き出せた。`analyze` で今のリールを診断できる（12/16 のリール＝32秒で3場面・カメラ止まったまま・切り替えが拍に合っていない・最後20秒同じ画面）→ 試作は8場面・小節の頭で切る・背景がずっと動く。`check` が「文字が隠れている」「読む時間が短い」を見つけてくれる。ストーリー動画・カルーセル表紙（静止画）も同じ書き方で作れた。
+  - 声は今の Open JTalk、BGM は声の間に自動で下げて（ffmpeg の sidechaincompress）全体を −14 LUFS にそろえた。
+  - backgroundremover：動く（モデルは raw.githubusercontent.com から）。ただしマカスポくんは今の切り抜きの方がきれい（頭の上・手・ボールが欠ける）。実写の写真で使う時だけ。
+  - 試していない：HyperFrames（givemotion と同じ考えなので1つで足りる）・stickman（アカウント1用）・Video2X（GPU なし）・Manim。
