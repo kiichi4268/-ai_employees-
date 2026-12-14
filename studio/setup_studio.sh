@@ -45,3 +45,9 @@ if [ $miss = 1 ]; then
 else
   echo "✓ 準備OK（python3 studio/make_dec_cal.py で動作確認できます）"
 fi
+
+# 12/14：リールの数字用フォント（Barlow Condensed・無ければ今までの字で作る）
+if [ ! -f studio/fonts/BarlowCondensed-Bold.woff2 ] && [ -d studio/fonts ]; then
+  U=$(curl -s -A "Mozilla/5.0 Chrome/120" "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" | grep -o "https://fonts.gstatic.com[^)]*" | tail -1)
+  [ -n "$U" ] && curl -s -o studio/fonts/BarlowCondensed-Bold.woff2 "$U" || true
+fi
