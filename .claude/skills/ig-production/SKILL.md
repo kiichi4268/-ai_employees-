@@ -21,3 +21,5 @@ description: Instagram のリール・カルーセル・開催日フィード・
 - 収益タスク（11/25 加藤さん）：最後に ai_employees/income/03_毎日の収益タスク.md の今日のこの回の行を1つ実行し、状態を済にする。
 
 - **見た目の底上げ（12/14 社長「普段の画像や動画が良くなれば良い」）**：作る前に `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<テーマ>" --domain typography`（と color）で文字・色・余白を1つ見直し、リールの動き・文字の出し方は studio/mg_styles/prompts/ から1つ選ぶ。出した後は studio/mg_styles/rubric.md で自己採点（30 監督・31 逆張りの採点に足す）。色の基本（TEAL・YEL・NAVY）と顔隠し・事実のルールは変えない。
+
+- **画面の安全な所（12/14 取り込み・KNOWLEDGE.md 8）**：リール・ストーリーは上 0〜220px・右端・下の説明文の所に文字を置かない。保存狙いのリールは「項目を積み上げる冒頭 → 番号付きの章と進行バー → ビフォー→アフター」を使ってよい。
