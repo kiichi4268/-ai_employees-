@@ -1,0 +1,77 @@
+<title>全SNSの自動化と収益</title>
+<meta name="claude:search" content="マカシェットの2つのアカウント（スポーツ・食事とAI）で、X と note 以外の SNS を自動投稿にする段取りの表。媒体ごとに出す物（動画を含む）、今の色、社長の作業、青になる条件が並ぶ。後半は売る所（アフィ・LINE スタンプ・収益）を黄から青にする手順。チェックリスト・進み具合の表。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b33);--ink:light-dark(#142a5c,#eef3ff);--mut:light-dark(#56637f,#a9b6d3);--line:light-dark(#dde4ef,#2a3a5e);--teal:#18a0b2;--yel:#ffec1e;--navy:#142a5c;--blue:#cfe4ff;--red:#ffc9c9;--ylw:#fff1a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+header{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;font-weight:800}
+header p{margin:0;max-width:44em;color:#d7e2ff}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.steps li{background:var(--yel);color:var(--navy);font-weight:800;border-radius:99px;padding:6px 14px;font-size:15px}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+td:first-child{font-weight:800;white-space:nowrap}
+.c{display:inline-block;border-radius:6px;padding:1px 10px;font-weight:800;font-size:13px;color:#142a5c;white-space:nowrap}
+.b{background:var(--blue)}.r{background:var(--red)}.y{background:var(--ylw)}.br{background:linear-gradient(90deg,var(--blue) 55%,var(--red) 55%)}
+.acc{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+@media(max-width:860px){.acc{grid-template-columns:1fr}}
+.card{border-top:8px solid var(--teal);padding-top:12px}
+.card.food{border-top-color:#ff9f43}
+.money{background:light-dark(#f2f8fa,#13264a)}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}}
+</style>
+<header class="band"><div class="in">
+<h1>X と note 以外は、全部自動にする</h1>
+<p>なんのため：Muse と社長の手を減らし、2つのアカウントとも決まった時刻に失敗なく出すため。動画（リール・ショート・TikTok）も同じ仕組みで出す。鍵は社長が GitHub Secrets に入れる（Claude Code は見ない）。食事・AI の鍵は名前の最後に _ACC1。試しの1本が出たら青。</p>
+<ol class="steps"><li>① Threads（2つ）</li><li>② Instagram（食事・AI）</li><li>③ Facebook ページ（2つ）</li><li>④ YouTube（2つ）</li><li>⑤ TikTok（2つ）</li></ol>
+</div></header>
+
+<section class="band"><div class="in">
+<div class="acc">
+<div class="card"><h2>スポーツ（アカウント2）</h2><p class="sub">@macachette_sports</p><div class="scroll"><table class="stack" id="t2"><thead><tr><th>媒体</th><th>出す物</th><th>今</th><th>社長の作業</th><th>青になる条件</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card food"><h2>食事・AI（アカウント1）</h2><p class="sub">鍵は _ACC1 の名前で別に入れる</p><div class="scroll"><table class="stack" id="t1"><thead><tr><th>媒体</th><th>出す物</th><th>今</th><th>社長の作業</th><th>青になる条件</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<p class="note">色：<span class="c b">青</span> 動いている　<span class="c br">青と赤</span> 動いているが自動化（鍵）がまだ　<span class="c y">黄</span> 準備中　<span class="c r">赤</span> 止めている。X（社長が貼る）と note（Muse）は今のまま。自動になった媒体から、Muse は投稿をやめて数字の集計だけにする。YouTube・TikTok は審査が通るまで、自動で上げた動画が非公開になる。</p>
+</div></section>
+
+<section class="band money"><div class="in">
+<h2>収益（売る所）を黄から青に</h2>
+<p class="sub">ココナラ・クラウドワークスは青。残りの3つ。</p>
+<div class="scroll"><table class="stack" id="tm"><thead><tr><th>どこ</th><th>今</th><th>Claude Code</th><th>社長</th><th>青になる条件</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script>{
+const C={b:'青',br:'青と赤',y:'黄',r:'赤'};
+const row=a=>'<tr>'+a.map((v,i)=>'<td>'+(i==2?'<span class="c '+v+'">'+C[v]+'</span>':v)+'</td>').join('')+'</tr>';
+const sp=[
+['Instagram','リール（動画）・カルーセル・ストーリー・フィード','b','なし','済（自動）'],
+['Threads','文＋画像・動画','r','トークンを作って入れる','翌朝 8:00 に試しの1本'],
+['Facebook ページ','文＋画像・動画・リール','r','ページの鍵を作って入れる','送る部分を作る → 試しの1本'],
+['YouTube','ショート（リールを使い回し）','br','Google で1回「許可」・審査の申し込み','審査が通ったら青'],
+['TikTok','動画・写真（リールを使い回し）','br','アプリの審査 → 鍵','審査が通ったら青']];
+const fd=[
+['Instagram','リール（動画）・カルーセル・ストーリー','b','Facebook ページとつなぐ → 鍵','スポーツと同じ仕組みで試しの1本'],
+['Threads','文＋画像・動画','br','トークンを作って入れる','翌朝 8:00 に試しの1本'],
+['Facebook ページ','文＋画像・動画・リール','y','ページに入る（Muse 1 が確認中）→ 鍵','試しの1本'],
+['YouTube','ショート（縦の動画）','br','Google で1回「許可」・審査','審査が通ったら青'],
+['TikTok','動画・写真','br','アプリの審査 → 鍵','審査が通ったら青']];
+const mo=[
+['アフィ（PR）','y','楽天の商品候補を3つ出す → リンクを note 無料部分に【PR】で入れる','楽天でリンクを作る（Muse 1 でも可）','3本出たら青'],
+['LINE スタンプ','y','8個できている。残り8個とメイン・タブ画像を作る','申請（ログイン・120円・全世界）','申請したら青'],
+['収益（ゴール）','y','ココナラ・CW の提案、アフィ・スタンプを進める','なし','1件目の売上で青']];
+document.querySelector('#t2 tbody').innerHTML=sp.map(row).join('');
+document.querySelector('#t1 tbody').innerHTML=fd.map(row).join('');
+document.querySelector('#tm tbody').innerHTML=mo.map(a=>'<tr>'+a.map((v,i)=>'<td>'+(i==1?'<span class="c '+v+'">'+C[v]+'</span>':v)+'</td>').join('')+'</tr>').join('');
+for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}</script>

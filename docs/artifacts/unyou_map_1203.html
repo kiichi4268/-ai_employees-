@@ -122,34 +122,8 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 </section>
 
 <section id="jidou">
-  <h2>全SNSの自動化（X・note 以外・12/16 社長）</h2>
-  <p class="sub">なんのため：Muse と社長の手を減らし、2つのアカウントとも決まった時刻に失敗なく出すため。動画も同じ仕組みで出す。鍵（API）は社長が GitHub Secrets に入れる（Claude Code は見ない）。食事・AI の鍵は名前の最後に <b class="in">_ACC1</b>。全部入って試しの1本が出たら青。</p>
-  <h3>スポーツ（アカウント2）</h3>
-  <div class="scroll"><table>
-    <tr><th>媒体</th><th>出す物（動画込み）</th><th>今</th><th>社長の作業</th><th>青になる条件</th></tr>
-    <tr><td class="t">Instagram</td><td>リール（動画）・カルーセル・ストーリー（画像・動画）・フィード</td><td><span class="tag now">青・自動</span></td><td>なし</td><td>済</td></tr>
-    <tr><td class="t">Threads</td><td>文＋画像・動画</td><td><span class="tag ng">赤</span></td><td>Threads のトークンを1つ作って入れる</td><td>翌朝 8:00 に試しの1本</td></tr>
-    <tr><td class="t">Facebook ページ</td><td>文＋画像・動画・リール</td><td><span class="tag ng">赤</span></td><td>ページの鍵を作って入れる</td><td>送る部分を Claude Code が作る → 試しの1本</td></tr>
-    <tr><td class="t">YouTube</td><td>ショート（縦の動画）＝リールを使い回し</td><td><span class="tag wait">青と赤</span></td><td>Google で1回「許可」→ 更新用の鍵を入れる・審査を申し込む</td><td>審査が通るまで自動の動画は非公開 → 通ったら青</td></tr>
-    <tr><td class="t">TikTok</td><td>動画・写真＝リールを使い回し</td><td><span class="tag wait">青と赤</span></td><td>アプリの審査を申し込む → 鍵を入れる</td><td>審査が通るまで自動の動画は非公開 → 通ったら青</td></tr>
-  </table></div>
-  <h3>食事・AI（アカウント1）</h3>
-  <div class="scroll"><table>
-    <tr><th>媒体</th><th>出す物（動画込み）</th><th>今</th><th>社長の作業</th><th>青になる条件</th></tr>
-    <tr><td class="t">Instagram</td><td>リール（動画）・カルーセル・ストーリー</td><td><span class="tag now">青（Muse 1 が出す）</span></td><td>Facebook ページとつなぐ → 鍵を入れる</td><td>スポーツと同じ仕組みで試しの1本</td></tr>
-    <tr><td class="t">Threads</td><td>文＋画像・動画</td><td><span class="tag wait">青と赤</span></td><td>Threads のトークンを1つ作って入れる</td><td>翌朝 8:00 に試しの1本</td></tr>
-    <tr><td class="t">Facebook ページ</td><td>文＋画像・動画・リール</td><td><span class="tag wait">黄</span></td><td>ページに入る（Muse 1 が確認中）→ ページの鍵</td><td>試しの1本</td></tr>
-    <tr><td class="t">YouTube</td><td>ショート（縦の動画）</td><td><span class="tag wait">青と赤</span></td><td>Google で1回「許可」→ 鍵・審査</td><td>審査が通ったら青</td></tr>
-    <tr><td class="t">TikTok</td><td>動画・写真</td><td><span class="tag wait">青と赤</span></td><td>アプリの審査 → 鍵</td><td>審査が通ったら青</td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:10px"><b>順番：</b>①Threads（2つ）→ ②Instagram（食事・AI）→ ③Facebook ページ（2つ）→ ④YouTube（2つ）→ ⑤TikTok（2つ）。鍵の作り方は、その番が来たら1枚ずつ渡す。自動になった媒体から、Muse は投稿をやめて数字の集計だけにする。X・note は今のまま（X＝社長が貼る、note＝Muse）。</p>
-  <h3>収益（売る所）黄 → 青</h3>
-  <div class="scroll"><table>
-    <tr><th>どこ</th><th>足りない物</th><th>ここでやる事</th><th>青になる条件</th></tr>
-    <tr><td class="t">アフィ（PR）</td><td>リンク0本</td><td>①Claude Code が楽天の商品候補を3つ出す ②社長か Muse 1 が楽天でリンクを作る ③Claude Code が note 無料部分に【PR】で入れる</td><td>3本出たら青</td></tr>
-    <tr><td class="t">LINE スタンプ</td><td>8個できている・申請前</td><td>①Claude Code が残り8個とメイン・タブ画像を作る ②社長が申請（ログイン・120円・全世界）</td><td>申請したら青</td></tr>
-    <tr><td class="t">収益（ゴール）</td><td>売上0円</td><td>CW の提案を続ける（Muse 1）・ココナラ・アフィ・スタンプ</td><td>1件目の売上で青</td></tr>
-  </table></div>
+  <h2>全SNSの自動化と収益（12/16 社長）</h2>
+  <p class="sub">X・note 以外は2つのアカウントとも自動にする（動画込み）。売る所の黄→青もこちら：<a href="https://claude.ai/artifact/PzfYeBqB7AXWBizQhEoKwX">全SNSの自動化と収益</a></p>
 </section>
 
 <section id="kaigi">
