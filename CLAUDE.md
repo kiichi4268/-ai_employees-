@@ -37,7 +37,7 @@
 - **31 逆張り発想は毎日・30 監督と同じ重さ（12/3 社長）**：会議の全テーマ・毎日の制作（ストーリー・リール・カルーセル・キャプション）で、31 が必ず「ありきたり・AI っぽい・周りと同じ」を疑い、別の角度を1つ出す。決定は 30 監督と 31 逆張り発想の両方が納得した時（31 の案を採るか・採らない理由を【着地】に1行）。
 - **Claude Code ⇄ Obsidian ⇄ Muse のループ（12/3 社長）**：依頼と答えは Obsidian 00_Inbox の連絡帳4冊（kousei/28）。Claude Code は 8:00・23:55 に Muse からの連絡帳を読み、答えを自分の連絡帳に書く。
 - **使用量の削減（12/3 社長）**：全モデルの週の使用量を最小に。返事は「会議のテーマ確認と追加」「何かあった際の注意」の2点だけを短く。まとめ実行は月曜（容量次第）。それまでは今ある Artifact 11個を軸に整理し、新しい物は増やさない。.claudeignore を守り、重い物は読まない。
-- **運用マップ一本化（12/3 社長）**：Artifact は「マカシェット運用マップ 12月」（https://claude.ai/artifact/8ZHHqf5mojWGhmxNLNqU5F）1枚にまとめた。**会議のあとに毎回更新するのは、図解と Artifact 3枚＝「マカシェット運用マップ 12月」「だれがいつ動くか」（https://claude.ai/artifact/N7tqozgfyb8JPmagfe2FUJ）「終わっていない内容」（https://claude.ai/artifact/Lz9rsJARM8TNyjfQJDYkZC・元は docs/artifacts/mikanryou.html。元の「だれがいつ動くか」は ichinichi_1208.html）（12/8 社長）**（ほかの Artifact は増やさない。使っていない Artifact 35個は 12/8 に削除）。PDCA の回し方は Claude Code が設計（地図の「PDCA の回し方」）。アフィリエイトは **A8・楽天（Amazon は審査待ち。通ったら同じルールで使う・12/4 社長）**・必ず「PR」を冒頭に。Claude Code・Muse から note の無料部分・YouTube 通常動画の説明欄・X・Threads へ。**公式LINE の配信には貼らない**（楽天は禁止・A8 も登録外は禁止）。
+- **運用マップ一本化（12/3 社長）**：Artifact は「マカシェット運用マップ 12月」（https://claude.ai/artifact/8ZHHqf5mojWGhmxNLNqU5F）1枚にまとめた。**会議のあとに毎回更新するのは、図解と Artifact 3枚＝「マカシェット運用マップ 12月」「だれがいつ動くか」（https://claude.ai/artifact/N7tqozgfyb8JPmagfe2FUJ）「終わっていない内容」（https://claude.ai/artifact/Lz9rsJARM8TNyjfQJDYkZC・元は docs/artifacts/mikanryou.html。元の「だれがいつ動くか」は ichinichi_1208.html）（12/8 社長）**（ほかの Artifact は増やさない。使っていない Artifact 35個は 12/8 に削除）。**Artifact を出す前に `node tools/check_artifacts.js` で5つとも表示が止まっていないか確かめる（12/16・12/14 から引用符の抜けで表示が止まっていたため）。**PDCA の回し方は Claude Code が設計（地図の「PDCA の回し方」）。アフィリエイトは **A8・楽天（Amazon は審査待ち。通ったら同じルールで使う・12/4 社長）**・必ず「PR」を冒頭に。Claude Code・Muse から note の無料部分・YouTube 通常動画の説明欄・X・Threads へ。**公式LINE の配信には貼らない**（楽天は禁止・A8 も登録外は禁止）。
 - **知識ドキュメントのタブ①〜⑪と「毎日もっと良くする」（12/4 社長）**：「知識_ここに貼るだけ」（Google ドキュメント 1Hpcoy3a2lmKAtUP16mxS-EIOliK5nbVZYC2HLNirI5M）は ①Claude Code を良くする ②Muse を良くする ③全媒体の見本 ④今の運用から収益 ⑤欠番 ⑥マーケティング ⑦HP・SEO ⑧イベントアプリの集客 ⑨note 収益化の流れ ⑩文書構成 ⑪LINE スタンプの収益化（⑫以降は必要になったら足す・迷ったら①）。8:00・23:55 に全部読み、今より良くなる物だけ取り込む。**削除は基本しない。消す・差し替える必要がある時は、先に Obsidian（00_Inbox に「控え_〜」）へ保存してから（12/14 社長。知識ドキュメント・連絡帳ファイル・ほかの Drive の物すべて）**。メモで終わらせず、Obsidian のハブ・毎晩の会議と PDCA・運用マップ・原版の作り方に毎日入れて、昨日より今日を良くする。⑦と止めている導線は設計と知識だけ（勝手に公開・変更しない）。
 - 加藤さんからの修正・決定は、毎回「加藤からの修正・決定」シートに1行で記録する。列は「日付／媒体／種類／加藤さんの指示（そのまま）／決まったこと／反映先」。
 - 決めた日程や型は固定しない。修正を繰り返して変えていく方針。
@@ -73,7 +73,7 @@
 
 - Instagram 以外（他のSNS・イベントアプリの告知文・Muse が貼る所）の公式LINE URL は **https://lin.ee/QuIhlkl**（11/18 加藤さん）。Instagram は下のとおり変えない。
 - Instagram @macachette_sports ／ 公式LINE https://lin.ee/T93OXDF（LINE ID **@827lnqaq**、QR は studio/assets/line_qr.png。11/12 からストーリー③に QR と ID を入れる。11/18 から QR の中身は経路つき https://lin.ee/YBb7Xtb（instagram/story_qr）。媒体ごとの経路URLは ai_employees/LINE_ROUTES.md）／ リンク一覧 https://fanme.link/@0966712221a41fa899c2（**Instagram のプロフィールのリンクは公式LINE に直通・1タップ**。11/28 加藤さん）
-- 設計書（claude.ai）：https://claude.ai/artifact/B2tHqPS45h9HtCVAHMJZXh
+- 設計書（claude.ai）：12/16 社長の OK で削除（控えは Obsidian 00_Inbox「控え_Artifact_設計書_1216.md」）
   - 控えは `docs/handover/設計書_*.md`。中身は「設計書／11月 投稿表／投稿企画（型とテーマ案）／ストーリー 11/2〜11/8／12月 告知デザイン・動画プロンプト」
 - Drive「Macachette素材」 `1zK_ThUGsYEbrzFdNArXtEI6pbOp2IVAL`
   - 「2026-11」 `1VZ-FrvQv9JczVVUoBYR3gKZP-nZu4glg`：イベントごとのフォルダ「日付_種目_会場」。開催した日の夜に写真が入る
@@ -196,6 +196,6 @@
 - 同じ時刻のストーリー3本が全部出るか（加藤さんがテスト予定）
 
 - **12/4 夜 社長の答え**：①note の値段は Muse で決めた段階価格（500→980→1,980円）②note の本数は固定せず、会議の議題で直していく ③Amazon アソシエイトは審査待ち ④A8・楽天は登録済み（のはず）⑤ココナラは 12/5 に出品 ⑥Peatix は止めない ⑦つなげーとの8件はマカシェットの開催 ⑧Gmail のブロックは対応済み ⑨Threads のトークンはまだ（12/7 の移行はトークンが来てから）⑩雑司が谷体育館は Claude Code が調べる（済）⑪テーマ23の分け方9つは一旦これで・増えるかも ⑫迷っていた6つも全部「いる」
-- **Artifact は2枚（12/4 社長）**：「マカシェット運用マップ 12月」（会議のあとに更新）と「マカシェット 5つの柱」（https://claude.ai/artifact/GDZfw3dbcJJDDSuDGyfFsN・内容の確認・コンセプト・ゴール・Claude Code のルール・収益の目処。元は docs/artifacts/gohashira_1204.html）。2枚は混ぜない。ほかは増やさない
+- **Artifact は2枚（12/4 社長）**：「マカシェット運用マップ 12月」（会議のあとに更新）と「マカシェット 5つの柱」（https://claude.ai/artifact/GDZfw3dbcJJDDSuDGyfFsN・内容の確認・コンセプト・ゴール・Claude Code のルール・収益の目処。元は docs/artifacts/gohashira_1204.html）。2枚は混ぜない。ほかは増やさない。**5つの柱は残し、会議のあとに中身が変わったら毎回更新する（12/16 社長「常に更新」）**
 - **Muse 1〜4 体制（12/4 社長）**：Muse 1＝食事・AI の投稿と集計／Muse 2＝スポーツの投稿と集計／Muse 3＝食事・AI の見本と情報集め／Muse 4＝スポーツの見本と情報集め。つなぎ方：社長→Claude Code／Claude Code⇄Obsidian・Instagram・Threads・シート・Google ドキュメント／Muse 1〜4⇄Obsidian（1・2＝投稿系・数字系、3・4＝見本系・知識系）／Muse 3・4⇄シート・Google ドキュメント。調べ物（6:30・21:30）は Muse 3・4 へ移る。連絡帳は今の4冊のまま、Muse 3・4 の分は2人が動き出す時に足す（kousei/28）
 - **Muse は3人に（12/5 社長・上の「Muse 1〜4 体制」を上書き）**：Muse 1＝食事・AI の投稿と集計／Muse 2＝スポーツの投稿と集計／Muse 3＝食事・AI とスポーツ両方の見本と情報集め（3・4 を1人に）。全員ちがう Google アカウント。Muse 3 は 12/5 に社長が共有してつなぐ（指示文は kousei/prompts/Muse3.md）。地図の色は 青＝動いている／黄＝未連携・準備中／赤＝止めている・承認待ち。**ココナラ・クラウドワークスは 12/5 から Muse 1 に一本化（Muse 2 は終わり）**・アフィは社長と Muse 1・2 で動かし、**何かしたら必ずシート「収益の動き」に1行**、Claude Code が 8:00・23:55 に読んで、動いた時と2日止まった時だけ社長へ。他の媒体の数字は結果だけ伝える。流れと棚卸しは kousei/29_収益の回し方.md。**Claude Code が何かを実行する時は、先に社長へ一言（12/5）。** 地図の白い太枠＋黄色の動く線は「いまの時間に動いている所」だけ

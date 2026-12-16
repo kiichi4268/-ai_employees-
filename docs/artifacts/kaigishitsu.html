@@ -52,14 +52,14 @@ button:disabled{opacity:.45;cursor:default}
 </style>
 
 <div class="wrap">
-  <header><div><h1>マカシェット会議室</h1><div class="meta" id="meta">23:55 の会議のあと・5ステップ・社長はいつでも話せます</div></div><div class="meta" id="clock">00:00</div></header>
+  <header><div><h1>マカシェット会議室</h1><div class="meta" id="meta">23:55 の会議のあと・5ステップ・社長はいつでも話せます</div></div><div style="display:flex;align-items:center;gap:8px"><span id="snd" style="display:inline-block;width:40px;height:40px"></span><div class="meta" id="clock">00:00</div></div></header><div class="meta" id="vs" style="color:var(--yel)"></div>
   <div class="steps" id="steps"></div>
   <div class="grid" id="grid"></div>
   <div class="cap" id="cap"><b>議長</b><p>「会議に入る」を押すと始まります。</p></div>
   <div id="panel"></div>
   <div class="bar" id="act"></div>
   <div class="bar" id="bar">
-    <button class="go" id="enter">会議に入る</button>
+    <button class="go" id="enterPL">プロラインの会議に入る</button> <button id="enter">ほかの議題で入る</button>
   </div>
   <p class="note">Muse 1〜3 は外部のアプリのため、ここでは担当と連絡帳の内容をもとに代役の AI が話します。本人の意見は翌朝 7:00 に連絡帳で返します。結果は保存され、Claude Code が翌朝 8:00 に読みます。</p>
   <div class="log"><details><summary>会議の記録</summary><ol id="log"></ol></details></div>
@@ -69,22 +69,30 @@ button:disabled{opacity:.45;cursor:default}
 {
 const CONTEXT = `会社：マカシェット（運営 BARマカシェット）。東京で社会人向けのスポーツイベント（バド・卓球・バレー・野球、参加費1,500円、ほとんど1人参加、初心者7割・経験者3割くらい）を開く。
 目標：イベント以外の収益で月25万円。今はイベント以外の売上0円。
-数字（12/11）：Instagram @macachette_sports フォロワー303・閲覧277・リーチ142（フォロワー外103）・プロフィールアクセス2・リンクタップ0。公式LINE 55人（12/10）。
-収益の状態：ココナラ2件（30日の閲覧29・問い合わせ0）。②に「まず診断3,000円」を足す予定。クラウドワークス：まさAIへ台本1本5,000円の見積もり済み・返事待ち。案件候補は3日0件。note 有料は段階価格。A8・楽天のリンク0本。LINEスタンプ準備中。
-媒体：Threads と Facebook は社長の鍵の作業待ち。X は社長の Chrome で投稿。
-開催：12/12 まもり山テラス 13名で開催、12/13 巣鴨体育館 3名で開催確定、次は 12/19 卓球。
+数字（12/15）：Instagram @macachette_sports フォロワー302・閲覧90・リーチ19・プロフィールアクセス6・リンクタップ0。公式LINE 60人（12/14）。
+収益の状態：ココナラ3件（「まず診断3,000円」12/13 公開・問い合わせ0）。クラウドワークス：提案9本・返事0・受注0、12/16 10:00 に3本追加。note 有料は段階価格。A8・楽天のリンク0本。LINEスタンプ準備中。
+媒体の今（12/16 夕方）：青＝Instagram・note 無料（毎日。12/16 も公開）・プロライン。黄＝X（A2-16〜21 の予約を社長がセットしたか未確認）・TikTok（ログイン切れの可能性。12/17 19:00 までに戻らなければ保留）・note 有料（12/17 木の原稿がまだ。今夜21:00 に Claude Code が入れる）・YouTube（12/17 19:00・12/18 21:00 に予定どおり）。赤＝Facebook（API ができるまで止める）・Threads（社長の鍵待ち）。
+プロライン（12/16 Muse 2 で全部済み）：予約完了文の統一と「内容：」行の削除・お問い合わせ通知オン・タグ「予約済み」・フットサルの持ち物・1/6 を 18:00-21:00 に・予約フォーム（名前カナ・年代・性別）・キャンセル期限を当日の開始時刻まで（500円全額返金）・Googleカレンダー連携。残り：1/1 にボタンを1月へ切り替え／本物の予約で予約一覧にフォームの答えが出るか（今は予約0件）。
+開催：次は 12/19 卓球（大久保プラザ・確認済み3名・募集継続）。12/27 卓球と 12/29 バドに、つなげーとで各1名。1月の告知から受付は「名前を伝えて支払うだけ」。プロライン：社長は日程を入れるだけ・設定は Muse 2（控えを取ってから・配信なし）。公式LINE の一斉配信は12月の上限に達したため1月まで出さない。
+プロラインの詳しい状態（12/16 夕方・議題がプロラインの時に使う）：
+・役割：社長は毎月のスポーツの日程と食事（カレー）の日程を入れるだけ。設定は全部 Muse 2（変える前に控えを取る・配信しない・消さない）。
+・申し込みの流れ（1月から）：公式LINE →「1月のスポーツイベント」（カード10枚＋1/28は文字）→ 種目別カレンダー（バド・卓球・バレー・フットサル・バスケ・野球の6つ＋カレー。全8カレンダー）→ 予約金500円を Square で先払い → 当日、受付で名前を伝えて残り1,000円を払う。参加受付証・合言葉・Googleフォームはやめた。
+・カレンダーの設定（全8つ・12/16 で済み）：定員15（1/6も15）・締切は開始30分前・予約フォームは名前（カナ）・年代・性別が必須で友だち情報に保存・予約したらタグ「予約済み」・予約完了文は統一し「内容：」の行を削除・キャンセルは当日の開始時刻まで受付で500円を Square から全額自動返金・お問い合わせ通知はメールでオン・フットサルの持ち物を修正・1/6 は 18:00-21:00・Googleカレンダー連携も済み。
+・まだの事：①1/1 に「◯月のスポーツイベント」のボタンを1月に切り替える（Muse 2・控えを取ってから）②予約一覧にフォームの答えが出るかは、予約0件のため未確認（最初の1件で見る）③1/9 バドの表示が 18:00-20:00 のまま（正しくは 18:00-21:00・社長が直す）④12/30 野球の参加受付証カード・1/10 野球のカードが無い・1/28 の曜日表示（社長の判断待ち）⑤Square の入金先口座の再登録（社長）⑥お客さん側の予約画面の見え方の最終確認（Muse 2）。
+・決まり：公式LINE の一斉配信は12月の上限に達したので1月まで出さない（キーワード応答・メニュー・1対1の返信は可）。自動返信のデフォルトは今は触らない（社長）。
 話し方（12/12 社長「意味ないラリーはやめて」）：社長の言葉を言い直して繰り返さない（復唱しない）。「了解です」「整理します」で始めない。前に出た内容はくり返さず、新しい事だけを1〜2文・120字までで言う。言う事が無い人は発言しない。
 決まり：開催・人数・お金・契約は社長が決める。公式LINE には何も出さない。見ていない事は書かない。31 逆張りは 30 監督と同じ重さ。会議のテーマは「全媒体を青に」「収益を出すには」が毎晩の柱。`;
 const P = [
  {id:"chair",name:"議長",ab:"議",c:"#18a0b2",v:"buttery",role:"議長。会議の進行と論点の整理だけを行う"},
  {id:"m1",name:"Muse 1（代役）",ab:"M1",c:"#e0b800",v:"airy",role:"食事・AI の投稿と集計、ココナラ・クラウドワークス担当。毎日22:30に確認。昼カレー会（12/13・16・20・23・27・30）の告知準備中"},
- {id:"m2",name:"Muse 2（代役）",ab:"M2",c:"#6ebe5a",v:"glassy",role:"スポーツの他SNS投稿と集計、イベントアプリ7媒体、公式LINE朝チェック。Facebook のスポーツのページが見えない問題を抱える"},
+ {id:"m2",name:"Muse 2（代役）",ab:"M2",c:"#6ebe5a",v:"glassy",role:"スポーツの他SNS投稿と集計、イベントアプリ7媒体、公式LINE朝チェック、プロラインの設定（控えを取ってから・配信なし）。Facebook のスポーツのページが見えない問題を抱える"},
  {id:"m3",name:"Muse 3（代役）",ab:"M3",c:"#f08c3c",v:"rounded",role:"見本と情報集め。プロラインを読み込み中。Instagram はログインなしでは見られない。ココナラの売れ筋は入口3,000円から段階"},
  {id:"k30",name:"30 監督",ab:"30",c:"#e5484d",v:"buttery",role:"品質と決定を導く。全員が同じ考えになるよう論点をまとめる"},
  {id:"k31",name:"31 逆張り",ab:"31",c:"#966ed2",v:"glassy",role:"ありきたり・AIっぽい・周りと同じを疑い、別の角度を1つ出す"}];
 const STEPS=["議題とゴール","初期意見","話し合い・確認","最後の質問","結論とタスク"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let preTheme="";
 let step=-1, rec=[], theme="", goal="", issues=[], owner=[], t0=0, sample=null, tts=null, dict=null, db=null, docId="";
 let queue=[], waiter=null, cut=false, draining=false, ended=false, holding=false;
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -107,12 +115,18 @@ async function speakAll(lines){
       const part=lines.slice(i);
       const off=tts.onLine(({id})=>{ at=i+(+id); const l=lines[at]; if(l) say(l.who,l.text); });
       try{ await tts.speak(part.map((l,k)=>({text:l.text,voice:byId[l.who]?.v||"buttery",id:String(k),language:"ja"})),{rate:1.15}); i=lines.length; }
-      catch(e){ if(cut) i=at+1; else { part.forEach(l=>{ if(!rec.find(r=>r.text===l.text)) say(l.who,l.text); }); i=lines.length; } }
+      catch(e){ if(!cut){ vs("音声が止まりました："+(VE[e&&e.code]||(e&&e.code)||"不明")); if(e&&e.code==="rate_limited") waitBack(e.retryAfterMs); } if(cut) i=at+1; else { part.forEach(l=>{ if(!rec.find(r=>r.text===l.text)) say(l.who,l.text); }); i=lines.length; } }
       finally{ off&&off(); }
     }
     if(queue.length) await drain();
   }
 }
+const VE={no_gesture:"画面をタップしてから、もう一度「会議に入る」を押してください",busy:"マイクを使っている間は声が出ません",stopped:"スピーカーがオフか、止めるボタンが押されました。右上のスピーカーをタップしてください",not_granted:"この会議室の読み上げがオフです。画面右上の「…」→ 権限 で読み上げをオンにしてください",rate_limited:"1時間に読める量を超えました。少し待つと戻ります",unavailable:"音声サービスが一時的に使えません",upstream_error:"音声サービスが一時的に使えません",invalid_argument:"文が長すぎました"};
+function vs(t){ $("vs").textContent=t; }
+let backT=null;
+function waitBack(ms){ clearInterval(backT); const end=Date.now()+(ms>0?ms:600000); const known=ms>0;
+  backT=setInterval(()=>{ const left=end-Date.now(); if(left<=0){ clearInterval(backT); vs("音声が戻りました。画面をタップすると、次の発言から声が出ます。"); return; }
+    const m=Math.ceil(left/60000); vs(known?("音声の上限です。あと約"+m+"分で戻ります（字幕で続けています）"):("音声の上限です。戻るまでの時間は不明。約"+m+"分後にもう一度試します（字幕で続けています）")); },1000); }
 function roster(){ return P.map(p=>`${p.id}：${p.name}＝${p.role}`).join("\n"); }
 async function ask(task,shape){
   $("cap").innerHTML=`<b>議長</b><p>考えています…（社長はいつでも話せます）</p>`;
@@ -171,8 +185,9 @@ async function retry(fn){ for(;;){ try{ return await fn(); }catch(e){ fail(e); a
 // 1 議題とゴール
 async function s1(){
   step=0; steps();
-  await speakAll([{who:"chair",text:"会議を始めます。社長、今日の議題を教えてください。途中でもいつでも話してください。"}]);
-  theme=await waitOwner("例：12月中に収益1件目を取るには");
+  if(preTheme){ theme=preTheme; await speakAll([{who:"chair",text:"会議を始めます。今日の議題はプロラインです。1月の申し込みを、まちがいなく受けられる形にします。途中でもいつでも話してください。"}]); }
+  else { await speakAll([{who:"chair",text:"会議を始めます。社長、今日の議題を教えてください。途中でもいつでも話してください。"}]);
+  theme=await waitOwner("例：12月中に収益1件目を取るには"); }
   const r=await retry(()=>ask("議題を受けて、今回達成すべきゴールを1文で宣言する（何を・いつまでに・どの数字か）。",'{"goal":"..."}'));
   goal=r.goal;
   await speakAll([{who:"chair",text:"ゴールは、"+goal+" これで進めてよいですか。"}]);
@@ -221,11 +236,14 @@ async function s5(){
 }
 grid(""); steps();
 setInterval(()=>{ if(!t0||ended) return; const s=Math.floor((Date.now()-t0)/1000); $("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); },1000);
+$("enterPL").onclick=()=>{ preTheme="プロライン：1月の申し込み（予約・500円の先払い・キャンセル返金・当日の受付）をまちがいなく受けられる形にする。残っている6つの扱いを決める"; $("enter").onclick(); };
 $("enter").onclick=async()=>{
   t0=Date.now(); const d=new Date(); docId=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}_${d.getHours()}${String(d.getMinutes()).padStart(2,"0")}`;
   $("bar").innerHTML=`<button disabled>つないでいます…</button>`;
   const use=n=>(window.claude?.use?window.claude.use(n):Promise.resolve(null)).catch(()=>null);
   [sample,tts,dict,db]=await Promise.all([use("sample"),use("tts"),use("dictation"),use("db")]);
+  if(!tts){ vs("音声：この画面では声が出せません（スマホの Claude アプリ・Safari・Firefox は不可）。パソコンの Chrome で claude.ai を開くと出ます。今は字幕で進みます。"); }
+  else { try{ const own=await (tts.soundButton?tts.soundButton($("snd"),{tone:"dark"}):false); if(own) vs("音声：右上のスピーカーをタップすると声が出ます"); tts.onSound?.(e=>{ if(e.drawn) vs(e.on?"音声：オン":"音声：オフ（右上のスピーカーをタップ）"); }); }catch(_){} }
   if(!sample){ $("cap").innerHTML=`<b>議長</b><p>この画面では AI メンバーを呼べません。claude.ai でサインインして開いてください。</p>`; $("bar").innerHTML=""; return; }
   ownerBar();
   await s1(); await s2(); await s3(); await s4(); await s5();
