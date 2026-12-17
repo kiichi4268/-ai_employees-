@@ -4,3 +4,8 @@ checked_at,what,secret,token_set,id_set,ok,account,id_match,note
 2026-12-17 21:57,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
 2026-12-17 21:57,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,no,no,未設定,,,
 2026-12-17 21:57,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,yes,飲食店のイベント,yes,graph.facebook.com
+2026-12-18 04:26,Instagram 食事・AI,INSTAGRAM_ACCESS_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Error validating access token: Session has expired on Thursday, 17-Dec-26 04:00:00 PST. The current time is Thursday, 17"
+2026-12-18 04:26,Threads スポーツ,THREADS_ACCESS_TOKEN,yes,-,yes,macachette_sports,-,graph.threads.net
+2026-12-18 04:26,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
+2026-12-18 04:26,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,no,no,未設定,,,
+2026-12-18 04:26,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Error validating access token: Session has expired on Thursday, 17-Dec-26 06:00:00 PST. The current time is Thursday, 17"
