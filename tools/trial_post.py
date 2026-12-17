@@ -1,7 +1,7 @@
 """試しの投稿（12/17 社長「今日から・Muse と並行で・3日大丈夫なら Claude Code へ」）。
 content/trial/queue.json のうち、日付が今日（日本時間）以前で、まだ出していない物を出す。
 結果は data/insights/trial_posts.csv（出した時刻・どこ・成功か・URL かエラー）。鍵の値は出さない。"""
-import csv, json, os, datetime, urllib.request, urllib.parse, urllib.error
+import csv, json, os, time, datetime, urllib.request, urllib.parse, urllib.error
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 now = datetime.datetime.now(JST)
@@ -39,9 +39,28 @@ for p in json.load(open("content/trial/queue.json", encoding="utf-8")):
             raise RuntimeError("鍵が未設定")
         if p["to"] == "threads":
             api = "https://graph.threads.net/v1.0"
+            # 二重投稿を防ぐ：最近の投稿に同じ文があれば、出し済みとして記録だけする（12/18）
+            recent = call("GET", f"{api}/me/threads", {"fields": "text,permalink", "limit": 10, "access_token": tok}).get("data", [])
+            same = [r for r in recent if (r.get("text") or "").strip() == p["text"].strip()]
+            if same:
+                row.update(ok="yes", url=same[0].get("permalink", ""), note="出し済みを見つけた（出し直していない）")
+                rows.append(row); print(row); continue
             c = call("POST", f"{api}/me/threads", {"media_type": "TEXT", "text": p["text"], "access_token": tok})["id"]
-            mid = call("POST", f"{api}/me/threads_publish", {"creation_id": c, "access_token": tok})["id"]
-            row["url"] = call("GET", f"{api}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink", mid)
+            time.sleep(10)  # 箱ができるのを待ってから出す
+            mid = None
+            for i in range(3):
+                try:
+                    mid = call("POST", f"{api}/me/threads_publish", {"creation_id": c, "access_token": tok})["id"]
+                    break
+                except urllib.error.HTTPError:
+                    if i == 2:
+                        raise
+                    time.sleep(20)
+            row["ok"] = "yes"  # 出せた。URL が取れなくても成功に数える
+            try:
+                row["url"] = call("GET", f"{api}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink", mid)
+            except Exception:
+                row["url"] = mid
         elif p["to"] == "facebook":
             page = os.environ.get(p["page"], "")
             if not page:

@@ -1,8 +1,31 @@
 [
-  {"id": "1217-th-sports", "date": "2026-12-17", "to": "threads", "token": "THREADS_ACCESS_TOKEN",
-   "text": "12/19(土) 卓球、まだ参加枠あります🏓\n\n大久保プラザ（大久保駅・新大久保駅すぐ）12:20-15:20\n初心者7割・経験者3割くらい。ほとんどが1人参加です。ラケットの貸出もあります。\n\n参加費1,500円（当日、現金またはPayPay）\n申し込みは公式LINEから👉 https://lin.ee/QuIhlkl"},
-  {"id": "1217-th-ai", "date": "2026-12-17", "to": "threads", "token": "THREADS_ACCESS_TOKEN_ACC1",
-   "text": "今日、AIに任せている投稿の仕組みに Threads を足しました。\n\n人がやるのは「鍵を入れる」と「最後に見る」だけ。\n文を作る・時間どおりに出す・失敗したら知らせる、はAIの仕事です。\n\nまず3日、手で出している投稿と並べて試します。うまくいったら、中身を note に書きます。"},
-  {"id": "1217-fb-ai", "date": "2026-12-17", "to": "facebook", "token": "FACEBOOK_PAGE_TOKEN_ACC1", "page": "FACEBOOK_PAGE_ID_ACC1",
-   "text": "このページでは、ごはんの会のお知らせと、AIを使って運営を軽くしている話を出していきます。\n\nお知らせは公式LINEでも受け取れます👉 https://lin.ee/QuIhlkl"}
+ {
+  "id": "1217-th-sports",
+  "date": "2026-12-17",
+  "to": "threads",
+  "token": "THREADS_ACCESS_TOKEN",
+  "text": "12/19(土) 卓球、まだ参加枠あります🏓\n\n大久保プラザ（大久保駅・新大久保駅すぐ）12:20-15:20\n初心者7割・経験者3割くらい。ほとんどが1人参加です。ラケットの貸出もあります。\n\n参加費1,500円（当日、現金またはPayPay）\n申し込みは公式LINEから👉 https://lin.ee/QuIhlkl"
+ },
+ {
+  "id": "1217-th-ai",
+  "date": "2026-12-17",
+  "to": "threads",
+  "token": "THREADS_ACCESS_TOKEN_ACC1",
+  "text": "今日、AIに任せている投稿の仕組みに Threads を足しました。\n\n人がやるのは「鍵を入れる」と「最後に見る」だけ。\n文を作る・時間どおりに出す・失敗したら知らせる、はAIの仕事です。\n\nまず3日、手で出している投稿と並べて試します。うまくいったら、中身を note に書きます。"
+ },
+ {
+  "id": "1217-fb-ai",
+  "date": "2026-12-17",
+  "to": "facebook",
+  "token": "FACEBOOK_PAGE_TOKEN_ACC1",
+  "page": "FACEBOOK_PAGE_ID_ACC1",
+  "text": "このページでは、ごはんの会のお知らせと、AIを使って運営を軽くしている話を出していきます。\n\nお知らせは公式LINEでも受け取れます👉 https://lin.ee/QuIhlkl"
+ },
+ {
+  "id": "1218-th-ai",
+  "date": "2026-12-18",
+  "to": "threads",
+  "token": "THREADS_ACCESS_TOKEN_ACC1",
+  "text": "試し2日目。\n\n昨日の1本は、予定の時間に1回で出ました。\nもう1つのアカウントは、鍵の権限が足りず止まりました。\n\n失敗した理由が1行で残るので、直す所がすぐ分かります。\n人が毎回画面を開いて確かめるより、ここが一番ラクになった所です。"
+ }
 ]
