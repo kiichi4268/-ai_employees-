@@ -1,4 +1,4 @@
-# 食事・AI（アカウント1）の Instagram の鍵が使えるかを確かめる（12/17 社長が Secrets に _ACC1 を入れた）。
+# 社長が Secrets に入れた SNS の鍵（Instagram 食事・AI／Threads 2つ／Facebook ページ 2つ）が使えるかを、まとめて確かめる（12/17）。
 # main に入った時に1回と、毎晩 23:52（日本時間）に動く。鍵の値は出さず、結果だけ data/insights/acc1_check.csv へ。
 name: ig_acc1_check
 
@@ -23,10 +23,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: check ACC1 token
+      - name: check tokens
         env:
           INSTAGRAM_ACCESS_TOKEN_ACC1: ${{ secrets.INSTAGRAM_ACCESS_TOKEN_ACC1 }}
           INSTAGRAM_USER_ID_ACC1: ${{ secrets.INSTAGRAM_USER_ID_ACC1 }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN_ACC1: ${{ secrets.THREADS_ACCESS_TOKEN_ACC1 }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN_ACC1: ${{ secrets.FACEBOOK_PAGE_TOKEN_ACC1 }}
+          FACEBOOK_PAGE_ID_ACC1: ${{ secrets.FACEBOOK_PAGE_ID_ACC1 }}
         run: python3 tools/ig_acc1_check.py
       - name: save result to main
         run: |
