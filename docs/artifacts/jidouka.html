@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b33);--ink:light-dark(#142a5c,#eef3ff);--mut:light-dark(#56637f,#a9b6d3);--line:light-dark(#dde4ef,#2a3a5e);--teal:#18a0b2;--yel:#ffec1e;--navy:#142a5c;--blue:#cfe4ff;--red:#ffc9c9;--ylw:#fff1a0}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b33);--ink:light-dark(#142a5c,#eef3ff);--mut:light-dark(#56637f,#a9b6d3);--line:light-dark(#dde4ef,#2a3a5e);--teal:#18a0b2;--yel:#ffec1e;--navy:#142a5c;--blue:#7fbcff;--red:#ffc9c9;--ylw:#fff1a0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
@@ -36,6 +36,7 @@ td:first-child{font-weight:800;white-space:nowrap}
 <p>なんのため：Muse と社長の手を減らし、2つのアカウントとも決まった時刻に失敗なく出すため。動画（リール・ショート・TikTok）も同じ仕組みで出す。鍵は社長が GitHub Secrets に入れる（Claude Code は見ない）。食事・AI の鍵は名前の最後に _ACC1。試しの1本が出たら青。</p>
 <ol class="steps"><li>① Threads（2つ）</li><li>② Instagram（食事・AI）</li><li>③ Facebook ページ（2つ）</li><li>④ YouTube（2つ）</li><li>⑤ TikTok（2つ）</li></ol>
 <p class="note"><b>12/17 社長：</b>先に①〜③を終わらせる。運用が落ち着いてから④・⑤（それまで YouTube・TikTok は今のまま Muse が出す）。</p>
+<p class="note"><b>12/17 夜の確認：</b>Threads 2つ・Facebook 食事・AI は使える。Instagram 食事・AI は鍵の期限切れ（延長して入れ直す）。Facebook スポーツはまだ。鍵の確認は毎晩 23:52 に自動で動く。</p>
 </div></header>
 
 <section class="band"><div class="in">
@@ -57,14 +58,14 @@ const C={b:'青',br:'青と赤',y:'黄',r:'赤'};
 const row=a=>'<tr>'+a.map((v,i)=>'<td>'+(i==2?'<span class="c '+v+'">'+C[v]+'</span>':v)+'</td>').join('')+'</tr>';
 const sp=[
 ['Instagram','リール（動画）・カルーセル・ストーリー・フィード','b','なし','済（自動）'],
-['Threads','文＋画像・動画','r','トークンを作って入れる','翌朝 8:00 に試しの1本'],
-['Facebook ページ','文＋画像・動画・リール','r','ページの鍵を作って入れる','送る部分を作る → 試しの1本'],
+['Threads','文＋画像・動画','y','済（12/17 入れた・@macachette_sports で使えると確認）','12/18 に試しの1本 → 3日失敗0で青'],
+['Facebook ページ','文＋画像・動画・リール','r','ページの鍵と ID を入れる（まだ）','送る部分を作る → 試しの1本'],
 ['YouTube','ショート（リールを使い回し）','br','Google で1回「許可」・審査の申し込み','審査が通ったら青'],
 ['TikTok','動画・写真（リールを使い回し）','br','アプリの審査 → 鍵','審査が通ったら青']];
 const fd=[
-['Instagram','リール（動画）・カルーセル・ストーリー','br','Facebook ページとつなぐ → 鍵','スポーツと同じ仕組みで試しの1本'],
-['Threads','文＋画像・動画','br','トークンを作って入れる','翌朝 8:00 に試しの1本'],
-['Facebook ページ','文＋画像・動画・リール','y','ページに入る（Muse 1 が確認中）→ 鍵','試しの1本'],
+['Instagram','リール（動画）・カルーセル・ストーリー','y','鍵を「延長」して入れ直す（12/17 に入れた鍵は1時間の物で期限切れ）','23:52 の確認で使えたら → 試しの1本 → 3日失敗0で青'],
+['Threads','文＋画像・動画','y','済（12/17 入れた・@kkbirthday0129 で使えると確認）','12/18 に試しの1本 → 3日失敗0で青'],
+['Facebook ページ','文＋画像・動画・リール','y','済（12/17 入れた・ページ「飲食店のイベント」で確認）','送る部分を作る → 試しの1本 → 3日失敗0で青'],
 ['YouTube','ショート（縦の動画）','br','Google で1回「許可」・審査','審査が通ったら青'],
 ['TikTok','動画・写真','br','アプリの審査 → 鍵','審査が通ったら青'],
 ['WordPress（HP）','お知らせ・記事（note の転用）・日程の更新','b','なし（Muse 1 が管理）','Muse 1 が出して青のまま。自動にはしない']];

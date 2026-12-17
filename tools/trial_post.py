@@ -1,0 +1,66 @@
+"""試しの投稿（12/17 社長「今日から・Muse と並行で・3日大丈夫なら Claude Code へ」）。
+content/trial/queue.json のうち、日付が今日（日本時間）以前で、まだ出していない物を出す。
+結果は data/insights/trial_posts.csv（出した時刻・どこ・成功か・URL かエラー）。鍵の値は出さない。"""
+import csv, json, os, datetime, urllib.request, urllib.parse, urllib.error
+
+JST = datetime.timezone(datetime.timedelta(hours=9))
+now = datetime.datetime.now(JST)
+today = now.strftime("%Y-%m-%d")
+LOG = "data/insights/trial_posts.csv"
+
+def call(method, url, params):
+    data = urllib.parse.urlencode(params).encode()
+    if method == "GET":
+        url, data = url + "?" + data.decode(), None
+    with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method), timeout=60) as r:
+        return json.load(r)
+
+def err(e):
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            return json.load(e).get("error", {}).get("message", "")[:150]
+        except Exception:
+            return f"HTTP {e.code}"
+    return type(e).__name__
+
+done = set()
+if os.path.exists(LOG):
+    with open(LOG, encoding="utf-8") as f:
+        done = {r["id"] for r in csv.DictReader(f) if r["ok"] == "yes"}
+
+rows = []
+for p in json.load(open("content/trial/queue.json", encoding="utf-8")):
+    if p["date"] > today or p["id"] in done:
+        continue
+    tok = os.environ.get(p["token"], "")
+    row = {"posted_at": now.strftime("%Y-%m-%d %H:%M"), "id": p["id"], "to": p["to"], "ok": "no", "url": "", "note": ""}
+    try:
+        if not tok:
+            raise RuntimeError("鍵が未設定")
+        if p["to"] == "threads":
+            api = "https://graph.threads.net/v1.0"
+            c = call("POST", f"{api}/me/threads", {"media_type": "TEXT", "text": p["text"], "access_token": tok})["id"]
+            mid = call("POST", f"{api}/me/threads_publish", {"creation_id": c, "access_token": tok})["id"]
+            row["url"] = call("GET", f"{api}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink", mid)
+        elif p["to"] == "facebook":
+            page = os.environ.get(p["page"], "")
+            if not page:
+                raise RuntimeError("ページID が未設定")
+            mid = call("POST", f"https://graph.facebook.com/v21.0/{page}/feed", {"message": p["text"], "access_token": tok})["id"]
+            row["url"] = call("GET", f"https://graph.facebook.com/v21.0/{mid}", {"fields": "permalink_url", "access_token": tok}).get("permalink_url", mid)
+        row["ok"] = "yes"
+    except Exception as e:
+        row["note"] = err(e) if not isinstance(e, RuntimeError) else str(e)
+    rows.append(row)
+    print(row)
+
+if rows:
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    new = not os.path.exists(LOG)
+    with open(LOG, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+else:
+    print("今日の分は無し（出し済みか、まだ先）")
