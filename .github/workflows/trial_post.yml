@@ -1,0 +1,44 @@
+# 試しの投稿（Threads 2つ・Facebook 食事・AI）。12/17 社長「今日から・Muse と並行で」。
+# main に queue.json が入った時と、毎日 21:10（日本時間）に、今日の分でまだ出していない物を出す。
+# 3日続けて失敗0なら、その媒体は Claude Code の自動投稿に移す（Muse は数字だけ）。
+name: trial_post
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/trial/queue.json", "tools/trial_post.py", ".github/workflows/trial_post.yml"]
+  schedule:
+    - cron: "10 12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: trial_post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: post
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN_ACC1: ${{ secrets.THREADS_ACCESS_TOKEN_ACC1 }}
+          FACEBOOK_PAGE_TOKEN_ACC1: ${{ secrets.FACEBOOK_PAGE_TOKEN_ACC1 }}
+          FACEBOOK_PAGE_ID_ACC1: ${{ secrets.FACEBOOK_PAGE_ID_ACC1 }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: python3 tools/trial_post.py
+      - name: save result to main
+        run: |
+          git config user.name "ig-insights-bot"
+          git config user.email "ig-insights-bot@users.noreply.github.com"
+          git add data/insights/trial_posts.csv 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "trial post: $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
