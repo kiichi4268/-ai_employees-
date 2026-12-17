@@ -188,8 +188,8 @@ class SeedSheet:
 # ---------------------------------------------------------------------------
 # 各SNSへの送信（成功したら投稿URLを返す）
 # ---------------------------------------------------------------------------
-def post_threads(p, folder):
-    token = need("THREADS_ACCESS_TOKEN")
+def post_threads(p, folder, token_name="THREADS_ACCESS_TOKEN"):
+    token = need(token_name)
     if p["media"]:
         raise ApiError(400, "Threads の画像・動画投稿は公開URLが必要なため未対応。media を外すか手動で投稿する", "media")
     reply_to, first = None, None
@@ -313,10 +313,15 @@ def post_instagram(p, folder, poll_sec=10, poll_max=60):
         "permalink", media_id)
 
 
-POSTERS = {"threads": post_threads, "pinterest": post_pinterest, "wordpress": post_wordpress,
+def post_threads_acc1(p, folder):
+    """Threads 食事・AI（アカウント1・12/17 社長）。スポーツと同じ送り方で、鍵だけ _ACC1 を使う"""
+    return post_threads(p, folder, "THREADS_ACCESS_TOKEN_ACC1")
+
+
+POSTERS = {"threads": post_threads, "threads_acc1": post_threads_acc1, "pinterest": post_pinterest, "wordpress": post_wordpress,
            "instagram_reel": post_instagram, "instagram_story": post_instagram}
 # 媒体ごとに必要な鍵。未設定なら送らずに module_missing と記録する（failed の通知を毎回出さないため）
-REQUIRED = {"threads": ["THREADS_ACCESS_TOKEN"], "pinterest": ["PINTEREST_ACCESS_TOKEN"],
+REQUIRED = {"threads": ["THREADS_ACCESS_TOKEN"], "threads_acc1": ["THREADS_ACCESS_TOKEN_ACC1"], "pinterest": ["PINTEREST_ACCESS_TOKEN"],
             "wordpress": ["WORDPRESS_TOKEN"], "instagram_reel": ["INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_USER_ID"],
             "instagram_story": ["INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_USER_ID"]}
 # まだ送信を作っていない媒体（トークン取得後に追加する）。配信管理表に module_missing と記録する
@@ -450,6 +455,8 @@ CHECKS = [
     ("配信管理表", ["GOOGLE_SERVICE_ACCOUNT_JSON"], None),
     ("Threads", ["THREADS_ACCESS_TOKEN"], lambda: http("GET", f"{THREADS_API}/me", params={
         "fields": "username", "access_token": os.environ["THREADS_ACCESS_TOKEN"]}).get("username")),
+    ("Threads 食事・AI", ["THREADS_ACCESS_TOKEN_ACC1"], lambda: http("GET", f"{THREADS_API}/me", params={
+        "fields": "username", "access_token": os.environ["THREADS_ACCESS_TOKEN_ACC1"]}).get("username")),
     ("Pinterest", ["PINTEREST_ACCESS_TOKEN"], lambda: http("GET", f"{PINTEREST_API}/user_account", headers={
         "Authorization": f"Bearer {os.environ['PINTEREST_ACCESS_TOKEN']}"}).get("username")),
     ("WordPress", ["WORDPRESS_TOKEN"], lambda: http("GET", f"{WORDPRESS_SITE_API}/users/me", headers={
