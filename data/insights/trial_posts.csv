@@ -3,3 +3,6 @@ posted_at,id,to,ok,url,note
 2026-12-17 22:19,1217-th-ai,threads,yes,https://www.threads.com/@kkbirthday0129/post/DhDRQK3m-rU,
 2026-12-17 22:19,1217-fb-ai,facebook,no,,"(#200) If posting to a group, requires app being installed in the group, and \
           either publish_to_groups permission with user token, or both "
+2026-12-18 08:09,1217-th-sports,threads,yes,https://www.threads.com/@macachette_sports/post/DhEU1KHj2c5,
+2026-12-18 08:09,1217-fb-ai,facebook,no,,"Error validating access token: Session has expired on Thursday, 17-Dec-26 06:00:00 PST. The current time is Thursday, 17-Dec-26 15:10:03 PST."
+2026-12-18 08:09,1218-th-ai,threads,yes,https://www.threads.com/@kkbirthday0129/post/DhEU39Lj_5e,
