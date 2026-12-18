@@ -1,4 +1,4 @@
-# 試しの投稿（Threads 2つ・Facebook 食事・AI）。12/17 社長「今日から・Muse と並行で」。
+# 試しの投稿（Facebook 食事・AI だけ）。Threads は 12/18 から本番（threads.yml）に移った。
 # main に queue.json が入った時と、毎日 21:10（日本時間）に、今日の分でまだ出していない物を出す。
 # 3日続けて失敗0なら、その媒体は Claude Code の自動投稿に移す（Muse は数字だけ）。
 name: trial_post
