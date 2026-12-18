@@ -2,6 +2,8 @@
 
 元：LINE 公式アカウント管理画面 → 友だち追加経路（17件）。Obsidian `02_Visual_Ideas/公式LINE_経路URLの貼り場所（Muse用）.md` と同じ表。貼る作業は Muse（Instagram の行は Claude Code）。
 
+**食事・AI の公式LINE（最新版）＝ https://lin.ee/UygRk3H（12/18 社長。O8Qlr4oT は古い）。カレー会の文は Claude Code、Muse 1 は投稿だけ。**
+
 | # | 経路 | 流入元 | キャンペーン | URL | 貼る場所 | 担当 |
 |---|---|---|---|---|---|---|
 | 1 | SNS | instagram | profile | https://lin.ee/PLwy60G | Instagram のプロフィールのリンク（公式LINE に直通・1タップ。11/28 加藤さん） | Muse／加藤さん（fanme の編集） |
@@ -10,7 +12,7 @@
 | 4 | SNS | note | article | https://lin.ee/sHUV4uy | note の記事の最後 | Claude Code が文に入れる → Muse |
 | 5 | ホームページ | tunagate | event | https://lin.ee/r6ZZ24a | つなげーとの告知文 | Muse |
 | 6 | ホームページ | lp | main | https://lin.ee/84S6xya | LP の LINE ボタン | Muse |
-| 7 | ホームページ | peatix | event | https://lin.ee/wMNl1GF | Peatix の告知文 | Muse |
+| 7 | ホームページ | peatix | event | https://lin.ee/wMNl1GF | （スポーツ用の古い経路）。**食事のカレー会は Peatix もつなげーと・こくちーずも https://lin.ee/UygRk3H（12/18 社長）** | Muse 1 |
 | 8 | ホームページ | kokuchpro | event | https://lin.ee/w2FwuTq | こくちーずプロの告知文 | Muse |
 | 9 | ホームページ | labola | event | https://lin.ee/SpObwFp | LaBOLA の告知文 | Muse |
 | 10 | ホームページ | eventbox | event | https://lin.ee/Q3b8JQHT | イベントボックスの告知文（8文字・管理画面で確認済み） | Muse |
