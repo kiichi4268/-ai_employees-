@@ -90,7 +90,14 @@ svg.flow{width:100%;height:auto;display:block}.flowwrap{overflow-x:auto}.swipe{d
 .team{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--accent);color:#fff;margin-left:6px;white-space:nowrap}
 footer{margin-top:40px;color:var(--muted);font-size:13px}
 .pdca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:700px){.pdca{grid-template-columns:1fr 1fr}}.pdca div{background:var(--surface);border-radius:10px;padding:14px 16px;min-width:0;border-top:6px solid var(--accent)}.pdca b{display:block;font-family:var(--display);font-weight:400;font-size:22px}.pdca div:nth-child(2){border-top-color:var(--ok)}.pdca div:nth-child(3){border-top-color:var(--warn)}.pdca div:nth-child(4){border-top-color:var(--muse)}b.in{display:inline;font-family:inherit;font-size:inherit;font-weight:700;color:var(--accent)}.tag.exp{border-color:var(--warn);color:var(--warn)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;margin:0 auto;max-width:1020px;border-bottom:2px solid var(--line)}
+.tabs button{flex:none;font:inherit;font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--band);border-color:var(--band);color:#fff}
+[hidden]{display:none!important}
+.sub-frame{display:block;width:100%;max-width:1180px;margin:12px auto 0;border:0;min-height:70vh;background:var(--bg)}
 </style>
+<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button></nav>
+<div id="tp-map" role="tabpanel">
 <div class="wrap">
 <header>
   <span class="eyebrow">マカシェットスポーツ　社内用</span>
@@ -123,7 +130,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <section id="jidou">
   <h2>全SNSの自動化と収益（12/16 社長）</h2>
-  <p class="sub">X・note 以外は2つのアカウントとも自動にする（動画込み）。売る所の黄→青もこちら：<a href="https://claude.ai/artifact/PzfYeBqB7AXWBizQhEoKwX">全SNSの自動化と収益</a></p>
+  <p class="sub">X・note 以外は2つのアカウントとも自動にする（動画込み）。売る所の黄→青もこちら：<a href="#jidou">上のタブ「自動化と収益」</a></p>
 </section>
 
 <section id="kyou">
@@ -155,7 +162,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <div><b>P 決める</b>前の晩の【着地】から今日の1つを選ぶ。テーマ案3つ→31 逆張りが別の角度を1つ→30 監督と31 が納得。原版は Claude Code、他SNS・アフィの文は連絡帳で Muse へ。<br><span class="tag">8:00・月水21:00・金21:30</span></div>
     <div><b>D 出す</b>Instagram・Threads は予約で自動。Facebook・X・YouTube・TikTok・note は Muse が 12:30。ココナラ出品・CW 提案1日1本・アフィのリンク（PR）は note・説明欄・リンク一覧に。<br><span class="tag">8〜22時</span></div>
     <div><b>C 見る</b>23:50 Instagram・公式LINE の数字を保存。Muse の 22:30 速報と連絡帳だけ読む。見る数字は媒体ごとに1つ（閲覧・保存・友だち・売上・アフィのクリック）。会議の最初は必ず「収益：なぜまだ0円か」。<br><span class="tag">23:50・23:55・日21:00</span></div>
-    <div><b>A 直す</b>【着地】（担当・いつまで）を翌日の制作へ。決定はシート1行、記録は Obsidian、依頼は連絡帳。会議のあと更新するのは<b class="in">図解</b>と Artifact 3枚（<b class="in">この運用マップ</b>・だれがいつ動くか・終わっていない内容）。<br><span class="tag">23:55→翌8:00</span></div>
+    <div><b>A 直す</b>【着地】（担当・いつまで）を翌日の制作へ。決定はシート1行、記録は Obsidian、依頼は連絡帳。会議のあと更新するのは<b class="in">図解</b>と<b class="in">この運用マップ</b>（タブ5つ・12/19 に1枚へ統一）。<br><span class="tag">23:55→翌8:00</span></div>
   </div>
   <div class="scroll"><table>
     <tr><th>回</th><th>見る物（これだけ）</th><th>出す物</th></tr>
@@ -293,8 +300,8 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
   <div class="depts" id="depts"></div>
 </section>
 
-<p class="sub">収益の目処と柱は別の Artifact「マカシェット 5つの柱」。社長のタスクはシート「社長タスク」。</p>
-<footer>@macachette_sports　運用マップ（社内用）・12/19 更新。会議のあとは図解と Artifact 3枚を直す。</footer>
+<p class="sub">収益の目処と柱は上のタブ「5つの柱」。社長のタスクはシート「社長タスク」。</p>
+<footer>@macachette_sports　運用マップ（社内用）・12/19 更新。会議のあとは図解とこの1枚（タブ5つ）を直す。会議室だけ別。</footer>
 </div>
 <script>
 const D=[
@@ -343,4 +350,25 @@ function tick(){const t=jst();const hh=String(t.getHours()).padStart(2,'0'),mm=S
  const li=document.createElement('li');li.innerHTML=`<b>${hh}:${mm}</b>${j[5][i%j[5].length]}`;i++;
  feed.prepend(li);while(feed.children.length>4)feed.lastChild.remove();}
 tick();setInterval(tick,2600);
+</script>
+</div>
+<iframe class="sub-frame" id="tp-hashira" title="5つの柱" data-src="gohashira_1204.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-itsu" title="だれがいつ動くか" data-src="ichinichi_1208.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-mikan" title="終わっていない内容" data-src="mikanryou.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-jidou" title="自動化と収益" data-src="jidouka.html" hidden></iframe>
+<script>
+{
+const B=[...document.querySelectorAll('.tabs button')];
+function fit(f){try{const d=f.contentDocument;if(d&&d.documentElement)f.style.height=(d.documentElement.scrollHeight+20)+'px';}catch(e){}}
+function show(t){if(!B.some(b=>b.dataset.t===t))t='map';
+ B.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ document.getElementById('tp-map').hidden=t!=='map';
+ document.querySelectorAll('.sub-frame').forEach(f=>{const on=f.id==='tp-'+t;f.hidden=!on;if(on&&!f.src){f.addEventListener('load',()=>{fit(f);setTimeout(()=>fit(f),800);});f.src=f.dataset.src;}if(on)fit(f);});
+ try{history.replaceState(null,'','#'+t);}catch(e){}window.scrollTo(0,0);}
+B.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&B.some(b=>'#'+b.dataset.t===a.getAttribute('href'))){e.preventDefault();show(a.getAttribute('href').slice(1));}});
+setInterval(()=>{const f=document.querySelector('.sub-frame:not([hidden])');if(f)fit(f);},1500);
+addEventListener('message',e=>{const h=e.data&&e.data.mcH;if(!h)return;document.querySelectorAll('.sub-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=(h+20)+'px';});});
+show((location.hash||'#map').slice(1));
+}
 </script>

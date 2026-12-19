@@ -1,4 +1,4 @@
-// Artifact を出す前に、5つとも表示が止まっていないか確かめる（12/16）
+// Artifact を出す前に、表示が止まっていないか確かめる（12/16。12/19 から地図1枚＋タブ4つ＋会議室）
 // 使い方：node tools/check_artifacts.js
 const {chromium}=require('playwright');const path=require('path');
 (async()=>{const b=await chromium.launch();let ng=0;
