@@ -8,3 +8,4 @@ posted_at,id,account,planned,ok,url,note
 2026-12-20 14:59,1220-s1,sports,2026-12-20 12:00,yes,https://www.threads.com/@macachette_sports/post/DhKNXkjkUaP,
 2026-12-20 20:52,1220-s2,sports,2026-12-20 20:00,yes,https://www.threads.com/@macachette_sports/post/DhK1t0MIQ9c,
 2026-12-20 20:52,1220-a2,ai,2026-12-20 20:00,no,,API access blocked.
+2026-12-21 02:05,1220-a2,ai,2026-12-20 20:00,skip,,予定から3時間を過ぎたので出していない
