@@ -1,7 +1,7 @@
 """社長が GitHub Secrets に入れた SNS の鍵が使えるかを、まとめて確かめる（12/17）。
 鍵の値は表示も保存もしない。結果（入っているか・使えるか・アカウント名・IDが合うか）だけを
 data/insights/acc1_check.csv に残す。鍵が入っていない物は「未設定」とだけ書く。"""
-import csv, json, os, urllib.request, urllib.error, datetime
+import csv, json, os, urllib.request, urllib.error, urllib.parse, datetime
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 now = datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
@@ -56,6 +56,39 @@ for label, tk, ik, urls, namek, idks in CHECKS:
                 row["note"] = f"{u.split('/')[2]}: {err(e)}"
     rows.append(row)
     print({k: v for k, v in row.items() if k != "checked_at"})
+
+# YouTube スポーツ（12/20 社長）：3つの鍵で一時的な鍵をもらい、自分のチャンネル名を読むだけ（投稿はしない）
+yt = {k: os.environ.get(k, "") for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")}
+row = {"checked_at": now, "what": "YouTube スポーツ", "secret": "YOUTUBE_REFRESH_TOKEN",
+       "token_set": "yes" if all(yt.values()) else "no", "id_set": "-", "ok": "", "account": "", "id_match": "-",
+       "note": "未設定：" + "・".join(k for k, v in yt.items() if not v) if not all(yt.values()) else ""}
+if not all(yt.values()):
+    row["ok"] = "未設定"
+else:
+    row["ok"] = "no"
+    try:
+        body = urllib.parse.urlencode({"client_id": yt["YOUTUBE_CLIENT_ID"], "client_secret": yt["YOUTUBE_CLIENT_SECRET"],
+                                       "refresh_token": yt["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+        with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=30) as r:
+            t = json.load(r)
+        scope = t.get("scope", "")
+        d = get("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", t["access_token"])
+        items = d.get("items", [])
+        row.update(ok="yes" if items else "no", account=items[0]["snippet"]["title"] if items else "",
+                   note=("投稿できる" if any(x.endswith(("/auth/youtube", "/auth/youtube.upload", "/auth/youtube.force-ssl")) for x in scope.split())
+                         else "投稿の許可なし") + ("" if items else "・チャンネルが見つからない"))
+    except Exception as e:
+        if isinstance(e, urllib.error.HTTPError):
+            try:
+                j = json.load(e)
+                msg = j.get("error_description") or (j.get("error", {}).get("message") if isinstance(j.get("error"), dict) else j.get("error"))
+            except Exception:
+                msg = str(e.code)
+        else:
+            msg = type(e).__name__
+        row["note"] = f"google: {str(msg)[:120]}"
+rows.append(row)
+print({k: v for k, v in row.items() if k != "checked_at"})
 
 path = "data/insights/acc1_check.csv"
 os.makedirs(os.path.dirname(path), exist_ok=True)
