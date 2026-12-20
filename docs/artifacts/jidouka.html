@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>全SNSの自動化と収益</title>
 <meta name="claude:search" content="マカシェットの2つのアカウント（スポーツ・食事とAI）で、X と note 以外の SNS を自動投稿にする段取りの表。媒体ごとに出す物（動画を含む）、今の色、社長の作業、青になる条件が並ぶ。後半は売る所（アフィ・LINE スタンプ・収益）を黄から青にする手順。チェックリスト・進み具合の表。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -70,11 +71,14 @@ const fd=[
 ['TikTok','動画・写真','br','アプリの審査 → 鍵','審査が通ったら青'],
 ['WordPress（HP）','お知らせ・記事（note の転用）・日程の更新','b','なし（Muse 1 が管理）','Muse 1 が出して青のまま。自動にはしない']];
 const mo=[
-['アフィ（PR）','y','楽天の商品候補を3つ出す → リンクを note 無料部分に【PR】で入れる','楽天でリンクを作る（Muse 1 でも可）','3本出たら青'],
-['LINE スタンプ','y','8個できている。残り8個とメイン・タブ画像を作る','申請（ログイン・120円・全世界）','申請したら青'],
+['アフィ（PR）','y','A8 の mixhost リンク1本あり（12/19）→ note 無料部分に【PR】で入れる','楽天でリンクを作る（Muse 1 でも可）','3本出たら青'],
+['LINE スタンプ','b','16個そろった','12/19 に申請済み（190円・全世界・Muse 1）','済（審査待ち）'],
 ['収益（ゴール）','y','ココナラ・CW の提案、アフィ・スタンプを進める','なし','1件目の売上で青']];
 document.querySelector('#t2 tbody').innerHTML=sp.map(row).join('');
 document.querySelector('#t1 tbody').innerHTML=fd.map(row).join('');
 document.querySelector('#tm tbody').innerHTML=mo.map(a=>'<tr>'+a.map((v,i)=>'<td>'+(i==1?'<span class="c '+v+'">'+C[v]+'</span>':v)+'</td>').join('')+'</tr>').join('');
 for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
 }</script>
+
+<script>{const s=()=>{try{parent.postMessage({mcH:document.documentElement.scrollHeight},"*")}catch(e){}};addEventListener("load",s);setInterval(s,1500);new ResizeObserver(s).observe(document.documentElement);}</script>
+</body></html>
