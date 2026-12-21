@@ -96,7 +96,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
 .sub-frame{display:block;width:100%;max-width:1180px;margin:12px auto 0;border:0;min-height:70vh;background:var(--bg)}
 </style>
-<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱（保留）</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button></nav>
+<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱（保留）</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button><button role="tab" data-t="yon">4つの投稿のいま</button></nav>
 <div id="tp-map" role="tabpanel">
 <div class="wrap">
 <header>
@@ -394,6 +394,7 @@ tick();setInterval(tick,2600);
 <iframe class="sub-frame" id="tp-itsu" title="だれがいつ動くか" data-src="ichinichi_1208.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-mikan" title="終わっていない内容" data-src="mikanryou.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-jidou" title="自動化と収益" data-src="jidouka.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-yon" title="4つの投稿のいま" data-src="yon_1221.html" hidden></iframe>
 <script>
 {
 const B=[...document.querySelectorAll('.tabs button')];
