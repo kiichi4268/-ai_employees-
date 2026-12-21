@@ -4,3 +4,4 @@ posted_at,id,platform,planned,ok,url,note
 2026-12-21 10:09,1221-ig,instagram,2026-12-21 09:00,no,,(#10) Requires instagram_content_publish permission to manage the object
 2026-12-21 10:09,1221-fb,facebook,2026-12-21 09:00,no,,鍵の期限切れか貼り間違い：Invalid OAuth 2.0 Access Token
 2026-12-21 21:20,key-1221,instagram,,reset,,社長が鍵を作り直したので数え直す（12/21）
+2026-12-21 21:14,1221-ig,instagram,2026-12-21 21:00,yes,https://www.instagram.com/p/DhNdAgQD808/,
