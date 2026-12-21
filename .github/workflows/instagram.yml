@@ -54,3 +54,21 @@ jobs:
           CHATWORK_API_TOKEN: ${{ secrets.CHATWORK_API_TOKEN }}
           CHATWORK_ROOM_ID: ${{ vars.CHATWORK_ROOM_ID }}
         run: python3 tools/ig_queue.py
+
+  # 12/21 社長「Threads・Instagram 食事・AI も Instagram（スポーツ）と同じ状態に」。
+  # GitHub の定時実行は1日4回ほどしか動かないため、外部タイマー（毎時5分）で動くこの回から、
+  # Threads（threads.yml）と食事・AI（acc1_post.yml）も一緒に起こす。確認だけの手動実行（dry_run=1）では起こさない。
+  wake_others:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == '0')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: wake threads and acc1_post
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in threads.yml acc1_post.yml; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref=main || echo "$wf を起こせなかった"
+          done
