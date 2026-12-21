@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4つの投稿のいま</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14223d,#e8eef8);--sub:light-dark(#5a6680,#a9b6cc);--card:light-dark(#f5f7fb,#16243a);--line:light-dark(#dfe4ec,#2b3a55);--ok:#1c6fd1;--try:#e0b800;--no:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1180px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 6px;font-weight:800}
+h2{font-size:20px;margin:28px 0 10px}
+.lead{color:var(--sub);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 2px;font-size:17px}
+.acct{color:var(--sub);font-size:13px;margin:0 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff;margin-bottom:8px}
+.t-ok{background:var(--ok)}.t-try{background:var(--try);color:#14223d}
+dl{margin:0}dt{font-size:12px;color:var(--sub);font-weight:700;margin-top:8px}dd{margin:0}
+.mi{color:var(--no);font-weight:700}
+ol{padding-left:1.3em;margin:0}li{margin:4px 0}
+.note{color:var(--sub);font-size:13px;margin-top:14px}
+</style></head><body><div class="band">
+<h1>4つの投稿のいま（Instagram・Threads）</h1>
+<p class="lead">12/21 時点。決まっている事と、まだ決めていない事（<span class="mi">赤字＝未定</span>）を分けて書いた。この4つが2回続けて出たら、社長が鍵を作り直す前に、赤字を決める。</p>
+
+<div class="grid">
+<div class="card"><h3>Instagram（スポーツ）</h3><p class="acct">@macachette_sports</p><span class="tag t-ok">自動・動いている</span>
+<dl>
+<dt>大元の情報</dt><dd>社会人スポーツイベント。1人参加・初心者7割。参加費1,500円。CLAUDE.md の絶対ルールあり</dd>
+<dt>出している物</dt><dd>ストーリー 1日15本（8:00・12:00・17:00・20:00・22:00 に3本ずつ）／リール週3本／カルーセル週2本／開催日のフィード</dd>
+<dt>原稿の置き場所・作る人</dt><dd>content/instagram（Claude Code が作り、Merge で承認）</dd>
+<dt>起こし方</dt><dd>外部タイマー（毎時5分）</dd>
+<dt>行き先</dt><dd>公式LINE（プロフィールのリンク・QR）</dd>
+<dt>数字</dt><dd>毎晩23:50 に自動で記録</dd>
+</dl></div>
+
+<div class="card"><h3>Threads（スポーツ）</h3><p class="acct">@macachette_sports</p><span class="tag t-try">自動・時刻の直しを確認中</span>
+<dl>
+<dt>大元の情報</dt><dd>Instagram（スポーツ）と同じ</dd>
+<dt>出している物</dt><dd>文だけ・1日2本（12:00・20:00）。開催の案内と安心材料</dd><dt>動画（12/21 社長「Threads にも動画を」・案）</dt><dd>Threads の公式API で動画も出せる（今の鍵のまま）。2回目の試し（12/22）のあとに仕組みを足し、Instagram のリールを Threads 用に使う。<span class="mi">本数・時刻・Instagram と同じ動画でよいか＝12/21 の会議で決める</span></dd>
+<dt>原稿の置き場所・作る人</dt><dd>content/threads（Claude Code が金曜21:30 に翌週分）</dd>
+<dt>起こし方</dt><dd>12/21 から外部タイマー（毎時5分）。前は1日4回ほどしか起きず、時刻を過ぎて出せない回があった</dd>
+<dt>試し</dt><dd>12/21 20:05・12/22 12:05</dd>
+<dt>数字</dt><dd>毎日自動で記録</dd>
+<dt>決まったこと（12/21）</dt><dd>文だけ・1日2本。Instagram と同じ文は使わない</dd>
+</dl></div>
+
+<div class="card"><h3>Instagram（食事・AI）</h3><p class="acct">@kkbirthday0129</p><span class="tag t-try">自動の試し中</span>
+<dl>
+<dt>大元の情報</dt><dd>2つの別コンセプト。<b>カレー会</b>＝20〜40代・友達づくりや美味しいご飯が目的の人へ「昼も夜も1人参加OKで楽しめる場」。<b>AI</b>＝AI未経験の人へ「日常で触れて楽しく、明日の仕事が少しラクになる」</dd>
+<dt>出している物</dt><dd>試しの2本だけ（文字だけの画像1080×1350）</dd>
+<dt>原稿の置き場所・作る人</dt><dd>content/account1（Claude Code）</dd>
+<dt>起こし方</dt><dd>外部タイマー（毎時5分）</dd>
+<dt>試し</dt><dd>12/21 21:05・12/22 18:05</dd>
+<dt>行き先</dt><dd>プロフィールのリンク＝食事・AI の公式LINE（https://lin.ee/UygRk3H）</dd>
+<dt>数字</dt><dd class="mi">まだ取っていない（2回のあと Claude Code が足す）</dd>
+<dt>決まったこと（12/21）</dt><dd>フィードは AI 5：カレー会 5（成績で直す）。ストーリーもやる（携帯修理〔月1目安〕・プライベートはストーリーだけ）。スポーツは共同投稿（割合の外）。写真は今ある物を顔隠しで使い、足りない分は追加のお願い＋AI画像・文字画像</dd><dt>まだ決めていない</dt><dd class="mi">ストーリーの1日の本数／フィードの本数と時刻（数字が取れる時間で Claude Code が決める）</dd>
+<dt>リール（12/21 社長 OK「足して欲しい」）</dt><dd><b>仕組み</b>：スポーツで動いているリールの出し方を食事・AI 用にコピーする。今の鍵の許可（instagram_content_publish）でリールも出せるので、鍵の作り直しは要らない。<br><b>中身の例</b>：カレー＝「1人で行ける昼カレー会」15〜20秒（カレーの写真＋文字＋読み上げ＋曲・人が写るなら顔は隠す）／AI＝「AI未経験でも明日の仕事が少しラクになる使い方」を1つ、画面の文字で見せる。<br><b>時期</b>：画像の2回の試し（12/21・12/22）が終わってから仕組みを作り、12/24 ごろに1本目を試す。</dd>
+<dt>リールでまだ決めていない</dt><dd class="mi">カレーと AI の割合・時刻（12/21 の会議で決める。週1〜2本から）</dd>
+</dl></div>
+
+<div class="card"><h3>Threads（食事・AI）</h3><p class="acct">@kkbirthday0129</p><span class="tag t-try">自動の試し中</span>
+<dl>
+<dt>大元の情報</dt><dd>Instagram（食事・AI）と同じ2つのコンセプト</dd>
+<dt>出している物</dt><dd>文だけ・1日1本（主に20:00）。AI の使い方の一言</dd><dt>動画（12/21 社長「Threads にも動画を」・案）</dt><dd>Threads の公式API で動画も出せる（今の鍵のまま）。2回目の試し（12/22）のあとに仕組みを足し、Instagram のリールを Threads 用に使う。<span class="mi">本数・時刻・Instagram と同じ動画でよいか＝12/21 の会議で決める</span></dd>
+<dt>原稿の置き場所・作る人</dt><dd>content/threads（Claude Code）</dd>
+<dt>起こし方</dt><dd>外部タイマー（毎時5分）。Meta の認証は済み（12/21 3:53 から数字が取れている）</dd>
+<dt>試し</dt><dd>12/21 20:05・12/22 20:05</dd>
+<dt>行き先</dt><dd>公式LINE（食事・AI）</dd>
+<dt>数字</dt><dd>毎日自動で記録</dd>
+<dt>決まったこと（12/21）</dt><dd>カレー会の告知も入れる。X とは文を変える</dd><dt>まだ決めていない</dt><dd class="mi">本数と時刻（数字が取れる時間で Claude Code が決める）</dd>
+</dl></div>
+</div>
+
+<h2>Instagram（食事・AI）のプロフィール案（12/21・社長の 1・2・7 から。12/21 の会議で決めて、そのあと社長が許可）</h2>
+<div class="card"><dl>
+<dt>名前（案）</dt><dd>1人で行けるカレー会 × AI活用｜Macachette</dd>
+<dt>自己紹介（案）</dt><dd>🍛 昼も夜も1人参加OKのカレー会（新大久保 BAR Macachette）<br>　昼＝水・日 12:30〜／夜＝木 20:00〜<br>🤖 AI未経験でも、明日の仕事が少しラクになる使い方<br>👇 予約・お問い合わせは公式LINEから</dd>
+<dt>リンク</dt><dd>https://lin.ee/UygRk3H</dd>
+</dl><p class="note">社長が OK なら、プロフィールの変更は社長（画面で入れ替え）。名前・文は直してから使ってよい。</p></div>
+<h2>4つに共通して決めること</h2>
+<ol>
+<li>アカウントごとの「大元の情報」（食事・AI は 12/21 に決まった。スポーツは今のまま）</li>
+<li>どう投稿していくか（種類・本数・時刻・画像の有無）</li>
+<li>行き先（食事・AI の Instagram は公式LINE に決まった）</li>
+<li>鍵を作り直す時の名前と期限（社長）</li>
+</ol>
+<p class="note">ほかの媒体（YouTube・TikTok・Facebook）は、この4つが確実に出るまで保留（12/21 社長）。</p>
+</div>
+<script>{const s=()=>{try{parent.postMessage({mcH:document.documentElement.scrollHeight},"*")}catch(e){}};addEventListener("load",s);setInterval(s,1500);new ResizeObserver(s).observe(document.documentElement);}</script>
+</body></html>

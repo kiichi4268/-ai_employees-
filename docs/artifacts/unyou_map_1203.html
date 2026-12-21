@@ -96,7 +96,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
 .sub-frame{display:block;width:100%;max-width:1180px;margin:12px auto 0;border:0;min-height:70vh;background:var(--bg)}
 </style>
-<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱（保留）</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button></nav>
+<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱（保留）</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button><button role="tab" data-t="yon">4つの投稿のいま</button></nav>
 <div id="tp-map" role="tabpanel">
 <div class="wrap">
 <header>
@@ -121,73 +121,45 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <section id="kiiro">
   <h2>黄 → 青になるまでに足りない物</h2>
-  <p class="sub">黄は、足りない物がそろうまで青にしない。全部が青になったら一区切りで、次の修正に進む。赤と赤の点線は OK が出るまで触らない。</p>
+  <p class="sub">黄は、足りない物がそろうまで青にしない。<b>今は Instagram・Threads の4つが先（12/21 社長）</b>。ほかの自動化は4つが2回続けて出てから。</p>
   <div class="scroll"><table>
     <tr><th>どこ</th><th>足りない物</th><th>青になる条件</th></tr>
-    <tr><td class="t">X（スポーツ）</td><td>@kk01294268 が制限中</td><td>制限が解けたら<b>社長が投稿していく</b>（文は Claude Code → Muse 2 がコピーできる形で渡す）。1本出たら青</td></tr>
-    <tr><td class="t">X（食事・AI）</td><td>AI21 を社長が投稿済み（12/19）。食事・画像の原稿を作り直し中</td><td>Muse 2 と同じ形：日曜に1週間分を Muse 1 が渡す → 社長が予約。食事＝朝か夜・画像つき／AI＝昼。最後に公式LINE（lin.ee/UygRk3H）を1つ。予約が1週回ったら青</td></tr>
-    <tr><td class="t">Facebook（食事・AI）</td><td>鍵の期限切れ・グループ向けの権限（12/18）</td><td>社長が鍵を入れ直す → 試しの1本 → 3日失敗0で青</td></tr>
-    <tr><td class="t">アフィ（PR）</td><td>リンク4本（A8 mixhost・楽天3本＝スパイスセット・AI入門本・ノートPCスタンド・12/19 Muse 1）。まだ貼っていない（A8 は貼る文を渡した。楽天3本の文と場所は Claude Code が今夜）</td><td>文は Claude Code が作る → Muse 1 が note（AI）の無料部分の冒頭に【PR】付きで貼る → 3本で青。公式LINE の配信には貼らない</td></tr>
+    <tr><td class="t">Instagram（食事・AI）</td><td>Claude Code（自動の試し中）</td><td>12/21 21:05・12/22 18:05 に試し。2回続けて出たら自動へ。リールも足す（12/24 ごろ）</td><td><span class="tag wait">試し中</span></td></tr>
+    <tr><td class="t">Threads（スポーツ）</td><td>1回目 12/21 20:06 に出た。2回目 12/22 12:05</td><td>2回続けて出たら青</td></tr>
+    <tr><td class="t">Threads（食事・AI）</td><td>1回目 12/21 20:06 に出た（Meta の認証は済み）。2回目 12/22 20:05</td><td>2回続けて出たら青</td></tr>
+    <tr><td class="t">X（スポーツ）</td><td>@kk01294268 が制限中</td><td>制限が解けたら社長が投稿（文は Claude Code → Muse 2）。1本出たら青</td></tr>
+    <tr><td class="t">X（食事・AI）</td><td>社長（文は Claude Code→Muse 1）</td><td>Muse は投稿しない。AI31〜44 は社長が予約済み。原稿はチャットに出さず Muse 1 の連絡帳へ</td><td><span class="tag now">予約済み</span></td></tr>
     <tr><td class="t">収益</td><td>売る所は開いているが売上0円</td><td>1件目の売上で青</td></tr>
-    <tr><td class="t">赤（止めている）</td><td>Facebook（スポーツ）＝鍵（API）待ち</td><td>鍵が入って1本試せたら青</td></tr>
-    <tr><td class="t">青と赤</td><td>YouTube・TikTok（2つとも）・Instagram（食事・AI）＝動いているが自動化（API）がまだ</td><td>API の設定が全部できたら青（順番は上のタブ「自動化と収益」）</td></tr>
+    <tr><td class="t">保留（12/21 社長）</td><td>Facebook（2つ）・YouTube・TikTok の自動化</td><td>4つが2回続けて出て、社長が鍵を作り直してから</td></tr>
   </table></div>
 </section>
 
 
 <section id="kyou">
-  <h2>今日の決定（12/20 社長）</h2>
-  <p class="sub"><b>毎日更新：</b>その日に社長が決めた事を、決まった回（8:00・23:55）でここに書き直す。前の日の分は記録シート「加藤からの修正・決定」に残る。</p>
+  <h2>今日の決定（12/21 社長）</h2>
+  <p class="sub"><b>毎日更新：</b>その日に社長が決めた事を、決まった回（8:00・23:55）でここに書き直す。前の日の分は記録シート「加藤からの修正・決定」に残る（12/21 は 464〜472行）。</p>
   <div class="scroll"><table>
     <tr><th>どこ</th><th>決まったこと</th></tr>
-    <tr><td class="t">連絡帳</td><td>古い連絡帳は消さずに名前の頭に「控え_」を付けて残す（12/20 から・削除しない）。今の連絡帳は1人1冊だけ。Muse は名前で探して「控え_」の無い物を開き、自分の連絡帳の一番上に「読んだ版」を1行</td></tr>
-    <tr><td class="t">カレー会</td><td>Muse 1 のイベントアプリだけで出す（12/18 の「つなげーと・こくちーずに出さない」は取り消し）。Muse 2 は出さない。Muse 3 はイベントアプリを触らない。夜も昼と同じアプリ（つなげーと・Peatix・こくちーず）にそろえる。1/3 昼は中止</td></tr>
-    <tr><td class="t">カレー会の値段</td><td>現地で必ず 昼 2,000円・夜 3,500円。手数料（500円）がある所は合計 2,500円／4,000円。Peatix は社長が設定済み（昼 2,500円・夜 4,000円）</td></tr>
-    <tr><td class="t">告知文</td><td>イベントアプリの文は、まず Muse 1 が考える。Claude Code は入れる情報（日時・会場・値段・LINE・書かない事）だけ渡す</td></tr>
-    <tr><td class="t">CW</td><td>のあさん：Muse 1 が日時の候補を送った（個人の情報は書いていない）。りんりんさん：フォームは 12/19 回答済み → 直した文で見積りを送った（17:14）。返事の期限：tommy8755 さん 12/21・oceanblues さん 12/23（無ければ見送り）</td></tr>
-    <tr><td class="t">X（食事・AI）</td><td>AI31〜44（12/24〜30）を Muse 1 が社長へ渡し、社長が予約済み</td></tr>
-    <tr><td class="t">WordPress</td><td>カテゴリ「お知らせ」を作り、AI30 を入れた（Muse 1）</td></tr>
-    <tr><td class="t">公式LINE</td><td>まいこさんへの返事：画面で送れなかったので送らない（Muse 2）</td></tr>
-    <tr><td class="t">社長の残り</td><td>鍵だけ：Facebook ページ（スポーツ）の FACEBOOK_PAGE_TOKEN・FACEBOOK_PAGE_ID（食事・AI の鍵は 12/20 に全部 OK）</td></tr>
+    <tr><td class="t">4つが先</td><td>Instagram・Threads の4つ（両アカウント）が2回続けて出るまで、ほかの媒体（YouTube・TikTok・Facebook）の自動化は保留。2回目のあとに社長が鍵を作り直す（先に大元の情報とどう投稿するかを決める）</td></tr>
+    <tr><td class="t">Facebook</td><td>Facebook 食事・AI は保留（スポーツも鍵待ちのまま）</td></tr>
+    <tr><td class="t">自動の起こし方</td><td>Threads 2つと Instagram 食事・AI は、毎時5分の外部タイマー（instagram.yml）から起こす（12/21 に直した）</td></tr>
+    <tr><td class="t">X</td><td>X の原稿はチャットに出さず、Muse 1 の連絡帳に入れて Muse 1 が社長へ渡す。食事の X は画像つき（顔なし）</td></tr>
+    <tr><td class="t">投稿の作り方</td><td>Muse 3 の情報から出た作り方の変更（4つ）は一旦保留。社長の OK のあとで入れる</td></tr>
+    <tr><td class="t">食事・AI の中身</td><td>カレー会＝20〜40代・昼も夜も1人参加OK／AI＝AI未経験 → 明日の仕事の効率化。フィード AI 5：カレー 5。ストーリーもやる。行き先は lin.ee/UygRk3H（タブ「4つの投稿のいま」）</td></tr>
+    <tr><td class="t">動画</td><td>Instagram 食事・AI にリールを足す（12/22 の2回目のあとに仕組み・12/24 ごろ1本目・週1〜2本から）。Threads 2つにも動画を足す（中身・本数は 12/21 の会議で）</td></tr>
+    <tr><td class="t">プロフィール</td><td>Instagram 食事・AI のプロフィール案は 12/21 の会議で決め、そのあと社長が許可</td></tr>
+    <tr><td class="t">会議のテーマ</td><td>「全媒体を青に」「収益を出すには」は外す。12/21 から「今日動いた4つ」「4つの今後の投稿内容」の2つ</td></tr>
+    <tr><td class="t">社長の残り</td><td>2回続けて出たあとの鍵の作り直し／プロフィールの許可（会議のあと）</td></tr>
   </table></div>
 </section>
 
 <section id="kaigi">
   <h2>会議（毎晩 23:55）</h2>
-  <p class="sub"><b>前回（12/18・済）：</b>テーマ2（収益）は社長の指示で保留。テーマ1・3を強め、テーマ4「今後の流れ」を足した。33人全員がちがう意見で話した。<b>役割：</b>30 監督＝全員を合意へ導く／31 逆張り＝別の角度を1つ（30 と同じ重さ）／29 管理数値＝数字の読み上げ／32 投稿保守＝失敗と鍵の期限／27 数値分析・28 改善提案＝明日の1手。</p>
+  <p class="sub"><b>12/21 から（社長）：</b>テーマは次の2つだけ（前の「全媒体を青に」「収益を出すには」は外した。CW・ココナラ・アフィの日々の作業と数字の記録は止めない）。33人全員がちがう意見で話す。<b>役割：</b>30 監督＝全員を合意へ導く／31 逆張り＝別の角度を1つ（30 と同じ重さ）／29 管理数値＝数字の読み上げ／32 投稿保守＝失敗と鍵の期限／27 数値分析・28 改善提案＝明日の1手。前の晩までの【着地】は図解とシートに残る。</p>
   <div class="scroll"><table>
-    <tr><th>#</th><th>テーマ</th><th>担当（役割）</th><th>【着地】</th></tr>
-    <tr><td class="t">1</td><td>全媒体を青に：Threads 本番・鍵・順番</td><td>Claude Code（案）・32 投稿保守（失敗の確認）・社長（鍵）</td><td>【着地】Threads 2つは 12/19 から本番。3日失敗0で青。鍵2つ（IG・FB 食事・AI）は社長の夜・休日。順番は Threads→IG 食事・AI→FB→YouTube→TikTok。31 の案：採用（鍵の前に ID を確かめる）</td></tr>
-    <tr><td class="t">3</td><td>全員の役割：重なりと抜け</td><td>33人全員・Muse 1〜3</td><td>【着地】Threads＝Claude Code の自動／プロライン＝Muse 2／X＝文 Claude Code→Muse→社長が貼る。お金・契約・鍵・最終判断は社長だけ。31 の案：採用（各仕事に代わりの人を1人）</td></tr>
-    <tr><td class="t">4</td><td>今後の流れ（今週・来週・1月）</td><td>Claude Code・25 進行管理</td><td>【着地】12/25 21:30 から1月の告知を1日1本 → 12/28 1月の日程リール → 12/30 Muse 2 へ指示 → 1/1 配信 → 1/6 1月の1回目。31 の案：採用（1月は1日1本まで）</td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:12px"><b>今夜（12/19 23:55）の検討テーマ</b>（テーマ2 は保留のまま・テーマ1 と3 の中で話す）</p>
-  <div class="scroll"><table>
-    <tr><th>#</th><th>テーマ</th><th>担当（役割）</th><th>見る物</th></tr>
-    <tr><td class="t">1-a</td><td>Threads 本番の1日目：失敗0か</td><td>32 投稿保守・29 管理数値</td><td>threads_posts.csv・22:30 の Muse 1 の速報</td></tr>
-    <tr><td class="t">1-b</td><td>X 食事・AI を日曜にまとめて予約する形（食事＝朝か夜・画像つき／AI＝昼）と、AI21 の反応</td><td>13 キャプション・9 CTA 導線・31 逆張り</td><td>Muse 1 の連絡帳・Muse投稿リスト_AI</td></tr>
-    <tr><td class="t">3-a</td><td>連絡帳の届け方を直した後、今日の決定が Muse 3人に届いて動いたか</td><td>25 進行管理・30 監督</td><td>Muse→ClaudeCode の連絡帳3冊</td></tr>
-    <tr><td class="t">3-b</td><td>カレー会を3アプリにそろえた結果（値段・LINE の入口）</td><td>15 事実確認・17 品質確認</td><td>Muse 1 のアプリごとの1行</td></tr>
-    <tr><td class="t">3-c</td><td>公式LINE を無料のまま回す（月200通の中で配信・返事・1月の告知をどう割るか）</td><td>9 CTA 導線・26 コメント分析・29 管理数値</td><td>Muse 2 の報告（12月 200/200）</td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:10px"><b>【着地】12/19 夜、社長の声で会議の前に決めた</b></p>
-  <div class="scroll"><table>
-    <tr><th>#</th><th>【着地】</th></tr>
-    <tr><td class="t">1-a</td><td>12/19 は3本中2本（スポーツ 8:00・20:00）は出た。食事・AI の 20:00 の1本は「API access blocked」で失敗。原因は Meta の開発者アカウントの「認証が必要」（不審なアクティビティ・Muse 1 が 22:30 に画面で確認）。社長が Meta for Developers で認証を終えるまで、食事・AI の Threads は失敗が続く（鍵の作り直しが要るかは認証のあとに確かめる＝未確定）。スポーツは3日失敗0で青のまま進める</td></tr>
-    <tr><td class="t">1-b</td><td>X 食事・AI は日曜に1週間分を Muse 1 が渡し、社長が予約する形で決まり。原稿は今夜 Claude Code が作り直す。AI21 の反応は日曜 21:00 に「他SNS結果」で見る</td></tr>
-    <tr><td class="t">3-a</td><td>3人とも届いて動いた（Muse 1＝楽天3本・A8／Muse 2＝No.82 で全部済／Muse 3＝夜3を開いて 23件）。名前で検索して開く形で続ける</td></tr>
-    <tr><td class="t">3-b</td><td>Muse 1 が3つのアプリにそろえた（Peatix 昼8・夜6／つなげーと 昼13件の値段を直した／こくちーず 13件公開）。12/20 10:00 に Muse 1・2 が数える時に、公開中の数が合っているかも1行で見る</td></tr>
-    <tr><td class="t">3-c</td><td>無料のまま。管理画面の「チャット」の返事は通数に入らないので、まいこさんへの返事は今すぐ Muse 2 がチャットから送る（プロラインからは送らない）。1月は一斉配信2回（1/1・1/15ごろ）＋中止・変更用に約100通を残す</td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:10px"><b>12/19 夜 社長のテーマ2つ（23:55 の会議で33人が話して着地）</b></p>
-  <div class="scroll"><table>
-    <tr><th>#</th><th>【着地】</th></tr>
-    <tr><td class="t">A 原因</td><td>ズレは5つから：①仕様＝Drive で md を直せず毎回ファイルが作り直し→古いファイルを開く ②ルール＝依頼の置き場が3回変わった・Muse 1 だけ下に足す ③時間＝決定は昼のチャット、Muse に届くのは連絡帳を書いた時、地図は会議のあと ④名前・版＝「控え_」が同じ所に並ぶ・CLAUDE.md に古い行が残る ⑤人の手＝貼る文が無くて止まる（A8）・シートの書き込みが1回消えた・Muse が済を Claude Code のファイルに書くので作り直しで消える恐れ</td></tr>
-    <tr><td class="t">A 直し</td><td>正しいのは各ツールの画面と記録（シート・GitHub の data・プロライン・各アプリ）。Obsidian は貼る所・メモ。Muse は自分の連絡帳の一番上だけに書き、ClaudeCode→Muse には書かない。画面で見ていない事は「未確認」</td></tr>
-    <tr><td class="t">A 足す</td><td>Muse は自分の連絡帳の一番上に「読んだ版：夜4」のように1行。Claude Code が 8:00・23:55 に版を見比べ、違えば社長へ1行（31 の案：ズレを0にするより気付く仕組み・採用）</td></tr>
-    <tr><td class="t">B 自動のあと</td><td>人＝社長（鍵・お金・契約・最後の判断・X の予約）。自動＝GitHub Actions（Instagram・Threads・数字・鍵の確認）。Claude Code＝文・予定表・8:00 と 23:55 の見張り（失敗の行があった時だけ社長へ1行）。Muse 1・2＝自動にない媒体と数字。Muse 3＝情報。切り替えは「Claude Code が連絡帳に書くまで手で出す」。2回続けて失敗・違うアカウントに出た時は、その媒体の自動を止めて手に戻す</td></tr>
-    <tr><td class="t">B 足す</td><td>日曜に Muse 1・2 が担当アカウントの画面を見て、自分の連絡帳に「画面で見た・崩れなし」と1行（31 の案：全部自動だと誰も画面を見なくなる・採用）</td></tr>
-    <tr><td class="t">B 未確定</td><td>「明日ぜんぶ自動」は未確定。今動いているのは Instagram スポーツ・Threads スポーツ。Threads 食事・AI（Meta 認証）・Instagram 食事・AI（延長）・Facebook ページ（スポーツ）は社長の作業待ち。YouTube・TikTok は落ち着いてから（12/17）。X・note・HP・アプリは自動にしない</td></tr>
+    <tr><th>#</th><th>テーマ</th><th>今夜（12/21）に話すこと</th><th>見る物</th></tr>
+    <tr><td class="t">1</td><td>今日動いた4つ（Instagram・Threads の両アカウント）</td><td>出た時刻・URL・失敗の理由（○×）→ 2回目（12/22）までに直す所 → 2回続けて出たら自動へ（連絡帳「自動へ」・地図を青）→ 社長の鍵の作り直しの段取り</td><td>acc1_posts.csv・threads_posts.csv・ig の記録・acc1_check</td></tr>
+    <tr><td class="t">2</td><td>4つの今後の投稿内容</td><td>Instagram 食事・AI のプロフィール案（決めたら社長が許可）／リールの中身・本数・時刻／Threads 2つの動画（Instagram のリールと同じでよいか）／ストーリーの本数・フィードの時刻</td><td>タブ「4つの投稿のいま」</td></tr>
   </table></div>
 </section>
 
@@ -284,7 +256,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="t">食事（カレー会）</td><td>Muse 1</td><td>つなげーと・Peatix・こくちーずプロ</td><td>①シート「イベント状況_食事」を見る（昼＝水・日 12:30〜14:00／夜＝木 20:00〜22:00・1/3 昼は中止）②値段は「合計2,500円（手数料500円＋現地2,000円）」「合計4,000円（手数料500円＋現地3,500円）」③LINE は lin.ee/UygRk3H ④直す前に画面の控え ⑤アプリごとに1行</td></tr>
   </table></div>
   <ol>
-    <li>ココナラ：公開中の出品を見て、12/20 の会議のあとに1か所だけ見直す（文は Claude Code）</li>
+    <li>ココナラ：公開中の出品を1か所だけ見直す（文は Claude Code）</li>
     <li>CW：Muse 1 が提案を1日1本。返事が来たら文は Claude Code、契約・値段は社長</li>
     <li>アフィ：A8 の1本を note（AI）の無料部分に【PR】で貼る → 3本へ</li>
     <li>LINE スタンプ：審査待ち（16個・190円・12/19 申請）</li>
@@ -294,16 +266,16 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <section>
   <h2>全部の媒体の今</h2>
-  <p class="sub">CTA はどこも公式LINE の1つ（2アカウント共通の1つ）。Instagram 以外のスポーツは https://lin.ee/QuIhlkl、食事・AI は https://lin.ee/UygRk3H。12/19 に見直した。</p>
+  <p class="sub">CTA はどこも公式LINE の1つ（2アカウント共通の1つ）。Instagram 以外のスポーツは https://lin.ee/QuIhlkl、食事・AI は https://lin.ee/UygRk3H。12/21 に見直した。</p>
   <div class="scroll"><table>
     <tr><th>媒体</th><th>だれが</th><th>今の形</th><th>状態</th></tr>
     <tr><td class="t">Instagram（スポーツ）</td><td>Claude Code（自動）</td><td>ストーリー1日15本・リール週3〜4・カルーセル週2・開催日のフィード</td><td><span class="tag now">自動</span></td></tr>
     <tr><td class="t">Instagram（食事・AI）</td><td>Muse 1</td><td>Muse 1 が手で出す。自動は鍵の入れ直しのあと</td><td><span class="tag wait">鍵待ち</span></td></tr>
-    <tr><td class="t">Threads（2つ）</td><td>Claude Code（自動）</td><td>12/19 から本番（12/19〜27 の29本）。Muse は手で出さず数字だけ</td><td><span class="tag now">本番</span></td></tr>
-    <tr><td class="t">Facebook（2つ）</td><td>Claude Code（自動の予定）</td><td>食事・AI＝鍵の入れ直し待ち／スポーツ＝鍵まだ。出さない</td><td><span class="tag ng">止めている</span></td></tr>
+    <tr><td class="t">Threads（2つ）</td><td>Claude Code（自動）</td><td>スポーツ＝文だけ1日2本・食事・AI＝1日1本。12/21 20:06 に2つとも出た（1回目）。2回目は 12/22。動画も足す予定。Muse は手で出さず数字だけ</td><td><span class="tag wait">試し中</span></td></tr>
+    <tr><td class="t">Facebook（2つ）</td><td>Claude Code（自動の予定）</td><td>食事・AI＝保留（12/21 社長）／スポーツ＝鍵まだ。出さない</td><td><span class="tag ng">保留</span></td></tr>
     <tr><td class="t">X（スポーツ）</td><td>社長（文は Claude Code→Muse 2）</td><td>@kk01294268 は制限中。解けたら社長が投稿していく</td><td><span class="tag wait">制限中</span></td></tr>
     <tr><td class="t">X（食事・AI）</td><td>社長（文は Claude Code→Muse 1）</td><td>Muse は投稿しない。社長が貼って出す（1本目まだ）</td><td><span class="tag wait">1本目待ち</span></td></tr>
-    <tr><td class="t">YouTube・TikTok</td><td>Muse 1（食事・AI）・Muse 2（スポーツ）</td><td>リールの使い回し。自動は審査のあと（①〜③が終わってから）</td><td><span class="tag now">実施中</span></td></tr>
+    <tr><td class="t">YouTube・TikTok</td><td>Muse 1（食事・AI）・Muse 2（スポーツ）</td><td>リールの使い回し。自動化は保留（4つが2回続けて出てから・12/21 社長）</td><td><span class="tag now">実施中</span></td></tr>
     <tr><td class="t">note</td><td>Muse 1（AI）・Muse 2（スポーツ）</td><td>文は Claude Code。有料は 500円→10部で980円→30部で1,980円</td><td><span class="tag now">公開中</span></td></tr>
     <tr><td class="t">イベントアプリ（スポーツ）</td><td>Muse 2</td><td>上の手順のとおり</td><td><span class="tag now">実施中</span></td></tr>
     <tr><td class="t">イベントアプリ（カレー会）</td><td>Muse 1</td><td>つなげーと・Peatix（昼8・夜6）・こくちーずプロ。Muse 2 は出さない</td><td><span class="tag now">公開中</span></td></tr>
@@ -339,7 +311,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 </section>
 
 <p class="sub">収益の目処と柱は上のタブ「5つの柱」。社長のタスクはシート「社長タスク」。</p>
-<footer>@macachette_sports　運用マップ（社内用）・12/19 夜 更新。会議のあとは図解とこの1枚（タブ5つ）を直す。会議室だけ別。</footer>
+<footer>@macachette_sports　運用マップ（社内用）・12/21 夜 更新。会議のあとは図解とこの1枚（タブ5つ）を直す。会議室だけ別。</footer>
 </div>
 <script>
 const D=[
@@ -394,6 +366,7 @@ tick();setInterval(tick,2600);
 <iframe class="sub-frame" id="tp-itsu" title="だれがいつ動くか" data-src="ichinichi_1208.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-mikan" title="終わっていない内容" data-src="mikanryou.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-jidou" title="自動化と収益" data-src="jidouka.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-yon" title="4つの投稿のいま" data-src="yon_1221.html" hidden></iframe>
 <script>
 {
 const B=[...document.querySelectorAll('.tabs button')];
