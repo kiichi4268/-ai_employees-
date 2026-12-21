@@ -10,3 +10,5 @@ posted_at,id,account,planned,ok,url,note
 2026-12-20 20:52,1220-a2,ai,2026-12-20 20:00,no,,API access blocked.
 2026-12-21 02:05,1220-a2,ai,2026-12-20 20:00,skip,,予定から3時間を過ぎたので出していない
 2026-12-21 16:01,1221-s1,sports,2026-12-21 12:00,skip,,予定から3時間を過ぎたので出していない
+2026-12-21 20:06,1221-s2,sports,2026-12-21 20:00,yes,https://www.threads.com/@macachette_sports/post/DhNVMk4m5wH,
+2026-12-21 20:06,1221-a1,ai,2026-12-21 20:00,yes,https://www.threads.com/@kkbirthday0129/post/DhNVPFuGyrK,
