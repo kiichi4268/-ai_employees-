@@ -95,14 +95,20 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .tabs button[aria-selected="true"]{background:var(--band);border-color:var(--band);color:#fff}
 [hidden]{display:none!important}
 .sub-frame{display:block;width:100%;max-width:1180px;margin:12px auto 0;border:0;min-height:70vh;background:var(--bg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.split{grid-template-columns:1fr}}
+.sp{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border-radius:12px;padding:14px 16px;border-left:10px solid var(--accent)}.sp.mu{border-left-color:var(--muse)}.sp b{display:block;font-family:var(--display);font-weight:400;font-size:22px}.sp span{color:var(--muted);font-size:14px}
+.sys{margin-top:48px;border-radius:14px;padding:4px 14px 20px;border:3px solid var(--accent);scroll-margin-top:64px}.sys.mu{border-color:var(--muse)}.sys section{margin-top:28px}
+.sysband{margin:12px 0 0;font-weight:900;font-size:15px;color:var(--fg)}.sysband span{display:inline-block;background:var(--accent);color:#fff;font-family:var(--display);font-weight:400;font-size:22px;padding:2px 14px;border-radius:8px;margin-right:10px}.sys.mu .sysband span{background:var(--muse)}.sysband.cm{margin-top:48px}.sysband.cm span{background:var(--band)}
+.flow .nd.ghs rect{stroke:#3cc4d6;stroke-width:3.5}.flow .nd.mus rect{stroke:#b48cf0;stroke-width:3.5}.flow .nd.busy rect{stroke:#ffffff;stroke-width:5}
 </style>
-<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="hashira">5つの柱（保留）</button><button role="tab" data-t="itsu">だれがいつ動くか</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="jidou">自動化と収益</button><button role="tab" data-t="yon">4つの投稿のいま</button></nav>
+<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="yon">4つの投稿のいま</button></nav>
+<p class="sub" style="margin:6px 0 0">別の3枚（12/21 社長「別個に分けて」）：<a href="https://claude.ai/artifact/Q7qSZQSUA4g2z2GoFpEpaT" target="_blank" rel="noopener">だれがいつ動くか</a>／<a href="https://claude.ai/artifact/CK5XCxZ44v2Ebj4LnR8Vpx" target="_blank" rel="noopener">X と note 以外は全部自動</a>／<a href="https://claude.ai/artifact/NbjLevS7zZUS4XSQ7GNArS" target="_blank" rel="noopener">5つの柱</a></p>
 <div id="tp-map" role="tabpanel">
 <div class="wrap">
 <header>
   <span class="eyebrow">マカシェットスポーツ　社内用</span>
   <h1>Instagram運用会社の<em>いま</em>（12月）</h1>
-  <p class="lead">33人のAI社員が、毎日15本のストーリーと週のリール・カルーセルを自動で出し、毎晩23:55 の会議で改善しています。Obsidian（第二の脳）は全部のノートが1つにつながり、Muse 1・2・3 とは Obsidian（連絡帳）でやりとりします。12/5 から Muse は3人（1＝食事・AI、2＝スポーツ、3＝両方の見本と情報）。</p>
+  <p class="lead"><b>12/21 から、下は「GitHub 系（自動）」と「Muse 系（手）」の2つに分けた。</b>33人のAI社員が、毎日15本のストーリーと週のリール・カルーセルを自動で出し、毎晩23:55 の会議で改善しています。Obsidian（第二の脳）は全部のノートが1つにつながり、Muse 1・2・3 とは Obsidian（連絡帳）でやりとりします。12/5 から Muse は3人（1＝食事・AI、2＝スポーツ、3＝両方の見本と情報）。</p>
 </header>
 
 <section style="margin-top:4px">
@@ -111,33 +117,26 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
       <div class="nowjob"><span class="dot"></span>いま：<i id="nowjob">―</i></div>
       <div class="clock" id="clock">--:--</div>
     </div>
-    <div class="flowwrap"><svg class="flow" viewBox="0 0 1000 630" role="img" aria-label="左から 人、まとめ役と置き場、Muse、媒体、ゴール。社長は Claude Code とシート・知識へ。シート・知識と Obsidian はつながる。Claude（無料）は Obsidian へ。Claude Code は GitHub を通して Instagram（スポーツ）へ自動投稿。Muse 2 はスポーツ、Muse 1 は食事・AI とココナラ・クラウドワークス、Muse 3 は Obsidian とシート・知識へ。2つのアカウントは同じ枠で、公式LINE は共通の1つ。公式LINE と売る所は収益へ。食事・AI の中の Web の入口（HP・WordPress・Google ビジネス）は OK が出るまで止めていて、赤の点線は OK が出たらつなぐ線。"><defs><linearGradient id="blueRed" x1="0" x2="1"><stop offset="55%" stop-color="#7fbcff"/><stop offset="55%" stop-color="#ffc9c9"/></linearGradient></defs><text class="colh" x="15" y="20">人</text><text class="colh" x="175" y="20">まとめ役・置き場</text><text class="colh" x="350" y="20">Muse</text><text class="colh" x="505" y="20">媒体（2つのアカウントは同じ枠）</text><text class="colh" x="835" y="20">ゴール</text><g class="grp" id="G1"><rect x="505" y="30" width="300" height="196" rx="12"/><text x="515" y="48">スポーツ（アカウント2）</text></g><g class="grp" id="G2"><rect x="505" y="236" width="300" height="264" rx="12"/><text x="515" y="254">食事・AI（アカウント1）</text></g><g class="grp" id="G3"><rect x="505" y="510" width="300" height="110" rx="12"/><text x="515" y="528">収益（売る所）</text></g><g class="grp" id="WEB"><rect x="509" y="420" width="292" height="72" rx="10"/><text x="519" y="440">Web の入口（動いている）</text></g><path class="ln c-y" id="e1" data-a="p-kato" data-b="h-cc" d="M145,68 L175,70"/><path class="ln c-y" id="e2" data-a="p-kato" data-b="h-sheet" d="M80,96 C80,170 130,215 175,215"/><path class="ln c-t" id="e4" data-a="h-cc" data-b="h-gh" d="M247,100 L247,120"/><path class="ln c-t" id="e5" data-a="h-gh" data-b="s-ig" d="M320,140 L490,140 C500,140 500,72 513,72"/><path class="ln c-t" id="e11" data-a="m2" data-b="G1" d="M475,98 L505,98"/><path class="ln c-t" id="e12" data-a="m1" data-b="G2" d="M475,350 L505,340"/><path class="ln c-p" id="e3" data-a="p-cfree" data-b="h-obs" d="M145,358 L175,355"/><path class="ln c-p" id="e6" data-a="h-cc" data-b="h-sheet" d="M320,88 C342,120 342,190 320,212"/><path class="ln c-p" id="e7" data-a="h-cc" data-b="h-obs" d="M175,90 C158,160 158,300 175,340"/><path class="ln c-p" id="e8" data-a="m2" data-b="h-obs" d="M350,110 C336,200 336,300 320,332"/><path class="ln c-p" id="e9" data-a="m1" data-b="h-obs" d="M350,360 L320,355"/><path class="ln c-p" id="e10" data-a="m3" data-b="h-obs" d="M350,235 C338,280 338,320 320,345"/><path class="ln c-p" id="e17" data-a="m3" data-b="h-sheet" d="M350,212 L320,218"/><path class="ln c-g" id="e14" data-a="G1" data-b="g-line" d="M805,128 C820,128 820,130 835,130"/><path class="ln c-g" id="e15" data-a="G2" data-b="g-line" d="M805,334 C825,334 815,165 835,160"/><path class="ln c-o" id="e13" data-a="m1" data-b="G3" d="M475,375 C492,430 490,560 505,565"/><path class="ln c-o" id="e16" data-a="G3" data-b="g-money" d="M805,565 L835,565"/><path class="ln c-o" id="e18" data-a="g-line" data-b="g-money" d="M910,170 L910,525"/><path class="ln c-p" id="e19" data-a="h-sheet" data-b="h-obs" d="M247,240 L247,320"/><path class="ln c-g" id="e20" data-a="WEB" data-b="g-line" d="M801,470 L818,470 C828,470 828,190 840,172"/><g class="nd run" id="p-kato"><rect x="15" y="40" width="130" height="56" rx="10"/><text x="80.0" y="62" text-anchor="middle">社長</text><text class="s" x="80.0" y="79" text-anchor="middle">方針・判断・ログイン</text></g><g class="nd run" id="p-cfree"><rect x="15" y="330" width="130" height="56" rx="10"/><text x="80.0" y="352" text-anchor="middle">Claude（無料）</text><text class="s" x="80.0" y="369" text-anchor="middle">食事・AI の案出し</text></g><g class="nd run" id="h-cc"><rect x="175" y="40" width="145" height="60" rx="10"/><text x="247.5" y="60" text-anchor="middle">Claude Code</text><text class="s" x="247.5" y="77" text-anchor="middle">33人・設計・制作</text><text class="s" x="247.5" y="91" text-anchor="middle">毎晩の会議</text></g><g class="nd run" id="h-gh"><rect x="175" y="120" width="145" height="40" rx="10"/><text x="247.5" y="142" text-anchor="middle">GitHub</text><text class="s" x="247.5" y="159" text-anchor="middle">原版 → Merge</text></g><g class="nd run" id="h-sheet"><rect x="175" y="190" width="145" height="50" rx="10"/><text x="247.5" y="212" text-anchor="middle">シート・知識</text><text class="s" x="247.5" y="229" text-anchor="middle">決定・知識・収益の動き</text></g><g class="nd run" id="h-obs"><rect x="175" y="320" width="145" height="60" rx="10"/><text x="247.5" y="342" text-anchor="middle">Obsidian</text><text class="s" x="247.5" y="359" text-anchor="middle">ハブ・連絡帳6冊</text></g><g class="nd run" id="m2"><rect x="350" y="70" width="125" height="56" rx="10"/><text x="412.5" y="92" text-anchor="middle">Muse 2</text><text class="s" x="412.5" y="109" text-anchor="middle">スポーツ 投稿・集計</text></g><g class="nd run" id="m3"><rect x="350" y="190" width="125" height="56" rx="10"/><text x="412.5" y="212" text-anchor="middle">Muse 3</text><text class="s" x="412.5" y="229" text-anchor="middle">見本・情報（6:30・21:30）</text></g><g class="nd run" id="m1"><rect x="350" y="330" width="125" height="60" rx="10"/><text x="412.5" y="350" text-anchor="middle">Muse 1</text><text class="s" x="412.5" y="367" text-anchor="middle">食事・AI 投稿・集計</text><text class="s" x="412.5" y="381" text-anchor="middle">ココナラ・CW</text></g><g class="nd run" id="s-ig"><rect x="513" y="56" width="140" height="32" rx="8"/><text class="i" x="583.0" y="77.0" text-anchor="middle">Instagram（自動）</text></g><g class="nd run" id="s-th"><title>Threads（スポーツ）：12/19 から Claude Code の自動投稿（本番）。3日失敗0で確定</title><rect x="659" y="56" width="140" height="32" rx="8"/><text class="i" x="729.0" y="77.0" text-anchor="middle">Threads</text></g><g class="nd stop" id="s-fb"><title>Facebook（スポーツ）：12/13 社長「API を組むまで投稿しない」→ 鍵ができたら Claude Code の自動投稿</title><rect x="513" y="96" width="140" height="32" rx="8"/><text class="i" x="583.0" y="117.0" text-anchor="middle">Facebook</text></g><g class="nd prep" id="s-x"><title>X（スポーツ @kk01294268）：制限中。解けたら社長が投稿していく（文は Claude Code → Muse 2）</title><rect x="659" y="96" width="140" height="32" rx="8"/><text class="i" x="729.0" y="117.0" text-anchor="middle">X</text></g><g class="nd run auto" id="s-yt"><title>YouTube（スポーツ）：動いている。自動投稿は審査（API）待ち</title><rect x="513" y="136" width="140" height="32" rx="8"/><text class="i" x="583.0" y="157.0" text-anchor="middle">YouTube</text></g><g class="nd run auto" id="s-tt"><title>TikTok（スポーツ）：動いている。自動投稿は審査（API）待ち</title><rect x="659" y="136" width="140" height="32" rx="8"/><text class="i" x="729.0" y="157.0" text-anchor="middle">TikTok</text></g><g class="nd run" id="s-note"><rect x="513" y="176" width="140" height="32" rx="8"/><text class="i" x="583.0" y="197.0" text-anchor="middle">note</text></g><g class="nd run" id="s-app"><rect x="659" y="176" width="140" height="32" rx="8"/><text class="i" x="729.0" y="197.0" text-anchor="middle">イベントアプリ</text></g><g class="nd run auto" id="a-ig"><title>Instagram（食事・AI）：Muse 1 が出している。自動投稿は Facebook ページとつないで鍵（API）を入れてから</title><rect x="513" y="262" width="140" height="32" rx="8"/><text class="i" x="583.0" y="283.0" text-anchor="middle">Instagram</text></g><g class="nd run" id="a-th"><title>Threads（食事・AI）：12/19 から Claude Code の自動投稿（本番）。Muse 1 は手で出さない</title><rect x="659" y="262" width="140" height="32" rx="8"/><text class="i" x="729.0" y="283.0" text-anchor="middle">Threads</text></g><g class="nd prep" id="a-fb"><title>Facebook（食事・AI）：Muse 1 がログイン確認中（12/16 依頼）。投稿は鍵（API）ができてから</title><rect x="513" y="302" width="140" height="32" rx="8"/><text class="i" x="583.0" y="323.0" text-anchor="middle">Facebook</text></g><g class="nd prep" id="a-x"><title>X（食事・AI）：AI21 を社長が投稿済み。Muse 2 と同じ形（日曜に1週間分を Muse 1 が渡し、社長が予約）。食事＝朝か夜・画像つき／AI＝昼（12/19）</title><rect x="659" y="302" width="140" height="32" rx="8"/><text class="i" x="729.0" y="323.0" text-anchor="middle">X</text></g><g class="nd run auto" id="a-yt"><title>YouTube（食事・AI）：動いている。自動投稿は審査（API）待ち</title><rect x="513" y="342" width="140" height="32" rx="8"/><text class="i" x="583.0" y="363.0" text-anchor="middle">YouTube</text></g><g class="nd run auto" id="a-tt"><title>TikTok（食事・AI）：動いている。自動投稿は審査（API）待ち</title><rect x="659" y="342" width="140" height="32" rx="8"/><text class="i" x="729.0" y="363.0" text-anchor="middle">TikTok</text></g><g class="nd run" id="a-note"><rect x="513" y="382" width="140" height="32" rx="8"/><text class="i" x="583.0" y="403.0" text-anchor="middle">note</text></g><g class="nd run" id="a-app"><title>イベントアプリ（食事）：カレー会は Muse 1 だけが3つ（つなげーと・Peatix・こくちーず）に昼・夜ともそろえて出す（12/20 社長）。値段は現地 昼2,000円・夜3,500円＋手数料がある所は500円。1/3 昼は中止（つなげーとも中止・返金済み）。Peatix・こくちーずに夜6・1月昼8を公開、Peatix 18件に公式LINE（12/20 夕）</title><rect x="659" y="382" width="140" height="32" rx="8"/><text class="i" x="729.0" y="403.0" text-anchor="middle">イベントアプリ</text></g><g class="nd run" id="r-coco"><rect x="513" y="536" width="140" height="32" rx="8"/><text class="i" x="583.0" y="557.0" text-anchor="middle">ココナラ</text></g><g class="nd run" id="r-cw"><title>クラウドワークス：提案を送り済み。返事が来た所＝のあさん（日時の候補を送った）・りんりんさん（見積りを送った）。期限：tommy8755 さん 12/21・oceanblues さん 12/23</title><rect x="659" y="536" width="140" height="32" rx="8"/><text class="i" x="729.0" y="557.0" text-anchor="middle">クラウドワークス</text></g><g class="nd prep" id="r-af"><title>アフィ（PR）：リンク4本を原稿に入れた（note AI29・12/23 と X AI35・12/26。Muse 1 が確認済み）→ 出たら青</title><rect x="513" y="576" width="140" height="32" rx="8"/><text class="i" x="583.0" y="597.0" text-anchor="middle">アフィ（PR）</text></g><g class="nd run" id="r-stamp"><title>LINE スタンプ：16個を申請済み（190円・全世界・Muse 1・12/19）。審査待ち</title><rect x="659" y="576" width="140" height="32" rx="8"/><text class="i" x="729.0" y="597.0" text-anchor="middle">LINE スタンプ</text></g><g class="nd run" id="x-hp"><title>HP・WordPress：barmacachette.org 公開中。Muse 1 が管理（お知らせ・記事・日程）。LP は作らず HP を使う（12/16 社長）</title><rect x="513" y="450" width="140" height="32" rx="8"/><text class="i" x="583.0" y="471.0" text-anchor="middle">HP・WordPress</text></g><g class="nd run" id="x-gbp"><title>Google ビジネス：プロフィールあり。今ある項目は変えず、空いている所だけ HP の事実で埋める（Muse 1・12/16）</title><rect x="659" y="450" width="140" height="32" rx="8"/><text class="i" x="729.0" y="471.0" text-anchor="middle">Google ビジネス</text></g><g class="nd run" id="g-line"><title>公式LINE：動いている（12/16 社長「青で」）</title><rect x="835" y="90" width="150" height="80" rx="10"/><text x="910.0" y="110" text-anchor="middle">公式LINE</text><text class="s" x="910.0" y="127" text-anchor="middle">2アカウント共通・1つ</text><text class="s" x="910.0" y="141" text-anchor="middle">ゴール・60人</text></g><g class="nd prep" id="g-money"><title>収益：売る所は開いている（ココナラ・CW）が売上0円 → 1件目の売上で青</title><rect x="835" y="525" width="150" height="80" rx="10"/><text x="910.0" y="547" text-anchor="middle">収益</text><text class="s" x="910.0" y="564" text-anchor="middle">0円・診断3,000円 公開</text></g><g id="pks"></g></svg></div><p class="swipe">← 横にスクロールできます →</p>
-    <div class="legend"><b>箱の色</b><span><i style="background:#7fbcff"></i>青＝動いている</span><span><i style="background:#fff1a0"></i>黄＝未連携・準備中（足りない物がそろうまで青にしない）</span><span><i style="background:#ffc9c9"></i>赤＝止めている・承認待ち</span><span><i style="background:linear-gradient(90deg,#7fbcff 55%,#ffc9c9 55%)"></i>青と赤＝動いている・自動化（API）がまだ → API が全部できたら青</span></div><div class="legend"><b>いま</b><span><i style="background:transparent;border:3px solid #fff"></i>白い太枠＋動く丸○＝いまの時間に動いている所（丸は線の色で中身が分かる）</span></div><div class="legend"><b>線の色</b><span><i class="lsw" style="background:#ffec1e"></i>指示・決定</span><span><i class="lsw" style="background:#3cc4d6"></i>原稿・投稿</span><span><i class="lsw" style="background:#b48cf0"></i>記録・連絡帳</span><span><i class="lsw" style="background:#4cd38a"></i>友だち（公式LINE へ）</span><span><i class="lsw" style="background:#ff9f43"></i>お金（収益へ）</span><span><i class="lsw" style="background:repeating-linear-gradient(90deg,#ff6b6b 0 6px,transparent 6px 10px)"></i>赤の点線＝OK が出たらつなぐ線（今は動かさない）</span></div>
+    <div class="flowwrap"><svg class="flow" viewBox="0 0 1000 630" role="img" aria-label="左から 人、まとめ役と置き場、Muse、媒体、ゴール。社長は Claude Code とシート・知識へ。シート・知識と Obsidian はつながる。Claude（無料）は Obsidian へ。Claude Code は GitHub を通して Instagram（スポーツ）へ自動投稿。Muse 2 はスポーツ、Muse 1 は食事・AI とココナラ・クラウドワークス、Muse 3 は Obsidian とシート・知識へ。2つのアカウントは同じ枠で、公式LINE は共通の1つ。公式LINE と売る所は収益へ。食事・AI の中の Web の入口（HP・WordPress・Google ビジネス）は OK が出るまで止めていて、赤の点線は OK が出たらつなぐ線。"><defs><linearGradient id="blueRed" x1="0" x2="1"><stop offset="55%" stop-color="#7fbcff"/><stop offset="55%" stop-color="#ffc9c9"/></linearGradient></defs><text class="colh" x="15" y="20">人</text><text class="colh" x="175" y="20">まとめ役・置き場</text><text class="colh" x="350" y="20">Muse</text><text class="colh" x="505" y="20">媒体（2つのアカウントは同じ枠）</text><text class="colh" x="835" y="20">ゴール</text><g class="grp" id="G1"><rect x="505" y="30" width="300" height="196" rx="12"/><text x="515" y="48">スポーツ（アカウント2）</text></g><g class="grp" id="G2"><rect x="505" y="236" width="300" height="264" rx="12"/><text x="515" y="254">食事・AI（アカウント1）</text></g><g class="grp" id="G3"><rect x="505" y="510" width="300" height="110" rx="12"/><text x="515" y="528">収益（売る所）</text></g><g class="grp" id="WEB"><rect x="509" y="420" width="292" height="72" rx="10"/><text x="519" y="440">Web の入口（動いている）</text></g><path class="ln c-y" id="e1" data-a="p-kato" data-b="h-cc" d="M145,68 L175,70"/><path class="ln c-y" id="e2" data-a="p-kato" data-b="h-sheet" d="M80,96 C80,170 130,215 175,215"/><path class="ln c-t" id="e4" data-a="h-cc" data-b="h-gh" d="M247,100 L247,120"/><path class="ln c-t" id="e5" data-a="h-gh" data-b="s-ig" d="M320,140 L490,140 C500,140 500,72 513,72"/><path class="ln c-t" id="e11" data-a="m2" data-b="G1" d="M475,98 L505,98"/><path class="ln c-t" id="e12" data-a="m1" data-b="G2" d="M475,350 L505,340"/><path class="ln c-p" id="e3" data-a="p-cfree" data-b="h-obs" d="M145,358 L175,355"/><path class="ln c-p" id="e6" data-a="h-cc" data-b="h-sheet" d="M320,88 C342,120 342,190 320,212"/><path class="ln c-p" id="e7" data-a="h-cc" data-b="h-obs" d="M175,90 C158,160 158,300 175,340"/><path class="ln c-p" id="e8" data-a="m2" data-b="h-obs" d="M350,110 C336,200 336,300 320,332"/><path class="ln c-p" id="e9" data-a="m1" data-b="h-obs" d="M350,360 L320,355"/><path class="ln c-p" id="e10" data-a="m3" data-b="h-obs" d="M350,235 C338,280 338,320 320,345"/><path class="ln c-p" id="e17" data-a="m3" data-b="h-sheet" d="M350,212 L320,218"/><path class="ln c-g" id="e14" data-a="G1" data-b="g-line" d="M805,128 C820,128 820,130 835,130"/><path class="ln c-g" id="e15" data-a="G2" data-b="g-line" d="M805,334 C825,334 815,165 835,160"/><path class="ln c-o" id="e13" data-a="m1" data-b="G3" d="M475,375 C492,430 490,560 505,565"/><path class="ln c-o" id="e16" data-a="G3" data-b="g-money" d="M805,565 L835,565"/><path class="ln c-o" id="e18" data-a="g-line" data-b="g-money" d="M910,170 L910,525"/><path class="ln c-p" id="e19" data-a="h-sheet" data-b="h-obs" d="M247,240 L247,320"/><path class="ln c-g" id="e20" data-a="WEB" data-b="g-line" d="M801,470 L818,470 C828,470 828,190 840,172"/><g class="nd run" id="p-kato"><rect x="15" y="40" width="130" height="56" rx="10"/><text x="80.0" y="62" text-anchor="middle">社長</text><text class="s" x="80.0" y="79" text-anchor="middle">方針・判断・ログイン</text></g><g class="nd run" id="p-cfree"><rect x="15" y="330" width="130" height="56" rx="10"/><text x="80.0" y="352" text-anchor="middle">Claude（無料）</text><text class="s" x="80.0" y="369" text-anchor="middle">食事・AI の案出し</text></g><g class="nd run ghs" id="h-cc"><rect x="175" y="40" width="145" height="60" rx="10"/><text x="247.5" y="60" text-anchor="middle">Claude Code</text><text class="s" x="247.5" y="77" text-anchor="middle">33人・設計・制作</text><text class="s" x="247.5" y="91" text-anchor="middle">毎晩の会議</text></g><g class="nd run ghs" id="h-gh"><rect x="175" y="120" width="145" height="40" rx="10"/><text x="247.5" y="142" text-anchor="middle">GitHub</text><text class="s" x="247.5" y="159" text-anchor="middle">原版 → Merge</text></g><g class="nd run" id="h-sheet"><rect x="175" y="190" width="145" height="50" rx="10"/><text x="247.5" y="212" text-anchor="middle">シート・知識</text><text class="s" x="247.5" y="229" text-anchor="middle">決定・知識・収益の動き</text></g><g class="nd run" id="h-obs"><rect x="175" y="320" width="145" height="60" rx="10"/><text x="247.5" y="342" text-anchor="middle">Obsidian</text><text class="s" x="247.5" y="359" text-anchor="middle">ハブ・連絡帳6冊</text></g><g class="nd run mus" id="m2"><rect x="350" y="70" width="125" height="56" rx="10"/><text x="412.5" y="92" text-anchor="middle">Muse 2</text><text class="s" x="412.5" y="109" text-anchor="middle">スポーツ 投稿・集計</text></g><g class="nd run mus" id="m3"><rect x="350" y="190" width="125" height="56" rx="10"/><text x="412.5" y="212" text-anchor="middle">Muse 3</text><text class="s" x="412.5" y="229" text-anchor="middle">見本・情報（6:30・21:30）</text></g><g class="nd run mus" id="m1"><rect x="350" y="330" width="125" height="60" rx="10"/><text x="412.5" y="350" text-anchor="middle">Muse 1</text><text class="s" x="412.5" y="367" text-anchor="middle">食事・AI 投稿・集計</text><text class="s" x="412.5" y="381" text-anchor="middle">ココナラ・CW</text></g><g class="nd run ghs" id="s-ig"><rect x="513" y="56" width="140" height="32" rx="8"/><text class="i" x="583.0" y="77.0" text-anchor="middle">Instagram（自動）</text></g><g class="nd run ghs" id="s-th"><title>Threads（スポーツ）：12/19 から Claude Code の自動投稿（本番）。3日失敗0で確定</title><rect x="659" y="56" width="140" height="32" rx="8"/><text class="i" x="729.0" y="77.0" text-anchor="middle">Threads</text></g><g class="nd stop ghs" id="s-fb"><title>Facebook（スポーツ）：12/13 社長「API を組むまで投稿しない」→ 鍵ができたら Claude Code の自動投稿</title><rect x="513" y="96" width="140" height="32" rx="8"/><text class="i" x="583.0" y="117.0" text-anchor="middle">Facebook</text></g><g class="nd prep mus" id="s-x"><title>X（スポーツ @kk01294268）：制限中。解けたら社長が投稿していく（文は Claude Code → Muse 2）</title><rect x="659" y="96" width="140" height="32" rx="8"/><text class="i" x="729.0" y="117.0" text-anchor="middle">X</text></g><g class="nd run auto mus" id="s-yt"><title>YouTube（スポーツ）：動いている。自動投稿は審査（API）待ち</title><rect x="513" y="136" width="140" height="32" rx="8"/><text class="i" x="583.0" y="157.0" text-anchor="middle">YouTube</text></g><g class="nd run auto mus" id="s-tt"><title>TikTok（スポーツ）：動いている。自動投稿は審査（API）待ち</title><rect x="659" y="136" width="140" height="32" rx="8"/><text class="i" x="729.0" y="157.0" text-anchor="middle">TikTok</text></g><g class="nd run mus" id="s-note"><rect x="513" y="176" width="140" height="32" rx="8"/><text class="i" x="583.0" y="197.0" text-anchor="middle">note</text></g><g class="nd run mus" id="s-app"><rect x="659" y="176" width="140" height="32" rx="8"/><text class="i" x="729.0" y="197.0" text-anchor="middle">イベントアプリ</text></g><g class="nd run auto ghs" id="a-ig"><title>Instagram（食事・AI）：GitHub 系。自動の試し中（12/21・12/22）。2回続けて出たら青</title><rect x="513" y="262" width="140" height="32" rx="8"/><text class="i" x="583.0" y="283.0" text-anchor="middle">Instagram</text></g><g class="nd run ghs" id="a-th"><title>Threads（食事・AI）：GitHub 系。1回目 12/21 に出た。2回目 12/22 20:05。Muse 1 は手で出さない</title><rect x="659" y="262" width="140" height="32" rx="8"/><text class="i" x="729.0" y="283.0" text-anchor="middle">Threads</text></g><g class="nd prep ghs" id="a-fb"><title>Facebook（食事・AI）：Muse 1 がログイン確認中（12/16 依頼）。投稿は鍵（API）ができてから</title><rect x="513" y="302" width="140" height="32" rx="8"/><text class="i" x="583.0" y="323.0" text-anchor="middle">Facebook</text></g><g class="nd prep mus" id="a-x"><title>X（食事・AI）：AI21 を社長が投稿済み。Muse 2 と同じ形（日曜に1週間分を Muse 1 が渡し、社長が予約）。食事＝朝か夜・画像つき／AI＝昼（12/19）</title><rect x="659" y="302" width="140" height="32" rx="8"/><text class="i" x="729.0" y="323.0" text-anchor="middle">X</text></g><g class="nd run auto mus" id="a-yt"><title>YouTube（食事・AI）：動いている。自動投稿は審査（API）待ち</title><rect x="513" y="342" width="140" height="32" rx="8"/><text class="i" x="583.0" y="363.0" text-anchor="middle">YouTube</text></g><g class="nd run auto mus" id="a-tt"><title>TikTok（食事・AI）：動いている。自動投稿は審査（API）待ち</title><rect x="659" y="342" width="140" height="32" rx="8"/><text class="i" x="729.0" y="363.0" text-anchor="middle">TikTok</text></g><g class="nd run mus" id="a-note"><rect x="513" y="382" width="140" height="32" rx="8"/><text class="i" x="583.0" y="403.0" text-anchor="middle">note</text></g><g class="nd run mus" id="a-app"><title>イベントアプリ（食事）：カレー会は Muse 1 だけが3つ（つなげーと・Peatix・こくちーず）に昼・夜ともそろえて出す（12/20 社長）。値段は現地 昼2,000円・夜3,500円＋手数料がある所は500円。1/3 昼は中止（つなげーとも中止・返金済み）。Peatix・こくちーずに夜6・1月昼8を公開、Peatix 18件に公式LINE（12/20 夕）</title><rect x="659" y="382" width="140" height="32" rx="8"/><text class="i" x="729.0" y="403.0" text-anchor="middle">イベントアプリ</text></g><g class="nd run mus" id="r-coco"><rect x="513" y="536" width="140" height="32" rx="8"/><text class="i" x="583.0" y="557.0" text-anchor="middle">ココナラ</text></g><g class="nd run mus" id="r-cw"><title>クラウドワークス：提案を送り済み。返事が来た所＝のあさん（日時の候補を送った）・りんりんさん（見積りを送った）。期限：tommy8755 さん 12/21・oceanblues さん 12/23</title><rect x="659" y="536" width="140" height="32" rx="8"/><text class="i" x="729.0" y="557.0" text-anchor="middle">クラウドワークス</text></g><g class="nd prep mus" id="r-af"><title>アフィ（PR）：リンク4本を原稿に入れた（note AI29・12/23 と X AI35・12/26。Muse 1 が確認済み）→ 出たら青</title><rect x="513" y="576" width="140" height="32" rx="8"/><text class="i" x="583.0" y="597.0" text-anchor="middle">アフィ（PR）</text></g><g class="nd run mus" id="r-stamp"><title>LINE スタンプ：16個を申請済み（190円・全世界・Muse 1・12/19）。審査待ち</title><rect x="659" y="576" width="140" height="32" rx="8"/><text class="i" x="729.0" y="597.0" text-anchor="middle">LINE スタンプ</text></g><g class="nd run mus" id="x-hp"><title>HP・WordPress：barmacachette.org 公開中。Muse 1 が管理（お知らせ・記事・日程）。LP は作らず HP を使う（12/16 社長）</title><rect x="513" y="450" width="140" height="32" rx="8"/><text class="i" x="583.0" y="471.0" text-anchor="middle">HP・WordPress</text></g><g class="nd run mus" id="x-gbp"><title>Google ビジネス：プロフィールあり。今ある項目は変えず、空いている所だけ HP の事実で埋める（Muse 1・12/16）</title><rect x="659" y="450" width="140" height="32" rx="8"/><text class="i" x="729.0" y="471.0" text-anchor="middle">Google ビジネス</text></g><g class="nd run" id="g-line"><title>公式LINE：動いている（12/16 社長「青で」）</title><rect x="835" y="90" width="150" height="80" rx="10"/><text x="910.0" y="110" text-anchor="middle">公式LINE</text><text class="s" x="910.0" y="127" text-anchor="middle">2アカウント共通・1つ</text><text class="s" x="910.0" y="141" text-anchor="middle">ゴール・60人</text></g><g class="nd prep" id="g-money"><title>収益：売る所は開いている（ココナラ・CW）が売上0円 → 1件目の売上で青</title><rect x="835" y="525" width="150" height="80" rx="10"/><text x="910.0" y="547" text-anchor="middle">収益</text><text class="s" x="910.0" y="564" text-anchor="middle">0円・診断3,000円 公開</text></g><g id="pks"></g></svg></div><p class="swipe">← 横にスクロールできます →</p>
+    <div class="legend"><b>箱の色</b><span><i style="background:#7fbcff"></i>青＝動いている</span><span><i style="background:#fff1a0"></i>黄＝未連携・準備中（足りない物がそろうまで青にしない）</span><span><i style="background:#ffc9c9"></i>赤＝止めている・承認待ち</span><span><i style="background:linear-gradient(90deg,#7fbcff 55%,#ffc9c9 55%)"></i>青と赤＝動いている・自動化（API）がまだ → API が全部できたら青</span></div><div class="legend"><b>箱の枠</b><span><i style="background:transparent;border:3px solid #3cc4d6"></i>水色＝GitHub 系（自動）</span><span><i style="background:transparent;border:3px solid #b48cf0"></i>紫＝Muse 系（手）</span></div><div class="legend"><b>いま</b><span><i style="background:transparent;border:3px solid #fff"></i>白い太枠＋動く丸○＝いまの時間に動いている所（丸は線の色で中身が分かる）</span></div><div class="legend"><b>線の色</b><span><i class="lsw" style="background:#ffec1e"></i>指示・決定</span><span><i class="lsw" style="background:#3cc4d6"></i>原稿・投稿</span><span><i class="lsw" style="background:#b48cf0"></i>記録・連絡帳</span><span><i class="lsw" style="background:#4cd38a"></i>友だち（公式LINE へ）</span><span><i class="lsw" style="background:#ff9f43"></i>お金（収益へ）</span><span><i class="lsw" style="background:repeating-linear-gradient(90deg,#ff6b6b 0 6px,transparent 6px 10px)"></i>赤の点線＝OK が出たらつなぐ線（今は動かさない）</span></div>
     <ul class="feed" id="feed" aria-live="polite"></ul>
   </div>
   <p class="sub" style="margin-top:8px;font-size:13px">見方：左から「人 → まとめ役・置き場 → Muse → 媒体 → ゴール」。線の色は中身、<b>白い太枠と動く丸○＝いまの時間に動いている所だけ</b>。2つのアカウントは同じ枠で並べ、公式LINE は共通の1つ。赤（OK が出るまで触らない所）は、OK が出たら入る場所（食事・AI の「Web の入口」など）にそのまま置いた。黄の箱にさわると、青になるまでに足りない物が出る（下の表にも）。<b>全部が青になったら一区切り → 次の修正へ。</b></p>
 </section>
 
 
-<section id="kiiro">
-  <h2>黄 → 青になるまでに足りない物</h2>
-  <p class="sub">黄は、足りない物がそろうまで青にしない。<b>今は Instagram・Threads の4つが先（12/21 社長）</b>。ほかの自動化は4つが2回続けて出てから。</p>
-  <div class="scroll"><table>
-    <tr><th>どこ</th><th>足りない物</th><th>青になる条件</th></tr>
-    <tr><td class="t">Instagram（食事・AI）</td><td>Claude Code（自動の試し中）</td><td>12/21 21:05・12/22 18:05 に試し。2回続けて出たら自動へ。リールも足す（12/24 ごろ）</td><td><span class="tag wait">試し中</span></td></tr>
-    <tr><td class="t">Threads（スポーツ）</td><td>1回目 12/21 20:06 に出た。2回目 12/22 12:05</td><td>2回続けて出たら青</td></tr>
-    <tr><td class="t">Threads（食事・AI）</td><td>1回目 12/21 20:06 に出た（Meta の認証は済み）。2回目 12/22 20:05</td><td>2回続けて出たら青</td></tr>
-    <tr><td class="t">X（スポーツ）</td><td>@kk01294268 が制限中</td><td>制限が解けたら社長が投稿（文は Claude Code → Muse 2）。1本出たら青</td></tr>
-    <tr><td class="t">X（食事・AI）</td><td>社長（文は Claude Code→Muse 1）</td><td>Muse は投稿しない。AI31〜44 は社長が予約済み。原稿はチャットに出さず Muse 1 の連絡帳へ</td><td><span class="tag now">予約済み</span></td></tr>
-    <tr><td class="t">収益</td><td>売る所は開いているが売上0円</td><td>1件目の売上で青</td></tr>
-    <tr><td class="t">保留（12/21 社長）</td><td>Facebook（2つ）・YouTube・TikTok の自動化</td><td>4つが2回続けて出て、社長が鍵を作り直してから</td></tr>
-  </table></div>
+<section id="wake">
+  <h2>GitHub 系と Muse 系（12/21 社長「1枚で分けて」）</h2>
+  <p class="sub">媒体ごとに「自動（GitHub・Claude Code）」か「手（Muse）」のどちらか1つだけ（12/21 社長）。鍵が入って2回続けて出た媒体は、Muse 系から GitHub 系へ移す。上の図は、箱の外の線の色で分けた（水色の枠＝GitHub 系／紫の枠＝Muse 系）。</p>
+  <div class="split">
+    <a class="sp gh" href="#gh"><b>GitHub 系＝自動</b><span>Instagram スポーツ・Threads 2つ・Instagram 食事・AI（試し中）／鍵待ちの Facebook</span></a>
+    <a class="sp mu" href="#muse"><b>Muse 系＝手</b><span>X（社長が貼る）・note・YouTube・TikTok・イベントアプリ・公式LINE・HP・Google ビジネス・売る所</span></a>
+  </div>
 </section>
-
 
 <section id="kyou">
   <h2>今日の決定（12/21 社長）</h2>
-  <p class="sub"><b>毎日更新：</b>その日に社長が決めた事を、決まった回（8:00・23:55）でここに書き直す。前の日の分は記録シート「加藤からの修正・決定」に残る（12/21 は 464〜472行）。</p>
+  <p class="sub"><b>毎日更新：</b>その日に社長が決めた事を、決まった回（8:00・23:55）でここに書き直す。前の日の分は記録シート「加藤からの修正・決定」に残る（12/21 は 464〜478行）。</p>
   <div class="scroll"><table>
     <tr><th>どこ</th><th>決まったこと</th></tr>
     <tr><td class="t">4つが先</td><td>Instagram・Threads の4つ（両アカウント）が2回続けて出るまで、ほかの媒体（YouTube・TikTok・Facebook）の自動化は保留。2回目のあとに社長が鍵を作り直す（先に大元の情報とどう投稿するかを決める）</td></tr>
@@ -146,10 +145,10 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="t">X</td><td>X の原稿はチャットに出さず、Muse 1 の連絡帳に入れて Muse 1 が社長へ渡す。食事の X は画像つき（顔なし）</td></tr>
     <tr><td class="t">投稿の作り方</td><td>Muse 3 の情報から出た作り方の変更（4つ）は一旦保留。社長の OK のあとで入れる</td></tr>
     <tr><td class="t">食事・AI の中身</td><td>カレー会＝20〜40代・昼も夜も1人参加OK／AI＝AI未経験 → 明日の仕事の効率化。フィード AI 5：カレー 5。ストーリーもやる。行き先は lin.ee/UygRk3H（タブ「4つの投稿のいま」）</td></tr>
-    <tr><td class="t">動画</td><td>Instagram 食事・AI にリールを足す（12/22 の2回目のあとに仕組み・12/24 ごろ1本目・週1〜2本から）。Threads 2つにも動画を足す（中身・本数は 12/21 の会議で）</td></tr>
-    <tr><td class="t">プロフィール</td><td>Instagram 食事・AI のプロフィール案は 12/21 の会議で決め、そのあと社長が許可</td></tr>
+    <tr><td class="t">動画（会議・社長 OK）</td><td>Instagram 食事・AI のリールは 12/24 19:00 から週1本（カレーの手元と AI の1分を交互）。Threads 2つの動画は 12/26 ごろから週1本（スポーツは切り直し・食事・AI は IG と同じ動画）</td></tr>
+    <tr><td class="t">プロフィール（会議・社長 OK）</td><td>Instagram 食事・AI は見本の4行の形・AI を上（中身はタブ「4つの投稿のいま」）。入れ替えは社長が画面で</td></tr><tr><td class="t">2回目のあと（会議・社長 OK）</td><td>12/22 の2回目が全部出たら 12/22 23:55 に連絡帳へ「自動へ」・地図を青。失敗はその日だけ手に戻す。鍵の作り直しは 12/23 以降。Threads 食事・AI は1日3本（共感2・案内1）</td></tr>
     <tr><td class="t">会議のテーマ</td><td>「全媒体を青に」「収益を出すには」は外す。12/21 から「今日動いた4つ」「4つの今後の投稿内容」の2つ</td></tr>
-    <tr><td class="t">社長の残り</td><td>2回続けて出たあとの鍵の作り直し／プロフィールの許可（会議のあと）</td></tr>
+    <tr><td class="t">社長の残り</td><td>Instagram 食事・AI のプロフィールの入れ替え（画面で）／2回続けて出たあとの鍵の作り直し（12/23 以降）</td></tr>
   </table></div>
 </section>
 
@@ -162,6 +161,118 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="t">2</td><td>4つの今後の投稿内容</td><td>Instagram 食事・AI のプロフィール案（決めたら社長が許可）／リールの中身・本数・時刻／Threads 2つの動画（Instagram のリールと同じでよいか）／ストーリーの本数・フィードの時刻</td><td>タブ「4つの投稿のいま」</td></tr>
   </table></div>
 </section>
+
+<div class="sys gh" id="gh">
+<div class="sysband"><span>GitHub 系</span>自動（Claude Code → GitHub → 各媒体）</div>
+
+<section>
+  <h2>自動の媒体</h2>
+  <p class="sub">原稿の置き場所＝リポジトリの予定表（content/）。Muse は手で出さず、数字だけ見る。</p>
+  <div class="scroll"><table>
+    <tr><th>媒体</th><th>今の形</th><th>状態</th></tr>
+    <tr><td class="t">Instagram（スポーツ）</td><td>ストーリー1日15本・リール週3〜4・カルーセル週2・開催日のフィード</td><td><span class="tag now">自動</span></td></tr>
+    <tr><td class="t">Threads（スポーツ）</td><td>文だけ1日2本。1回目 12/21 20:06 に出た。2回目 12/22 12:05。動画は 12/26 ごろから週1本</td><td><span class="tag wait">試し中</span></td></tr>
+    <tr><td class="t">Threads（食事・AI）</td><td>1日3本（共感2・案内1）。1回目 12/21 20:06 に出た。2回目 12/22 20:05</td><td><span class="tag wait">試し中</span></td></tr>
+    <tr><td class="t">Instagram（食事・AI）</td><td>12/22 18:05 に2回目の試し。リールは 12/24 19:00 から週1本。プロフィールは社長が画面で入れ替え</td><td><span class="tag wait">試し中</span></td></tr>
+    <tr><td class="t">Facebook（2つ）</td><td>食事・AI＝保留（12/21 社長）／スポーツ＝鍵まだ。今は出さない</td><td><span class="tag ng">保留</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>動かし方と止めるルール</h2>
+  <div class="lab">
+    <div><b>起こし方</b>外部タイマー（毎時5分）→ instagram.yml → Threads・Instagram 食事・AI も一緒に起こす。</div>
+    <div><b>原稿</b>Claude Code が作る → 決まった回（8:00・夜の制作）に push → PR → Merge → 予約どおり自動。</div>
+    <div class="w"><b>止めるルール</b>2回続けて失敗・違うアカウントに出たら、その媒体の自動を止めて手（Muse）に戻す。</div>
+    <div><b>自動へ移す</b>鍵が入る → 本番同様で試す → 2回続けて成功 → 連絡帳に「自動へ」→ この欄へ移す。</div>
+    <div><b>鍵待ち（保留）</b>Facebook スポーツ・YouTube・TikTok。4つが2回続けて出て、社長が鍵を作り直してから（12/23 以降）。</div>
+    <div><b>記録</b>23:50 に Instagram と公式LINE の数字を data/insights/ に保存。投稿の記録も同じ所。</div>
+  </div>
+</section>
+
+<section>
+  <h2>GitHub 系の1日と1週間</h2>
+  <div class="scroll"><table>
+    <tr><th>時刻</th><th>だれが</th><th>すること</th></tr>
+    <tr><td class="t">8:00</td><td>Claude Code</td><td>知識・受け取り箱・連絡帳を読む → push → PR → Merge → 今日の社長タスク</td></tr>
+    <tr><td class="t">8:00・12:00</td><td>自動</td><td>ストーリー3本ずつ（8時＝開催の案内・12時＝安心材料）</td></tr>
+    <tr><td class="t">9:00</td><td>自動</td><td>開催日のフィード「まだ参加者募集中！」（開催日だけ）</td></tr>
+    <tr><td class="t">10:00・15:00・19:00</td><td>自動</td><td>ストーリー3本ずつ（③は QR と ID）</td></tr>
+    <tr><td class="t">毎時5分</td><td>自動</td><td>Threads 2つ・Instagram 食事・AI（予定の時刻の分だけ出る）</td></tr>
+    <tr><td class="t">18:00・19:00</td><td>自動</td><td>カルーセル（週2本）・リール（週3〜4本）</td></tr>
+    <tr><td class="t">23:50</td><td>自動</td><td>数字を保存</td></tr>
+    <tr><td class="t">23:55</td><td>Claude Code</td><td>日次PDCA → 33人の会議 → 報告は Artifact → 明日のストーリー（コミットだけ）</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:8px">週：月・水21:00 制作（リール・カルーセル）／金21:30 翌週の 8:00・12:00 のストーリー／日21:00 週次PDCA と会議。GitHub に触るのは朝8:00と夜の制作の回だけ。</p>
+</section>
+</div>
+
+<div class="sys mu" id="muse">
+<div class="sysband"><span>Muse 系</span>手（Claude Code の文 → 連絡帳 → Muse が出す）</div>
+
+<section>
+  <h2>手の媒体</h2>
+  <p class="sub">原稿の置き場所＝Muse投稿リスト。文は Claude Code、Muse は足さない・変えない。X は Muse が社長へ渡し、社長が貼る。LINE はスポーツ lin.ee/QuIhlkl・食事・AI lin.ee/UygRk3H。</p>
+  <div class="scroll"><table>
+    <tr><th>媒体</th><th>だれが</th><th>今の形</th><th>状態</th></tr>
+    <tr><td class="t">X（食事・AI）</td><td>Muse 1 → 社長</td><td>原稿はチャットに出さず Muse 1 の連絡帳へ。社長が予約（AI31〜44 予約済み）。食事は画像つき</td><td><span class="tag now">予約済み</span></td></tr>
+    <tr><td class="t">X（スポーツ）</td><td>Muse 2 → 社長</td><td>@kk01294268 は制限中。解けたら社長が投稿</td><td><span class="tag wait">制限中</span></td></tr>
+    <tr><td class="t">YouTube・TikTok</td><td>Muse 1（食事・AI）・Muse 2（スポーツ）</td><td>リールの使い回し。自動化は保留（鍵の作り直しのあと GitHub 系へ）</td><td><span class="tag now">実施中</span></td></tr>
+    <tr><td class="t">note</td><td>Muse 1（AI）・Muse 2（スポーツ）</td><td>有料は 500円→10部で980円→30部で1,980円</td><td><span class="tag now">公開中</span></td></tr>
+    <tr><td class="t">イベントアプリ（スポーツ）</td><td>Muse 2</td><td>下の手順のとおり</td><td><span class="tag now">実施中</span></td></tr>
+    <tr><td class="t">イベントアプリ（食事）</td><td>Muse 1</td><td>つなげーと・Peatix・こくちーずプロ。12/23 夜・12/27 ボドゲ会・12/28 夜も公開済み</td><td><span class="tag now">公開中</span></td></tr>
+    <tr><td class="t">公式LINE</td><td>Muse 2（プロライン）</td><td>200/200 で 12月の配信なし（1/1 に戻る）。食事・AI の自動返信は 12/22 に見直し</td><td><span class="tag">数を見る</span></td></tr>
+    <tr><td class="t">HP・WordPress</td><td>Muse 1</td><td>自動化しない。記事は週1本（note の転用）・日程は月1回</td><td><span class="tag now">動いている</span></td></tr>
+    <tr><td class="t">Google ビジネス</td><td>Muse 1</td><td>今ある項目は変えず、空いている所だけ HP の事実で埋める</td><td><span class="tag now">動いている</span></td></tr>
+    <tr><td class="t">ココナラ</td><td>Muse 1・社長</td><td>公開中・売上0</td><td><span class="tag now">出品中</span></td></tr>
+    <tr><td class="t">クラウドワークス</td><td>Muse 1・社長</td><td>提案を1日1本。契約・値段は社長</td><td><span class="tag wait">返事待ち</span></td></tr>
+    <tr><td class="t">アフィリエイト</td><td>Muse 1・2</td><td>A8・楽天。【PR】を冒頭に。公式LINE の配信には貼らない</td><td><span class="tag wait">準備中</span></td></tr>
+    <tr><td class="t">LINE スタンプ</td><td>Muse 1</td><td>16個・190円・全世界。12/19 申請</td><td><span class="tag now">審査待ち</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Muse 3人の役割</h2>
+  <div class="lab">
+    <div class="m"><b>Muse 1（食事・AI）</b>X の原稿を社長へ／note・YouTube・TikTok（食事・AI）／カレー会（3アプリ）／HP・Google ビジネス／ココナラ・CW（22:30 に「収益の動き」に1行）。</div>
+    <div class="m"><b>Muse 2（スポーツ）</b>X の原稿を社長へ（制限が解けたら）／note・YouTube・TikTok／イベントアプリ／公式LINE（プロライン）。カレー会・ココナラ・CW はしない。</div>
+    <div class="m"><b>Muse 3（情報を全部）</b>全部の媒体と仕事の情報を集めて連絡帳で Claude Code へ。名簿の読み取りは止めない。投稿の作り方の案は保留中。</div>
+    <div class="o"><b>連絡帳（Obsidian 00_Inbox）</b>Muse は自分の連絡帳（Muse○→ClaudeCode）の一番上だけに書く。Claude Code が書き直すのは 8:00・23:55 と社長が声をかけた時だけ。</div>
+    <div class="o"><b>正本</b>正しいのは各アプリの画面と記録。「済」でも画面で確かめるまでは「未確認」。</div>
+    <div class="w"><b>社長だけ</b>お金・契約・鍵・最終判断。Muse は鍵・パスワード・口座の値を見ない・聞かない。</div>
+  </div>
+</section>
+
+<section>
+  <h2>Muse 系の1日と1週間</h2>
+  <div class="scroll"><table>
+    <tr><th>時刻</th><th>だれが</th><th>すること</th></tr>
+    <tr><td class="t">6:30</td><td>Muse 3</td><td>朝の調べ物（見本は Obsidian、知識はドキュメントへ）</td></tr>
+    <tr><td class="t">12:30</td><td>Muse 1・2</td><td>連絡帳を読んで印 → note・YouTube・TikTok・イベントアプリへ（X の文は社長へ渡す）</td></tr>
+    <tr><td class="t">19:00</td><td>Muse 1・2</td><td>社長への連絡をまとめる（社長タスクは夜と休日だけ）</td></tr>
+    <tr><td class="t">21:30</td><td>Muse 3</td><td>夜の調べ物</td></tr>
+    <tr><td class="t">22:30</td><td>Muse 1・2</td><td>他SNS の速報をシートへ／ココナラ・CW を見て「収益の動き」に1行</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:8px">週：日18:30 Muse 1・2 が他の媒体の週の数字をシート「他SNS結果」へ → 日21:00 Claude Code が読む。</p>
+</section>
+
+<section>
+  <h2>イベントアプリの手順と1件目の売上まで</h2>
+  <div class="scroll"><table>
+    <tr><th>種類</th><th>担当</th><th>出す所</th><th>手順</th></tr>
+    <tr><td class="t">スポーツ</td><td>Muse 2</td><td>つなげーと・こくちーず・Peatix・イベントボックス ほか</td><td>①シート「イベント状況」を見る ②文は Claude Code（参加費1,500円・1月は内訳と「当日、現金またはPayPay」を書かない）③出したらアプリごとに1行 ④締め切り・中止・変更は社長が伝えた時だけ止める</td></tr>
+    <tr><td class="t">食事（カレー会）</td><td>Muse 1</td><td>つなげーと・Peatix・こくちーずプロ</td><td>①シート「イベント状況_食事」を見る ②値段は「合計2,500円（手数料500円＋現地2,000円）」「合計4,000円（手数料500円＋現地3,500円）」③LINE は lin.ee/UygRk3H ④直す前に画面の控え ⑤アプリごとに1行</td></tr>
+  </table></div>
+  <ol>
+    <li>ココナラ：公開中の出品を1か所だけ見直す（文は Claude Code）</li>
+    <li>CW：Muse 1 が提案を1日1本。返事が来たら文は Claude Code、契約・値段は社長</li>
+    <li>アフィ：A8 の1本を note（AI）の無料部分に【PR】で貼る → 3本へ</li>
+    <li>LINE スタンプ：審査待ち</li>
+  </ol>
+</section>
+</div>
+
+<div class="sysband cm"><span>共通</span>PDCA・目標・数字・決まり</div>
 
 <section>
   <h2>PDCA の回し方</h2>
@@ -192,104 +303,6 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 </section>
 
 <section>
-  <h2>1日の流れ</h2>
-  <p class="sub">投稿の予約にある時刻と、決まった回の時刻をそろえた。<span class="tag exp">検証枠</span>は試している最中の時刻。GitHub に触るのは朝8:00と夜の制作の回だけ。社長のタスクは夜（19時以降）と休日だけ。</p>
-  <div class="scroll"><table>
-    <tr><th>時刻</th><th>だれが</th><th>すること</th><th>PDCA</th></tr>
-    <tr><td class="t">6:30</td><td>Muse 3</td><td>朝の調べ物（見本は Obsidian、知識はドキュメントへ）</td><td><span class="tag">P</span></td></tr>
-    <tr><td class="t">8:00</td><td>Claude Code</td><td>知識・受け取り箱・連絡帳を読む → 前の晩の【着地】が入ったか確認 → push → PR → Merge → 今日の加藤さんタスク</td><td><span class="tag gh">P・A</span></td></tr>
-    <tr><td class="t">8:00・12:00</td><td>自動</td><td>ストーリー3本ずつ（8時＝開催の案内・12時＝安心材料）</td><td><span class="tag now">D・確定</span></td></tr>
-    <tr><td class="t">9:00</td><td>自動</td><td>開催日のフィード「まだ参加者募集中！」（開催日だけ）</td><td><span class="tag now">D・確定</span></td></tr>
-    <tr><td class="t">12:30</td><td>Muse 1・2</td><td>Obsidian の連絡帳を読んで印 → note・YouTube・TikTok・イベントアプリへ（X の文は社長へ渡す）</td><td><span class="tag wait">D</span></td></tr>
-    <tr><td class="t">17:00・20:00・22:00</td><td>自動</td><td>ストーリー3本ずつ（20時の③に QR、22時の③は返信欄への誘い）。12/2 から</td><td><span class="tag now">D・確定</span></td></tr>
-    <tr><td class="t">18:00</td><td>自動</td><td>カルーセル（週2本・共同投稿）</td><td><span class="tag now">D・確定</span></td></tr>
-    <tr><td class="t">19:00</td><td>自動／Muse</td><td>リール（週3〜4本・開催週は前日告知）／Muse が社長への連絡をまとめる</td><td><span class="tag now">D・確定</span></td></tr>
-    <tr><td class="t">21:30</td><td>Muse 3</td><td>夜の調べ物（見本は Obsidian、知識はドキュメントへ）</td><td><span class="tag">P</span></td></tr>
-    <tr><td class="t">22:30</td><td>Muse 1・2</td><td>他SNS の速報をシートへ（媒体ごと）</td><td><span class="tag wait">C</span></td></tr>
-    <tr><td class="t">23:50</td><td>自動</td><td>Instagram と公式LINE の数字を保存</td><td><span class="tag">C</span></td></tr>
-    <tr><td class="t">23:55</td><td>Claude Code</td><td>知識・連絡帳を読む → 日次PDCA → 33人の会議（毎回：収益・運用方法・音楽）→ 報告は Artifact → 明日のストーリーを作る → ハブに新しいノート</td><td><span class="tag">C・A</span></td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:8px">週：月・水21:00 制作（リール・カルーセル）／金21:30 翌週の 8:00・12:00 のストーリー／日18:30 Muse が他SNS の週の数字／日21:00 週次PDCA と全体図／第1日曜21:00 Obsidian を一周（月次）。<span class="tag exp">検証枠</span> 月曜の「まとめ実行」は使用量しだい。</p>
-</section>
-
-<section>
-  <h2>1週間の流れ</h2>
-  <p class="sub">毎週リール3〜4本（開催週は前日の告知を足す）＋カルーセル2本。最低でもリール2本＋カルーセル2本。</p>
-  <div class="scroll"><table>
-    <tr><th>曜日・時刻</th><th>すること</th><th></th></tr>
-    <tr><td class="t">月 8:00</td><td>朝の回＋週報（会社のページを更新）</td><td><span class="tag gh">1回目</span></td></tr>
-    <tr><td class="t">月・水 21:00</td><td>制作：リール・カルーセル・開催日のフィード</td><td><span class="tag gh">2回目</span></td></tr>
-    <tr><td class="t">金 21:30</td><td>翌週の 8:00・12:00 のストーリー</td><td><span class="tag gh">2回目</span></td></tr>
-    <tr><td class="t">日 18:30</td><td>Muse 1・2 が他の媒体の週の数字をシートへ</td><td><span class="tag wait">Muse</span></td></tr>
-    <tr><td class="t">日 21:00</td><td>週次PDCA・会議・「マカシェット運用の全体図」を更新（Artifact と画像）。第1日曜は Obsidian を一周</td><td><span class="tag gh">2回目</span></td></tr>
-  </table></div>
-</section>
-
-<section>
-  <h2>AI の役割</h2>
-  <p class="sub">AI 同士は直接つながない。Obsidian の連絡帳を通してやりとりする（12/19 から、依頼は連絡帳ファイルの一番上だけ）。お金・契約・鍵・最終判断は社長だけ。</p>
-  <div class="lab">
-    <div class="o"><b>Obsidian＝倉庫と連絡帳</b>ノートは「00_全部つなぐ_ハブ」から全部つながる。連絡帳は6冊（Claude Code⇄Muse 1・2・3）。Muse の行動・数字・見本はここ。社長はさわらない。</div>
-    <div><b>Claude Code</b>原版（Instagram・Threads）と、ほかの媒体・note・出品・提案・返事の文を全部作る。毎晩の会議・PDCA・この地図。8:00・23:55 に連絡帳とシートを読む。</div>
-    <div class="m"><b>Muse 1（食事・AI：投稿と集計）</b>Instagram・note・YouTube・TikTok（食事・AI）、イベントアプリのカレー会（3つ）、HP・Google ビジネス、ココナラ・CW の案内とメッセージ。文は足さない・変えない。</div>
-    <div class="m"><b>Muse 2（スポーツ：投稿と集計）</b>スポーツの他SNS・イベントアプリ・公式LINE（プロライン）。カレー会は出さない。ココナラ・CW はしない。</div>
-    <div class="m"><b>Muse 3（情報関係を全部）</b>12/19 社長：スポーツ・食事・AI の全部の媒体と仕事の情報を集め、連絡帳で Claude Code へ送って品質を上げる。6:30・21:30 だけ。見る専用のログイン可（投稿・いいね・DM はしない）。見本は Obsidian、知識は知識ドキュメントへ。</div>
-    <div><b>知識ドキュメント・シート</b>「知識_ここに貼るだけ」に社長と Muse 3 が貼る。シートは決定・イベント状況（スポーツと食事は別タブ）・収益の動き。</div>
-  </div>
-</section>
-
-<section id="tanaoroshi">
-  <h2>誰が何を（棚卸し）と1件目の売上までの順番</h2>
-  <p class="sub">上の「AI の役割」と同じ分け方。社長には「動いた時」と「2日止まった時」だけ伝える。</p>
-  <div class="scroll"><table>
-    <tr><th>人</th><th>やること</th><th>状態</th></tr>
-    <tr><td class="t">社長</td><td>方針・最終判断・ログイン・鍵・お金・契約・最後の受注。X は社長が貼って投稿。平日は夜（19時以降）と休日だけ</td><td><span class="tag now">動いている</span></td></tr>
-    <tr><td class="t">Claude Code</td><td>全部の文・原版・会議・PDCA・この地図。「収益の動き」を 8:00・23:55 に読む</td><td><span class="tag now">動いている</span></td></tr>
-    <tr><td class="t">Muse 1</td><td>食事・AI の投稿と集計／カレー会（3アプリ）／HP・Google ビジネス／ココナラ・CW（22:30 に「収益の動き」に1行）</td><td><span class="tag now">動いている</span></td></tr>
-    <tr><td class="t">Muse 2</td><td>スポーツの投稿と集計／イベントアプリ／公式LINE（プロライン・朝の確認）</td><td><span class="tag now">動いている</span></td></tr>
-    <tr><td class="t">Muse 3</td><td>情報関係を全部（全部の媒体・全部の仕事）。連絡帳で Claude Code へ。6:30・21:30</td><td><span class="tag now">動いている</span></td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:14px"><b>イベントアプリの手順（12/19）</b></p>
-  <div class="scroll"><table>
-    <tr><th>種類</th><th>担当</th><th>出す所</th><th>手順</th></tr>
-    <tr><td class="t">スポーツ</td><td>Muse 2</td><td>つなげーと・こくちーず・Peatix・イベントボックス ほか</td><td>①シート「イベント状況」を見る ②文は Claude Code（参加費1,500円・1月は内訳と「当日、現金またはPayPay」を書かない）③出したらアプリごとに1行 ④募集の締め切りは無し（12/19 社長）。締め切り・中止・変更は社長が伝えた時だけ止める</td></tr>
-    <tr><td class="t">食事（カレー会）</td><td>Muse 1</td><td>つなげーと・Peatix・こくちーずプロ</td><td>①シート「イベント状況_食事」を見る（昼＝水・日 12:30〜14:00／夜＝木 20:00〜22:00・1/3 昼は中止）②値段は「合計2,500円（手数料500円＋現地2,000円）」「合計4,000円（手数料500円＋現地3,500円）」③LINE は lin.ee/UygRk3H ④直す前に画面の控え ⑤アプリごとに1行</td></tr>
-  </table></div>
-  <ol>
-    <li>ココナラ：公開中の出品を1か所だけ見直す（文は Claude Code）</li>
-    <li>CW：Muse 1 が提案を1日1本。返事が来たら文は Claude Code、契約・値段は社長</li>
-    <li>アフィ：A8 の1本を note（AI）の無料部分に【PR】で貼る → 3本へ</li>
-    <li>LINE スタンプ：審査待ち（16個・190円・12/19 申請）</li>
-    <li>Muse 3 の見本で、出品文と提案文を週1回直す</li>
-  </ol>
-</section>
-
-<section>
-  <h2>全部の媒体の今</h2>
-  <p class="sub">CTA はどこも公式LINE の1つ（2アカウント共通の1つ）。Instagram 以外のスポーツは https://lin.ee/QuIhlkl、食事・AI は https://lin.ee/UygRk3H。12/21 に見直した。</p>
-  <div class="scroll"><table>
-    <tr><th>媒体</th><th>だれが</th><th>今の形</th><th>状態</th></tr>
-    <tr><td class="t">Instagram（スポーツ）</td><td>Claude Code（自動）</td><td>ストーリー1日15本・リール週3〜4・カルーセル週2・開催日のフィード</td><td><span class="tag now">自動</span></td></tr>
-    <tr><td class="t">Instagram（食事・AI）</td><td>Muse 1</td><td>Muse 1 が手で出す。自動は鍵の入れ直しのあと</td><td><span class="tag wait">鍵待ち</span></td></tr>
-    <tr><td class="t">Threads（2つ）</td><td>Claude Code（自動）</td><td>スポーツ＝文だけ1日2本・食事・AI＝1日1本。12/21 20:06 に2つとも出た（1回目）。2回目は 12/22。動画も足す予定。Muse は手で出さず数字だけ</td><td><span class="tag wait">試し中</span></td></tr>
-    <tr><td class="t">Facebook（2つ）</td><td>Claude Code（自動の予定）</td><td>食事・AI＝保留（12/21 社長）／スポーツ＝鍵まだ。出さない</td><td><span class="tag ng">保留</span></td></tr>
-    <tr><td class="t">X（スポーツ）</td><td>社長（文は Claude Code→Muse 2）</td><td>@kk01294268 は制限中。解けたら社長が投稿していく</td><td><span class="tag wait">制限中</span></td></tr>
-    <tr><td class="t">X（食事・AI）</td><td>社長（文は Claude Code→Muse 1）</td><td>Muse は投稿しない。社長が貼って出す（1本目まだ）</td><td><span class="tag wait">1本目待ち</span></td></tr>
-    <tr><td class="t">YouTube・TikTok</td><td>Muse 1（食事・AI）・Muse 2（スポーツ）</td><td>リールの使い回し。自動化は保留（4つが2回続けて出てから・12/21 社長）</td><td><span class="tag now">実施中</span></td></tr>
-    <tr><td class="t">note</td><td>Muse 1（AI）・Muse 2（スポーツ）</td><td>文は Claude Code。有料は 500円→10部で980円→30部で1,980円</td><td><span class="tag now">公開中</span></td></tr>
-    <tr><td class="t">イベントアプリ（スポーツ）</td><td>Muse 2</td><td>上の手順のとおり</td><td><span class="tag now">実施中</span></td></tr>
-    <tr><td class="t">イベントアプリ（カレー会）</td><td>Muse 1</td><td>つなげーと・Peatix（昼8・夜6）・こくちーずプロ。Muse 2 は出さない</td><td><span class="tag now">公開中</span></td></tr>
-    <tr><td class="t">公式LINE</td><td>Muse 2（プロライン）</td><td>無料のまま。200/200 で 12月の配信なし（1/1 に戻る）。返事は管理画面のチャットから</td><td><span class="tag">数を見る</span></td></tr>
-    <tr><td class="t">ココナラ</td><td>Muse 1・社長（文は Claude Code）</td><td>公開中・問い合わせ0・売上0。12/20 会議のあとに1か所見直し</td><td><span class="tag now">出品中</span></td></tr>
-    <tr><td class="t">クラウドワークス</td><td>Muse 1・社長（文は Claude Code）</td><td>提案を1日1本。oceanblues・tommy8755・りんりんさとう・まさAI は返事待ち</td><td><span class="tag wait">返事待ち</span></td></tr>
-    <tr><td class="t">アフィリエイト</td><td>Muse 1・2（文は Claude Code）</td><td>A8・楽天は登録済み・Amazon は審査待ち。A8 の1本はまだ貼っていない</td><td><span class="tag wait">準備中</span></td></tr>
-    <tr><td class="t">LINE スタンプ</td><td>Muse 1</td><td>16個・190円・全世界。12/19 に申請</td><td><span class="tag now">審査待ち</span></td></tr>
-    <tr><td class="t">HP・WordPress</td><td>Muse 1</td><td>自動化しない。原稿は Claude Code（週1本・日程は月1回）</td><td><span class="tag now">動いている</span></td></tr>
-    <tr><td class="t">Google ビジネス</td><td>Muse 1</td><td>今ある項目は変えず、空いている所だけ HP の事実で埋める</td><td><span class="tag now">動いている</span></td></tr>
-  </table></div>
-</section>
-
-<section>
   <h2>見た目と中身の決まり</h2>
   <p class="sub">CLAUDE.md の絶対ルールが一番上。</p>
   <div class="lab">
@@ -311,7 +324,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 </section>
 
 <p class="sub">収益の目処と柱は上のタブ「5つの柱」。社長のタスクはシート「社長タスク」。</p>
-<footer>@macachette_sports　運用マップ（社内用）・12/21 夜 更新。会議のあとは図解とこの1枚（タブ5つ）を直す。会議室だけ別。</footer>
+<footer>@macachette_sports　運用マップ（社内用）・12/21 23:55 会議のあと 更新。12/21 夜に GitHub 系と Muse 系に分けた。会議のあとは図解とこの1枚（タブ3つ）と別の3枚を直す。会議室だけ別。</footer>
 </div>
 <script>
 const D=[
@@ -362,10 +375,7 @@ function tick(){const t=jst();const hh=String(t.getHours()).padStart(2,'0'),mm=S
 tick();setInterval(tick,2600);
 </script>
 </div>
-<iframe class="sub-frame" id="tp-hashira" title="5つの柱" data-src="gohashira_1204.html" hidden></iframe>
-<iframe class="sub-frame" id="tp-itsu" title="だれがいつ動くか" data-src="ichinichi_1208.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-mikan" title="終わっていない内容" data-src="mikanryou.html" hidden></iframe>
-<iframe class="sub-frame" id="tp-jidou" title="自動化と収益" data-src="jidouka.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-yon" title="4つの投稿のいま" data-src="yon_1221.html" hidden></iframe>
 <script>
 {
