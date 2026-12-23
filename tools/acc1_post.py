@@ -3,7 +3,8 @@
 content/account1/queue.json の投稿を、予定の日時（日本時間）になったら出す。
 - platform: "instagram"（INSTAGRAM_ACCESS_TOKEN_ACC1・INSTAGRAM_USER_ID_ACC1）
             "facebook"（FACEBOOK_PAGE_TOKEN_ACC1・FACEBOOK_PAGE_ID_ACC1）
-- image：リポジトリの中の画像（1枚）。公開URL（raw.githubusercontent.com）で渡す
+- kind（12/23）：feed（既定・image 1枚）／story（image か video・本文なし）／reel（video・text）／carousel（images 2〜10枚・text）
+- 画像・動画はリポジトリの中のファイル。公開URL（raw.githubusercontent.com）で渡す
 - 予定から3時間を過ぎても出せなかった物は出さず、ChatWork に知らせる（古い告知を出さないため）
 - 同じ文が最近の投稿にあれば出さない（二重投稿を防ぐ）
 - 2回続けて失敗した媒体は、その日の残りを止める（12/19 会議：自動が2回続けて失敗したら手に戻す）
@@ -25,6 +26,7 @@ KEYS = {"instagram": ("INSTAGRAM_ACCESS_TOKEN_ACC1", "INSTAGRAM_USER_ID_ACC1"),
 NAMES = {"instagram": "Instagram 食事・AI", "facebook": "Facebook 食事・AI"}
 WINDOW = datetime.timedelta(hours=3)
 LINE_NG = ["lin.ee/T93OXDF", "lin.ee/YBb7Xtb", "lin.ee/QuIhlkl"]  # スポーツ用。食事・AI は lin.ee/UygRk3H
+KINDS = ("feed", "story", "reel", "carousel")
 FIELDS = ["posted_at", "id", "platform", "planned", "ok", "url", "note"]
 
 
@@ -40,9 +42,23 @@ def check(items):
     bad, ids = [], set()
     for p in items:
         i = p.get("id", "?")
-        for k in ("id", "date", "time", "platform", "text", "image"):
+        kd = p.get("kind", "feed")
+        if kd not in KINDS:
+            bad.append(f"{i}: kind は feed・story・reel・carousel のどれか")
+        need = ["id", "date", "time", "platform"] + ([] if kd == "story" else ["text"])
+        need += {"feed": ["image"], "story": [], "reel": ["video"], "carousel": ["images"]}.get(kd, [])
+        for k in need:
             if not p.get(k):
                 bad.append(f"{i}: {k} が無い")
+        if kd == "story" and not (p.get("image") or p.get("video")):
+            bad.append(f"{i}: ストーリーは image か video が要る")
+        if kd != "feed" and p.get("platform") != "instagram":
+            bad.append(f"{i}: ストーリー・リール・カルーセルは instagram だけ")
+        if kd == "carousel" and not (2 <= len(p.get("images", [])) <= 10):
+            bad.append(f"{i}: カルーセルは2〜10枚")
+        for m in ([p["video"]] if p.get("video") else []) + list(p.get("images", [])):
+            if not os.path.exists(m):
+                bad.append(f"{i}: ファイルが無い {m}")
         if i in ids:
             bad.append(f"{i}: id が重複")
         ids.add(i)
@@ -52,7 +68,7 @@ def check(items):
             when(p)
         except Exception:
             bad.append(f"{i}: 日付か時刻の形がちがう（2026-12-21 / 09:00）")
-        t = p.get("text", "")
+        t = p.get("text", "") or ""
         if len(t) > 2200:
             bad.append(f"{i}: 2,200字を超えている（{len(t)}字）")
         if any(u in t for u in LINE_NG):
@@ -87,22 +103,42 @@ def same_text(a, b):
     return (a or "").strip() == (b or "").strip()
 
 
-def post_instagram(p, tok, uid):
-    recent = call("GET", f"{API}/{uid}/media", {"fields": "caption,permalink", "limit": 15, "access_token": tok}).get("data", [])
-    hit = [r for r in recent if same_text(r.get("caption"), p["text"])]
-    if hit:
-        return hit[0].get("permalink", ""), "出し済みを見つけた（出し直していない）"
-    c = call("POST", f"{API}/{uid}/media", {"image_url": RAW + urllib.parse.quote(p["image"]),
-                                             "caption": p["text"], "access_token": tok})["id"]
-    for _ in range(18):
+def wait(c, tok, tries=30):
+    for _ in range(tries):
         st = call("GET", f"{API}/{c}", {"fields": "status_code", "access_token": tok}).get("status_code")
         if st == "FINISHED":
-            break
+            return
         if st in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram の画像の処理に失敗（{st}）")
+            raise RuntimeError(f"Instagram の処理に失敗（{st}）")
         time.sleep(10)
+    raise RuntimeError("Instagram の処理が時間内に終わらない")
+
+
+def url(path):
+    return RAW + urllib.parse.quote(path)
+
+
+def post_instagram(p, tok, uid):
+    kd = p.get("kind", "feed")
+    if kd != "story":  # ストーリーは本文が無いので、同じ文での二重確認はフィード・リール・カルーセルだけ
+        recent = call("GET", f"{API}/{uid}/media", {"fields": "caption,permalink", "limit": 15, "access_token": tok}).get("data", [])
+        hit = [r for r in recent if same_text(r.get("caption"), p["text"])]
+        if hit:
+            return hit[0].get("permalink", ""), "出し済みを見つけた（出し直していない）"
+    if kd == "carousel":
+        kids = []
+        for m in p["images"]:
+            k = call("POST", f"{API}/{uid}/media", {"image_url": url(m), "is_carousel_item": "true", "access_token": tok})["id"]
+            wait(k, tok); kids.append(k)
+        params = {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["text"]}
+    elif kd == "reel":
+        params = {"media_type": "REELS", "video_url": url(p["video"]), "caption": p["text"], "share_to_feed": "true"}
+    elif kd == "story":
+        params = {"media_type": "STORIES"} | ({"video_url": url(p["video"])} if p.get("video") else {"image_url": url(p["image"])})
     else:
-        raise RuntimeError("Instagram の画像の処理が時間内に終わらない")
+        params = {"image_url": url(p["image"]), "caption": p["text"]}
+    c = call("POST", f"{API}/{uid}/media", params | {"access_token": tok})["id"]
+    wait(c, tok, 60 if kd == "reel" or p.get("video") else 18)
     mid = call("POST", f"{API}/{uid}/media_publish", {"creation_id": c, "access_token": tok})["id"]
     try:
         return call("GET", f"{API}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink", mid), ""
@@ -153,7 +189,7 @@ def main():
     if "--check" in sys.argv:
         print("\n".join(bad) if bad else f"OK（{len(items)}件）")
         for p in sorted(items, key=when):
-            print(p["date"], p["time"], NAMES.get(p["platform"], "?"), p["id"], len(p["text"]), "字", p["image"])
+            print(p["date"], p["time"], NAMES.get(p["platform"], "?"), p.get("kind", "feed"), p["id"], len(p.get("text") or ""), "字", p.get("image") or p.get("video") or f'{len(p.get("images", []))}枚')
         sys.exit(1 if bad else 0)
     if bad:
         chatwork(["予定表にまちがいがあるため止めました"] + bad[:10])
