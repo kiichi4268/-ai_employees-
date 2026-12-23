@@ -52,7 +52,7 @@ def white_card(lines, sub=None, color=TEAL):
 
 
 def foot(c, line=True):
-    place(c, shadowed(pill([text_img("BAR Macachette（新宿・百人町）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1520)
+    place(c, shadowed(pill([text_img("BAR Macachette（新大久保駅 徒歩1分）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1520)
     if line:
         place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1620)
 
