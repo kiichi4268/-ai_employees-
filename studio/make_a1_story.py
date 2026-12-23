@@ -167,6 +167,17 @@ def food3(top, name, rows, photos, k, line):
     return c.convert("RGB")
 
 
+def to_video(jpg, mp4, tm, day):
+    """②を 6秒の動画に（ゆっくり寄る・曲つき）。12/24「投稿時間だけでは数字は上がらない」→ 動きを足す"""
+    import subprocess
+    sys.path.insert(0, os.path.join(D, "tools")); from audio import music_for
+    name, st = music_for(tm.replace(":", ""), day[8:])
+    src = os.path.join(D, "assets", "music", name + ".m4a")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-i", jpg, "-ss", str(st), "-i", src,
+                    "-filter_complex", "[0:v]scale=2160:3840,zoompan=z='1+0.05*on/180':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=180:s=1080x1920:fps=30,format=yuv420p[v];[1:a]afade=t=in:d=0.5,afade=t=out:st=5.3:d=0.7,volume=0.7[a]",
+                    "-map", "[v]", "-map", "[a]", "-t", "6", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", mp4], check=True)
+
+
 def main(day):
     out = os.path.join(R, "content", "account1", day); os.makedirs(out, exist_ok=True)
     qp = os.path.join(R, "content", "account1", "queue.json"); q = json.load(open(qp, encoding="utf-8"))
@@ -181,7 +192,10 @@ def main(day):
             if kd == "ai3": im = (ai_q, ai_screen, ai_ans)[k](*c, line=last, n=k)
             else: im = food3(*c, k=k, line=last)
             rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
-            q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", "image": rel,
+            media = {"image": rel}
+            if k == 1:  # ②は動画（スポーツと同じ 画像→動画→画像）
+                vrel = rel.replace(".jpg", ".mp4"); to_video(os.path.join(R, rel), os.path.join(R, vrel), tm, day); media = {"video": vrel}
+            q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", **media,
                       "note": f"ストーリー {tm} {k + 1}/3（{'AI' if kd == 'ai3' else '食事'}）make_a1_story.py・12/24 新しい型"})
             print(rel)
     json.dump(q, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
