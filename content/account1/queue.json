@@ -95,5 +95,86 @@
     "kind": "story",
     "image": "content/account1/2026-12-24/a1_1224_story_9.jpg",
     "note": "ストーリー 18:00 3/3（食事）make_a1_story.py"
+  },
+  {
+    "id": "1225-st1",
+    "date": "2026-12-25",
+    "time": "07:30",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_1.jpg",
+    "note": "ストーリー 07:30 1/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st2",
+    "date": "2026-12-25",
+    "time": "07:30",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_2.jpg",
+    "note": "ストーリー 07:30 2/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st3",
+    "date": "2026-12-25",
+    "time": "07:30",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_3.jpg",
+    "note": "ストーリー 07:30 3/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st4",
+    "date": "2026-12-25",
+    "time": "11:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_4.jpg",
+    "note": "ストーリー 11:00 1/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st5",
+    "date": "2026-12-25",
+    "time": "11:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_5.jpg",
+    "note": "ストーリー 11:00 2/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st6",
+    "date": "2026-12-25",
+    "time": "11:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_6.jpg",
+    "note": "ストーリー 11:00 3/3（AI）make_a1_story.py"
+  },
+  {
+    "id": "1225-st7",
+    "date": "2026-12-25",
+    "time": "18:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_7.jpg",
+    "note": "ストーリー 18:00 1/3（食事）make_a1_story.py"
+  },
+  {
+    "id": "1225-st8",
+    "date": "2026-12-25",
+    "time": "18:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_8.jpg",
+    "note": "ストーリー 18:00 2/3（食事）make_a1_story.py"
+  },
+  {
+    "id": "1225-st9",
+    "date": "2026-12-25",
+    "time": "18:00",
+    "platform": "instagram",
+    "kind": "story",
+    "image": "content/account1/2026-12-25/a1_1225_story_9.jpg",
+    "note": "ストーリー 18:00 3/3（食事）make_a1_story.py"
   }
 ]
