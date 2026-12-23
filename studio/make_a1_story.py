@@ -12,25 +12,25 @@ NIGHT = ("夜カレー会", "20:00-22:00", "合計4,000円")
 LUNCH = ("昼カレー会", "12:30-14:00", "合計2,500円")
 # 1日3本：(時刻, 種類, 中身)。種類 ai＝(上の小見出し, 大見出し, 本文の行)／food＝(上の小見出し, 日付, 会)
 # 1日3本。1本＝(時刻, 種類, 中身)。種類 ai/food は1枚、set は3枚（スポーツの3本セットと同じ。③に公式LINE）
+# 12/24 社長「スポーツ以外はやってみて」→ 6:00 臨時会議の案 D：AI は ①問い ②画面の写し（イメージ） ③答え＋LINE／食事は写真の背景＋店の色
+# ai3＝(問い, 画面の題, [(項目, 説明)×3], 答え)／food3＝(上の札, 会の名前, [(1行目, 2行目)×3], 写真のファイル名×3)
 DAYS = {
- "2026-12-24": [("07:30", "set", [("ai", ("毎朝AIに", "任せている3つ", ["① 予約した投稿の確認", "決めた時刻に出たかを見る"])),
-                                  ("ai", ("毎朝AIに", "任せている3つ", ["② 昨日の数字の記録", "見た人・保存をシートへ"])),
-                                  ("ai", ("毎朝AIに", "任せている3つ", ["③ 今日の投稿の点検", "日時・値段のまちがいを探す"]))]),
-                ("11:00", "set", [("ai", ("AIに頼むコツ", "最初に3つ書く", ["① 目的", "何のために作るのか"])),
-                                  ("ai", ("AIに頼むコツ", "最初に3つ書く", ["② 材料", "何を使って作るのか"])),
-                                  ("ai", ("AIに頼むコツ", "最初に3つ書く", ["③ 完成形", "どんな形で受け取りたいか"]))]),
-                ("18:00", "set", [("food", ("今夜です", "夜カレー会", ["12/24(木)", "20:00-22:00"])),
-                                  ("food", ("今夜です", "夜カレー会", ["BAR Macachette", "新宿区百人町2-10-9"])),
-                                  ("food", ("今夜です", "夜カレー会", ["参加費", "合計4,000円"]))])],
- "2026-12-25": [("07:30", "set", [("ai", ("AIで作った投稿", "最後に人が見る所", ["① 日付と曜日", "AIは曜日をまちがえやすい"])),
-                                  ("ai", ("AIで作った投稿", "最後に人が見る所", ["② 場所と時間", "元の予定表と1つずつ合わせる"])),
-                                  ("ai", ("AIで作った投稿", "最後に人が見る所", ["③ 顔が写っていないか", "写真は出す前に必ず確認"]))]),
-                ("11:00", "set", [("ai", ("AIに任せて", "速くなった3つ", ["① 文の下書き", "白紙から書かなくていい"])),
-                                  ("ai", ("AIに任せて", "速くなった3つ", ["② 画像の候補", "まず何枚か出してから選ぶ"])),
-                                  ("ai", ("AIに任せて", "速くなった3つ", ["③ 数字の記録", "毎晩シートにたまっていく"]))]),
-                ("18:00", "set", [("food", ("週末は2つ", "12/27(日)", ["昼カレー会", "12:30-14:00"])),
-                                  ("food", ("週末は2つ", "12/27(日)", ["ゆるっとボドゲ会", "19:30-21:30・カレー食べ放題"])),
-                                  ("food", ("週末は2つ", "一人でも大丈夫", ["BAR Macachette", "新大久保駅から徒歩1分"]))])],
+ "2026-12-24": [("07:30", "ai3", ("毎朝、AIに\n何を任せてる？", "毎朝AIに任せている3つ",
+                 [("予約した投稿の確認", "決めた時刻に出たかを見る"), ("昨日の数字の記録", "見た人・保存をシートへ"), ("今日の投稿の点検", "日時・値段のまちがいを探す")],
+                 "3つとも「確かめる」仕事。\n人は直すだけ")),
+                ("11:00", "ai3", ("AIへの頼み方、\n最初に何を書く？", "最初に書く3つ",
+                 [("目的", "何のために作るのか"), ("材料", "何を使って作るのか"), ("完成形", "どんな形で受け取りたいか")],
+                 "この3つを書くだけで、\nやり直しが減る")),
+                ("18:00", "food3", ("今夜です", "夜カレー会", [("12/24(木)", "20:00-22:00"), ("BAR Macachette", "新宿区百人町2-10-9"), ("参加費", "合計4,000円")],
+                 ["food.jpg", "inside.jpg", "food.jpg"]))],
+ "2026-12-25": [("07:30", "ai3", ("AIが作った投稿、\n最後にどこを見る？", "最後に人が見る所",
+                 [("日付と曜日", "AIは曜日をまちがえやすい"), ("場所と時間", "元の予定表と1つずつ合わせる"), ("顔が写っていないか", "写真は出す前に必ず確認")],
+                 "この3つだけ見れば、\nまちがいはほぼ防げる")),
+                ("11:00", "ai3", ("AIに任せて、\n何が速くなった？", "AIで速くなった3つ",
+                 [("文の下書き", "白紙から書かなくていい"), ("画像の候補", "まず何枚か出してから選ぶ"), ("数字の記録", "毎晩シートにたまっていく")],
+                 "いちばん大きいのは、\n白紙から始めなくていいこと")),
+                ("18:00", "food3", ("週末は2つ", "12/27(日)", [("昼カレー会", "12:30-14:00"), ("ゆるっとボドゲ会", "19:30-21:30・カレー食べ放題"), ("BAR Macachette", "新大久保駅から徒歩1分")],
+                 ["food.jpg", "inside.jpg", "inside.jpg"]))],
 }
 from make_1101 import BLACK, BOLD, text_img, pill, shadowed, place, headline, yellow_band  # スポーツと同じ部品
 
@@ -83,6 +83,90 @@ def food(top, name, ev, line=True, seed=5):
     foot(c, line); return c.convert("RGB")
 
 
+CREAM, GREEN, BROWN = (250, 244, 230), (28, 74, 52), (120, 72, 38)
+PHOTO = os.path.join(D, "inputs", "a1food")
+
+
+def lines_img(txt, size, fill, font=None, gap=18):
+    rows = [text_img(t, ImageFont.truetype(font or BLACK, size), fill) for t in txt.split("\n")]
+    im = Image.new("RGBA", (max(r.width for r in rows), sum(r.height + gap for r in rows)), (0, 0, 0, 0)); y = 0
+    for r in rows: im.alpha_composite(r, ((im.width - r.width) // 2, y)); y += r.height + gap
+    return fitw(im, W - 120)
+
+
+def navy():
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; d.line([(0, y), (W, y)], fill=(int(20 - 12 * t), int(42 - 24 * t), int(92 - 44 * t)))
+    return im.convert("RGBA")
+
+
+def ai_q(q, title, items, ans, line, n):  # ① 問い
+    c = navy()
+    place(c, shadowed(pill([text_img("AI のひと言", ImageFont.truetype(BLACK, 48), NAVY)], h=96, bg=YEL)), W / 2, 420)
+    place(c, shadowed(lines_img(q, 112, WHITE)), W / 2, 760)
+    place(c, shadowed(pill([text_img("答えは次へ →", ImageFont.truetype(BOLD, 50), WHITE)], h=100, bg=TEAL)), W / 2, 1120)
+    foot(c, line); return c.convert("RGB")
+
+
+def ai_screen(q, title, items, ans, line, n):  # ② 画面の写し（イメージ）
+    c = navy(); win = Image.new("RGBA", (940, 1000), (0, 0, 0, 0)); d = ImageDraw.Draw(win)
+    d.rounded_rectangle((0, 0, 939, 999), 36, fill=(255, 255, 255, 250))
+    d.rounded_rectangle((0, 0, 939, 110), 36, fill=(232, 236, 244)); d.rectangle((0, 70, 939, 110), fill=(232, 236, 244))
+    for k, col in enumerate([(236, 95, 90), (245, 190, 60), (90, 200, 110)]): d.ellipse((34 + k * 52, 38, 68 + k * 52, 72), fill=col)
+    win.alpha_composite(fitw(text_img(title, ImageFont.truetype(BOLD, 44), NAVY), 600), (230, 30))
+    y = 160
+    for k, (a, b) in enumerate(items):
+        d.rounded_rectangle((40, y, 899, y + 240), 26, fill=(244, 247, 252), outline=(214, 222, 236), width=3)
+        d.rounded_rectangle((70, y + 70, 160, y + 160), 20, fill=TEAL)
+        win.alpha_composite(text_img(str(k + 1), ImageFont.truetype(BLACK, 64), WHITE), (98, y + 74))
+        win.alpha_composite(fitw(text_img(a, ImageFont.truetype(BLACK, 64), NAVY), 680), (195, y + 48))
+        win.alpha_composite(fitw(text_img(b, ImageFont.truetype(BOLD, 40), (90, 100, 120)), 680), (198, y + 142))
+        y += 270
+    place(c, shadowed(win), W / 2, 280)
+    place(c, text_img("※画像はイメージです", ImageFont.truetype(BOLD, 30), (200, 210, 230)), W / 2, 1310)
+    foot(c, line); return c.convert("RGB")
+
+
+def ai_ans(q, title, items, ans, line, n):  # ③ 答え＋LINE
+    c = navy()
+    place(c, shadowed(pill([text_img("答え", ImageFont.truetype(BLACK, 56), NAVY)], h=104, bg=YEL)), W / 2, 440)
+    place(c, shadowed(lines_img(ans, 96, WHITE)), W / 2, 760)
+    place(c, shadowed(pill([text_img("AI の使い方は公式LINEで", ImageFont.truetype(BOLD, 46), WHITE)], h=96, bg=TEAL)), W / 2, 1100)
+    foot(c, line); return c.convert("RGB")
+
+
+def photo_bg(name):
+    im = Image.open(os.path.join(PHOTO, name)).convert("RGB"); r = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+    oy = (im.height - H) if name == "food.jpg" else (im.height - H) // 2  # 料理は下に写っているので下で切る
+    ox = (im.width - W) if name == "food.jpg" else (im.width - W) // 2
+    im = im.crop((ox, oy, ox + W, oy + H)).convert("RGBA")
+    sh = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(sh)
+    for y in range(H): d.line([(0, y), (W, y)], fill=(20, 12, 6, int(60 + 120 * abs(y / H - 0.45))))
+    im.alpha_composite(sh); return im
+
+
+def food_card(a, b):
+    ra = fitw(text_img(a, ImageFont.truetype(BLACK, 92), GREEN), 820); rb = fitw(text_img(b, ImageFont.truetype(BOLD, 56), BROWN), 820)
+    h = ra.height + rb.height + 120; im = Image.new("RGBA", (920, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, 919, h - 1), 30, fill=CREAM + (248,)); d.rounded_rectangle((14, 14, 905, h - 15), 22, outline=BROWN, width=3)
+    im.alpha_composite(ra, ((920 - ra.width) // 2, 46)); im.alpha_composite(rb, ((920 - rb.width) // 2, 64 + ra.height)); return shadowed(im)
+
+
+def food3(top, name, rows, photos, k, line):
+    c = photo_bg(photos[k])
+    place(c, shadowed(pill([text_img(top, ImageFont.truetype(BLACK, 52), WHITE)], h=100, bg=BROWN)), W / 2, 330)
+    place(c, shadowed(text_img(name, ImageFont.truetype(BLACK, 150), CREAM)), W / 2, 500)
+    place(c, food_card(*rows[k]), W / 2, 900)
+    band = Image.new("RGBA", (W, 150), GREEN + (240,)); bd = ImageDraw.Draw(band)
+    t = text_img("BAR Macachette", ImageFont.truetype(BLACK, 60), CREAM); band.alpha_composite(t, ((W - t.width) // 2, 16))
+    t = text_img("新大久保駅から徒歩1分", ImageFont.truetype(BOLD, 38), (230, 214, 180)); band.alpha_composite(t, ((W - t.width) // 2, 92))
+    c.alpha_composite(band, (0, 1440))
+    if line: place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1660)
+    return c.convert("RGB")
+
+
 def main(day):
     out = os.path.join(R, "content", "account1", day); os.makedirs(out, exist_ok=True)
     qp = os.path.join(R, "content", "account1", "queue.json"); q = json.load(open(qp, encoding="utf-8"))
@@ -92,14 +176,13 @@ def main(day):
         if "_story_" in f: os.remove(os.path.join(out, f))
     n = 0
     for tm, kd, c in DAYS[day]:
-        parts = c if kd == "set" else [(kd, c)]
-        for k, (pk, pc) in enumerate(parts):
-            n += 1
-            last = k == len(parts) - 1
-            im = (ai if pk == "ai" else food)(*pc, line=last, seed=3 + k)
+        for k in range(3):
+            n += 1; last = k == 2
+            if kd == "ai3": im = (ai_q, ai_screen, ai_ans)[k](*c, line=last, n=k)
+            else: im = food3(*c, k=k, line=last)
             rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
             q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", "image": rel,
-                      "note": f"ストーリー {tm} {k + 1}/{len(parts)}（{'AI' if pk == 'ai' else '食事'}）make_a1_story.py"})
+                      "note": f"ストーリー {tm} {k + 1}/3（{'AI' if kd == 'ai3' else '食事'}）make_a1_story.py・12/24 新しい型"})
             print(rel)
     json.dump(q, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
