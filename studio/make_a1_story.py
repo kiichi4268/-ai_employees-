@@ -11,58 +11,84 @@ W, H = 1080, 1920
 NIGHT = ("夜カレー会", "20:00-22:00", "合計4,000円")
 LUNCH = ("昼カレー会", "12:30-14:00", "合計2,500円")
 # 1日3本：(時刻, 種類, 中身)。種類 ai＝(上の小見出し, 大見出し, 本文の行)／food＝(上の小見出し, 日付, 会)
+# 1日3本。1本＝(時刻, 種類, 中身)。種類 ai/food は1枚、set は3枚（スポーツの3本セットと同じ。③に公式LINE）
 DAYS = {
- "2026-12-24": [("07:30", "ai", ("おはようございます", "毎朝AIに\n任せている3つ", ["① 予約した投稿の確認", "② 昨日の数字の記録", "③ 今日の投稿の点検"])),
-                ("11:00", "ai", ("AIに頼むコツ", "最初に3つ\n書くだけ", ["目的：何のために", "材料：何を使って", "完成形：どんな形で"])),
-                ("18:00", "food", ("今夜です", "12/24(木)", NIGHT))],
+ "2026-12-24": [("07:30", "set", [("ai", ("毎朝AIに", "任せている3つ", ["① 予約した投稿の確認", "決めた時刻に出たかを見る"])),
+                                  ("ai", ("毎朝AIに", "任せている3つ", ["② 昨日の数字の記録", "見た人・保存をシートへ"])),
+                                  ("ai", ("毎朝AIに", "任せている3つ", ["③ 今日の投稿の点検", "日時・値段のまちがいを探す"]))]),
+                ("11:00", "ai", ("AIに頼むコツ", "最初に3つ書く", ["目的：何のために", "材料：何を使って", "完成形：どんな形で"])),
+                ("18:00", "food", ("今夜です", "夜カレー会", ("12/24(木)",) + NIGHT[1:]))],
 }
+from make_1101 import BLACK, BOLD, text_img, pill, shadowed, place, headline, yellow_band  # スポーツと同じ部品
 
 
-def F(p, s): return ImageFont.truetype(p, s)
+def fitw(im, maxw=W - 90):
+    if im.width <= maxw: return im
+    r = maxw / im.width; return im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
 
 
-def ct(d, y, t, f, fill):
-    for k, line in enumerate(t.split("\n")):
-        w = d.textbbox((0, 0), line, font=f)[2]; d.text(((W - w) // 2, y + k * int(f.size * 1.25)), line, font=f, fill=fill)
+def grad(top, bot):
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(top[k] + (bot[k] - top[k]) * t) for k in range(3)))
+    for k in range(9):  # うすい丸の模様（スポーツの写真の代わり）
+        x, y, r = (k * 337) % W, 300 + (k * 521) % 1300, 120 + (k * 53) % 160
+        d.ellipse([x - r, y - r, x + r, y + r], outline=tuple(min(255, c + 22) for c in top), width=6)
+    return im.convert("RGBA")
 
 
-def foot(d):
-    ct(d, 1560, "BAR Macachette（新宿区百人町2-10-9）", F(BLD, 40), WHITE)
-    ct(d, 1640, "プロフィールのリンクから公式LINEへ", F(BLD, 42), YEL)
+def white_card(lines, sub=None, color=TEAL):
+    rows = [fitw(text_img(l, ImageFont.truetype(BLACK, 84), NAVY), 840) for l in lines]
+    h = sum(r.height + 26 for r in rows) + 70
+    im = Image.new("RGBA", (920, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, 919, h - 1), 34, fill=(255, 255, 255, 245)); d.rectangle((0, 24, 16, h - 24), fill=color)
+    y = 36
+    for r in rows: im.alpha_composite(r, ((920 - r.width) // 2, y)); y += r.height + 26
+    return shadowed(im)
 
 
-def ai(top, big, lines):
-    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([300, 300, 780, 390], 45, fill=TEAL); ct(d, 312, top, F(BLD, 48), WHITE)
-    ct(d, 480, big, F(BLK, 110), YEL)
-    y = 860
-    for t in lines:
-        d.rounded_rectangle([110, y, 970, y + 150], 28, fill=WHITE); ct(d, y + 40, t, F(BLD, 56), NAVY); y += 190
-    foot(d); return im
+def foot(c, line=True):
+    place(c, shadowed(pill([text_img("BAR Macachette（新宿・百人町）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1520)
+    if line:
+        place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1620)
 
 
-def food(top, day, ev):
-    name, tm, fee = ev
-    im = Image.new("RGB", (W, H), CURRY); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([340, 300, 740, 390], 45, fill=NAVY); ct(d, 312, top, F(BLD, 48), WHITE)
-    ct(d, 470, name, F(BLK, 130), WHITE)
-    d.rounded_rectangle([90, 760, 990, 1360], 36, fill=WHITE)
-    ct(d, 840, day, F(BLK, 120), NAVY); ct(d, 1030, tm, F(BLK, 100), CURRY); ct(d, 1200, fee, F(BLD, 72), NAVY)
-    foot(d); return im
+def ai(a, b, lines, line=True, seed=3):
+    c = grad((18, 40, 92), (8, 18, 48))
+    place(c, fitw(shadowed(headline(a, b, seed=seed, size=120))), W / 2, 300)
+    place(c, white_card(lines[:1] if len(lines) == 2 else lines), W / 2, 760)
+    if len(lines) == 2:
+        place(c, shadowed(pill([text_img(lines[1], ImageFont.truetype(BOLD, 56), WHITE)], h=110, bg=TEAL)), W / 2, 1060)
+    foot(c, line); return c.convert("RGB")
+
+
+def food(top, name, ev):
+    day, tm, fee = ev
+    c = grad((196, 104, 24), (110, 48, 10))
+    place(c, shadowed(pill([text_img(top, ImageFont.truetype(BLACK, 56), NAVY)], h=104)), W / 2, 280)
+    place(c, fitw(shadowed(headline(name, "", seed=5, size=140))), W / 2, 420)
+    place(c, white_card([day, tm, fee], color=(214, 120, 30)), W / 2, 760)
+    foot(c); return c.convert("RGB")
 
 
 def main(day):
     out = os.path.join(R, "content", "account1", day); os.makedirs(out, exist_ok=True)
     qp = os.path.join(R, "content", "account1", "queue.json"); q = json.load(open(qp, encoding="utf-8"))
-    ids = {p["id"] for p in q}
-    for n, (tm, kd, c) in enumerate(DAYS[day], 1):
-        im = ai(*c) if kd == "ai" else food(*c)
-        rel = f"content/account1/{day}/a1_{day[5:7]}{day[8:]}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
-        pid = f"{day[5:7]}{day[8:]}-st{n}"
-        if pid not in ids:
-            q.append({"id": pid, "date": day, "time": tm, "platform": "instagram", "kind": "story", "image": rel,
-                      "note": f"ストーリー {tm}（{'AI' if kd == 'ai' else '食事'}）make_a1_story.py"})
-        print(rel)
+    md = f"{day[5:7]}{day[8:]}"
+    q = [p for p in q if not p["id"].startswith(f"{md}-st")]  # その日の分は作り直す
+    for f in os.listdir(out):
+        if "_story_" in f: os.remove(os.path.join(out, f))
+    n = 0
+    for tm, kd, c in DAYS[day]:
+        parts = c if kd == "set" else [(kd, c)]
+        for k, (pk, pc) in enumerate(parts):
+            n += 1
+            last = k == len(parts) - 1
+            im = ai(*pc, line=last, seed=3 + k) if pk == "ai" else food(*pc)
+            rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
+            q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", "image": rel,
+                      "note": f"ストーリー {tm} {k + 1}/{len(parts)}（{'AI' if pk == 'ai' else '食事'}）make_a1_story.py"})
+            print(rel)
     json.dump(q, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
