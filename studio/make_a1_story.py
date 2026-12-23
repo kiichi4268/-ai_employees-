@@ -1,5 +1,5 @@
 """アカウント1（食事・AI）Instagram ストーリー 1日3本（12/23 社長決定・表は make_a1_story.py の DAYS）。
-時刻：7:30・11:00・18:00。水・日は 7:30 と 11:00 が食事（昼カレー）、ほかの日は AI。18:00 は毎日食事。
+時刻：7:30・11:00・18:00 に各3枚（12/23 社長「全部各3枚」・③だけ公式LINE）。水・日は 7:30 と 11:00 が食事（昼カレー）、ほかの日は AI。18:00 は毎日食事。
 顔なし・文字だけ。9:16（1080×1920）。上 0〜220px には文字を置かない。
 使い方: cd studio && python3 make_a1_story.py 2026-12-24（予定表 content/account1/queue.json にも足す）"""
 import os, sys, json
@@ -16,8 +16,12 @@ DAYS = {
  "2026-12-24": [("07:30", "set", [("ai", ("毎朝AIに", "任せている3つ", ["① 予約した投稿の確認", "決めた時刻に出たかを見る"])),
                                   ("ai", ("毎朝AIに", "任せている3つ", ["② 昨日の数字の記録", "見た人・保存をシートへ"])),
                                   ("ai", ("毎朝AIに", "任せている3つ", ["③ 今日の投稿の点検", "日時・値段のまちがいを探す"]))]),
-                ("11:00", "ai", ("AIに頼むコツ", "最初に3つ書く", ["目的：何のために", "材料：何を使って", "完成形：どんな形で"])),
-                ("18:00", "food", ("今夜です", "夜カレー会", ("12/24(木)",) + NIGHT[1:]))],
+                ("11:00", "set", [("ai", ("AIに頼むコツ", "最初に3つ書く", ["① 目的", "何のために作るのか"])),
+                                  ("ai", ("AIに頼むコツ", "最初に3つ書く", ["② 材料", "何を使って作るのか"])),
+                                  ("ai", ("AIに頼むコツ", "最初に3つ書く", ["③ 完成形", "どんな形で受け取りたいか"]))]),
+                ("18:00", "set", [("food", ("今夜です", "夜カレー会", ["12/24(木)", "20:00-22:00"])),
+                                  ("food", ("今夜です", "夜カレー会", ["BAR Macachette", "新宿区百人町2-10-9"])),
+                                  ("food", ("今夜です", "夜カレー会", ["参加費", "合計4,000円"]))])],
 }
 from make_1101 import BLACK, BOLD, text_img, pill, shadowed, place, headline, yellow_band  # スポーツと同じ部品
 
@@ -62,13 +66,12 @@ def ai(a, b, lines, line=True, seed=3):
     foot(c, line); return c.convert("RGB")
 
 
-def food(top, name, ev):
-    day, tm, fee = ev
+def food(top, name, ev, line=True, seed=5):
     c = grad((196, 104, 24), (110, 48, 10))
     place(c, shadowed(pill([text_img(top, ImageFont.truetype(BLACK, 56), NAVY)], h=104)), W / 2, 280)
     place(c, fitw(shadowed(headline(name, "", seed=5, size=140))), W / 2, 420)
-    place(c, white_card([day, tm, fee], color=(214, 120, 30)), W / 2, 760)
-    foot(c); return c.convert("RGB")
+    place(c, white_card(list(ev), color=(214, 120, 30)), W / 2, 760)
+    foot(c, line); return c.convert("RGB")
 
 
 def main(day):
@@ -84,7 +87,7 @@ def main(day):
         for k, (pk, pc) in enumerate(parts):
             n += 1
             last = k == len(parts) - 1
-            im = ai(*pc, line=last, seed=3 + k) if pk == "ai" else food(*pc)
+            im = (ai if pk == "ai" else food)(*pc, line=last, seed=3 + k)
             rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
             q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", "image": rel,
                       "note": f"ストーリー {tm} {k + 1}/{len(parts)}（{'AI' if pk == 'ai' else '食事'}）make_a1_story.py"})
