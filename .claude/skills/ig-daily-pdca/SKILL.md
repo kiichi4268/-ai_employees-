@@ -39,3 +39,6 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 ## 作業の終わり（11/9 仕組み化）
 - **GitHub は1日2回まで**（11/11 加藤さん）：①朝8:00の回（数字の読み込み＋残りの push）②夜の制作の回（push → PR → Merge をひと続き）。この2回以外では fetch・push・PR・Merge をしない。日次PDCA（この手順）は GitHub に触らず、未 push のコミットは翌朝8:00の回に回すと報告に書く。
 - 報告の最後に「GitHub：本日◯回目（2回まで）」と書いて数える。
+
+## 調べ（12/24 社長・Muse 3 だよりにしない）
+- 毎晩の最初に ai_employees/RESEARCH_CC.md のとおり WebSearch を3回（01 を2回・02 を1回）して data/research/日付.md を1枚書く。05 は data/insights の2つの online_followers を読む。その晩・翌日の制作の 01・02・05 はこの1枚から出す。
