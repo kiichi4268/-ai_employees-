@@ -116,3 +116,16 @@ if tok and uid:
             print("acc1 online_followers: 空（フォロワー100人未満などで出ないことがある）")
     except Exception as e:
         print("acc1 online_followers: 取れない", err(e))
+
+# 食事・AI のフォロワー数（12/24 社長「4つの媒体でレベルアップ促進」・EXP の計算に使う）
+if tok and uid:
+    try:
+        d = get(f"https://graph.facebook.com/v21.0/{uid}?fields=followers_count,media_count", tok)
+        p3 = "data/insights/acc1_daily.csv"; new3 = not os.path.exists(p3)
+        with open(p3, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new3: w.writerow(["date", "followers", "media_count", "fetched_at"])
+            w.writerow([now[:10], d.get("followers_count", ""), d.get("media_count", ""), now])
+        print("acc1 followers:", d.get("followers_count"))
+    except Exception as e:
+        print("acc1 followers: 取れない", err(e))

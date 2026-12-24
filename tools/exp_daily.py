@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""毎晩の EXP の計算（12/24 社長「自動化できている4つの媒体でもっとレベルアップ促進」）。
+配点は ai_employees/GROWTH.md 1.4（12/2 社長）のまま。数えるのを4つの媒体（Instagram 2・Threads 2）＋公式LINE に広げた。
+33人は制作の回ごとに全員が「毎回1つ」を出す（CARDS.md 12/24）ので、投稿の加点は全員に入る。
+使い方: python3 tools/exp_daily.py [日付]  → 1人あたりの今日の EXP と内訳を出し、data/insights/exp_daily.csv に1行足す。
+シートの「AI社員のレベル」E列には、23:55 の回でこの数を全員に足す（読むだけ・推測しない。数字が無い所は 0）。"""
+import csv, os, sys, datetime as dt
+
+D = "data/insights"
+def rows(name):
+    p = os.path.join(D, name)
+    return list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
+def num(v):
+    try: return int(float(v))
+    except (TypeError, ValueError): return 0
+def last_two(rs, key="followers", flt=None):
+    rs = [r for r in rs if (flt is None or flt(r)) and str(r.get(key, "")).strip() != ""]
+    by = {}
+    for r in rs: by[r["date"]] = num(r[key])
+    prev = max([d for d in by if d < day], default=None)
+    return (by[prev], by[day], day) if prev and day in by else (None, None, day)
+
+day = sys.argv[1] if len(sys.argv) > 1 else (dt.date.today() - dt.timedelta(days=1)).isoformat()
+out, total = [], 0
+def add(label, pts):
+    global total
+    if pts: out.append(f"{label} +{pts}"); total += pts
+
+add("毎日の仕事（33人の毎回1つ）", 10)
+add("会議で発言", 10)
+# フォロワー（4つの媒体）
+for name, rs, flt in [("IG スポーツ", rows("account_daily.csv"), None),
+                      ("IG 食事・AI", rows("acc1_daily.csv"), None),
+                      ("Threads 食事・AI", rows("threads_daily.csv"), lambda r: r.get("account") == "ai"),
+                      ("Threads スポーツ", rows("threads_daily.csv"), lambda r: r.get("account") == "sports")]:
+    a, b, _ = last_two(rs, flt=flt)
+    if a is not None and b > a: add(f"{name} フォロワー+{b-a}", 5 * (b - a))
+# 公式LINE
+ln = rows("line_daily.csv")
+for r in ln:
+    if r.get("date") == day and num(r.get("new_friends")) > 0: add(f"LINE 友だち+{num(r['new_friends'])}", 10 * num(r["new_friends"]))
+# 投稿ごとの加点（前の日に出た投稿）
+posts = [r for r in rows("media.csv") if r.get("posted_at", "")[:10] == day] + \
+        [r for r in rows("threads_media.csv") if r.get("posted_at", "")[:10] == day]
+seen = {}
+for r in posts: seen[r.get("id")] = r  # 同じ投稿は最後の数字だけ
+for r in seen.values():
+    for k, lab in [("likes", "いいね"), ("comments", "コメント"), ("replies", "返信"), ("saved", "保存"), ("shares", "シェア"), ("reposts", "再投稿")]:
+        if num(r.get(k)) > 0: add(f"{lab}（{r.get('id','')[-4:]}）", 10)
+    if r.get("kind") == "story" and num(r.get("views")) >= 100: add(f"ストーリー閲覧100超（{r.get('id','')[-4:]}）", 20)
+# 失敗0（4つの媒体の自動投稿が全部出た日）
+fails = [r for r in rows("acc1_posts.csv") if r.get("posted_at", "")[:10] == day and r.get("ok") != "yes"]
+if not fails and any(r.get("posted_at", "")[:10] == day for r in rows("acc1_posts.csv")): pass  # 失敗0 は配点に無いので数えない（記録だけ）
+
+print(f"{day}：1人あたり +{total} EXP（33人全員）")
+for o in out: print(" -", o)
+p = os.path.join(D, "exp_daily.csv"); new = not os.path.exists(p)
+with open(p, "a", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    if new: w.writerow(["date", "per_person", "detail"])
+    w.writerow([day, total, " / ".join(out)])

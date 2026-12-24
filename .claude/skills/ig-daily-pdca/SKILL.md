@@ -42,3 +42,6 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 
 ## 調べ（12/24 社長・Muse 3 だよりにしない）
 - 毎晩の最初に ai_employees/RESEARCH_CC.md のとおり WebSearch を3回（01 を2回・02 を1回）して data/research/日付.md を1枚書く。05 は data/insights の2つの online_followers を読む。その晩・翌日の制作の 01・02・05 はこの1枚から出す。
+
+## EXP（12/24 社長「4つの媒体でレベルアップ促進」）
+- 毎晩 `python3 tools/exp_daily.py 前の日` を動かし、出た「1人あたり +◯」を「AI社員のレベル」タブ E列の33人全員に足す（手で数えない・抜かさない）。配点は GROWTH.md 1.4 のまま、数える所を Instagram 2・Threads 2・公式LINE に広げた。報告に1行「EXP +◯（内訳の上位2つ）」。過去の分は足さない（12/24 社長「足さなくて良い」）。
