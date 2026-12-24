@@ -1,5 +1,5 @@
 """アカウント1（食事・AI）Instagram ストーリー 1日3本（12/23 社長決定・表は make_a1_story.py の DAYS）。
-時刻：7:30・11:00・18:00 に各3枚（12/23 社長「全部各3枚」・③だけ公式LINE）。水・日は 7:30 と 11:00 が食事（昼カレー）、ほかの日は AI。18:00 は毎日食事。
+時刻：8:00・11:00・18:00 に各3枚（12/24 社長「スポーツの朝と合わせて」で 7:30→8:00・12/26 から。毎晩 23:55 に2日後の分を作り、翌朝 8:00 の push で main に入れる）。理由：8:00＝通勤中に AI のひと言／11:00＝昼の前（水・日は 12:30 昼カレーの案内に間に合う）／18:00＝仕事帰り（木 20:00 夜カレーに間に合う）。食事・AI の時間ごとの数字はまだ無いので、日曜の週の見直しで3枠の閲覧を比べ、弱い枠は 20:00 に動かして試す（スポーツは変えない）（12/23 社長「全部各3枚」・③だけ公式LINE）。水・日は 8:00 と 11:00 が食事（昼カレー）、ほかの日は AI。18:00 は毎日食事。
 顔なし・文字だけ。9:16（1080×1920）。上 0〜220px には文字を置かない。
 使い方: cd studio && python3 make_a1_story.py 2026-12-24（予定表 content/account1/queue.json にも足す）"""
 import os, sys, json
@@ -31,6 +31,14 @@ DAYS = {
                  "いちばん大きいのは、\n白紙から始めなくていいこと")),
                 ("18:00", "food3", ("週末は2つ", "12/27(日)", [("昼カレー会", "12:30-14:00"), ("ゆるっとボドゲ会", "19:30-21:30・カレー食べ放題"), ("BAR Macachette", "新大久保駅から徒歩1分")],
                  ["food.jpg", "inside.jpg", "inside.jpg"]))],
+ "2026-12-26": [("08:00", "ai3", ("AIに、\nやらせないことは？", "AIに任せない3つ",
+                 [("日程と会場を決める", "決めるのは人。AIは写すだけ"), ("分からない事を埋める", "推測せず「不明」と書かせる"), ("出す・出さないの判断", "最後のOKは人が出す")],
+                 "任せない所を先に決めると、\n安心して任せられる")),
+                ("11:00", "ai3", ("AIの答え、\nどこで止めてる？", "そのまま使わない3つ",
+                 [("数字", "元の表と1つずつ合わせる"), ("言い切り", "見ていない事は書かせない"), ("AIっぽい言い回し", "声に出して読んで直す")],
+                 "止める所が決まっていれば、\n速さはそのまま")),
+                ("18:00", "food3", ("明日です", "12/27(日)", [("昼カレー会", "12:30-14:00・合計2,500円"), ("ゆるっとボドゲ会", "19:30-21:30・カレー食べ放題"), ("BAR Macachette", "新大久保駅から徒歩1分")],
+                 ["food.jpg", "inside.jpg", "inside.jpg"]))],
 }
 from make_1101 import BLACK, BOLD, text_img, pill, shadowed, place, headline, yellow_band  # スポーツと同じ部品
 
@@ -61,9 +69,9 @@ def white_card(lines, sub=None, color=TEAL):
 
 
 def foot(c, line=True):
-    place(c, shadowed(pill([text_img("BAR Macachette（新大久保駅 徒歩1分）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1520)
+    place(c, shadowed(pill([text_img("BAR Macachette（新大久保駅 徒歩1分）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1380)
     if line:
-        place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1620)
+        place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1480)
 
 
 def ai(a, b, lines, line=True, seed=3):
@@ -162,8 +170,8 @@ def food3(top, name, rows, photos, k, line):
     band = Image.new("RGBA", (W, 150), GREEN + (240,)); bd = ImageDraw.Draw(band)
     t = text_img("BAR Macachette", ImageFont.truetype(BLACK, 60), CREAM); band.alpha_composite(t, ((W - t.width) // 2, 16))
     t = text_img("新大久保駅から徒歩1分", ImageFont.truetype(BOLD, 38), (230, 214, 180)); band.alpha_composite(t, ((W - t.width) // 2, 92))
-    c.alpha_composite(band, (0, 1440))
-    if line: place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1660)
+    c.alpha_composite(band, (0, 1250))
+    if line: place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1430)
     return c.convert("RGB")
 
 

@@ -98,3 +98,34 @@ with open(path, "a", newline="", encoding="utf-8") as f:
     if new:
         w.writeheader()
     w.writerows(rows)
+
+# 食事・AI のフォロワーが見ている時間（12/24 社長「05 視聴者分析を Claude Code だけで」）。読むだけ・取れなければ何もしない
+tok, uid = os.environ.get("INSTAGRAM_ACCESS_TOKEN_ACC1", ""), os.environ.get("INSTAGRAM_USER_ID_ACC1", "")
+if tok and uid:
+    try:
+        d = get(f"https://graph.facebook.com/v21.0/{uid}/insights?metric=online_followers&period=lifetime", tok)
+        vals = ((d.get("data") or [{}])[0].get("values") or [{}])[-1].get("value") or {}
+        if vals:
+            p2 = "data/insights/acc1_online_followers.csv"
+            with open(p2, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f); w.writerow(["hour", "followers", "fetched_at"])
+                for h, v in sorted(vals.items(), key=lambda x: int(x[0])):
+                    w.writerow([f"{int(h):02d}", v, now])
+            print("acc1 online_followers:", len(vals), "時間分")
+        else:
+            print("acc1 online_followers: 空（フォロワー100人未満などで出ないことがある）")
+    except Exception as e:
+        print("acc1 online_followers: 取れない", err(e))
+
+# 食事・AI のフォロワー数（12/24 社長「4つの媒体でレベルアップ促進」・EXP の計算に使う）
+if tok and uid:
+    try:
+        d = get(f"https://graph.facebook.com/v21.0/{uid}?fields=followers_count,media_count", tok)
+        p3 = "data/insights/acc1_daily.csv"; new3 = not os.path.exists(p3)
+        with open(p3, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new3: w.writerow(["date", "followers", "media_count", "fetched_at"])
+            w.writerow([now[:10], d.get("followers_count", ""), d.get("media_count", ""), now])
+        print("acc1 followers:", d.get("followers_count"))
+    except Exception as e:
+        print("acc1 followers: 取れない", err(e))
