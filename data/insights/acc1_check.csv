@@ -54,3 +54,9 @@ checked_at,what,secret,token_set,id_set,ok,account,id_match,note
 2026-12-24 05:16,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,no,no,未設定,,,
 2026-12-24 05:16,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,yes,飲食店のイベント,yes,graph.facebook.com
 2026-12-24 05:16,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
+2026-12-25 05:20,Instagram 食事・AI,INSTAGRAM_ACCESS_TOKEN_ACC1,yes,yes,yes,kkbirthday0129,yes,graph.facebook.com
+2026-12-25 05:20,Threads スポーツ,THREADS_ACCESS_TOKEN,yes,-,yes,macachette_sports,-,graph.threads.net
+2026-12-25 05:20,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
+2026-12-25 05:20,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,no,no,未設定,,,
+2026-12-25 05:20,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,yes,飲食店のイベント,yes,graph.facebook.com
+2026-12-25 05:20,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
