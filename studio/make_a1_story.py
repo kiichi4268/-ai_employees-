@@ -61,9 +61,9 @@ def white_card(lines, sub=None, color=TEAL):
 
 
 def foot(c, line=True):
-    place(c, shadowed(pill([text_img("BAR Macachette（新大久保駅 徒歩1分）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1520)
+    place(c, shadowed(pill([text_img("BAR Macachette（新大久保駅 徒歩1分）", ImageFont.truetype(BOLD, 40), WHITE)], h=84, bg=NAVY)), W / 2, 1380)
     if line:
-        place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1620)
+        place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1480)
 
 
 def ai(a, b, lines, line=True, seed=3):
@@ -162,8 +162,8 @@ def food3(top, name, rows, photos, k, line):
     band = Image.new("RGBA", (W, 150), GREEN + (240,)); bd = ImageDraw.Draw(band)
     t = text_img("BAR Macachette", ImageFont.truetype(BLACK, 60), CREAM); band.alpha_composite(t, ((W - t.width) // 2, 16))
     t = text_img("新大久保駅から徒歩1分", ImageFont.truetype(BOLD, 38), (230, 214, 180)); band.alpha_composite(t, ((W - t.width) // 2, 92))
-    c.alpha_composite(band, (0, 1440))
-    if line: place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1660)
+    c.alpha_composite(band, (0, 1250))
+    if line: place(c, fitw(shadowed(yellow_band("プロフィールのリンクから公式LINEへ", size=58, seed=12))), W / 2, 1430)
     return c.convert("RGB")
 
 
