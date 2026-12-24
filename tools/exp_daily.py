@@ -56,16 +56,17 @@ if not fails and any(r.get("posted_at", "")[:10] == day for r in rows("acc1_post
 prev_exp = [r for r in rows("exp_daily.csv") if r.get("date", "") < day]
 pe = num(prev_exp[-1]["per_person"]) if prev_exp else None
 print(f"{day}：1人あたり +{total} EXP（33人全員）" + (f"／前の日 +{pe} → {'超えた' if total > pe else '超えられず'}" if pe is not None else ""))
-print(f"  明日の目標：+{max(total, pe or 0) + 1} 以上")
+print(f"  明日の目標：+{max(total, pe or 0) + 10} 以上（12/24 社長「毎回+10」）")
 def vs(label, rs, key, flt=None):
     a, b, _ = last_two(rs, key=key, flt=flt)
-    if a is not None: print(f"  {label}：{a}→{b}（{'超えた' if b > a else '同じ' if b == a else '下がった'}・明日の目標 {max(a, b) + 1}）")
+    if a is not None: print(f"  {label}：{a}→{b}（{'超えた' if b > a else '同じ' if b == a else '下がった'}・明日の目標 {max(a, b) + 10}）")
 print("数字の前の日くらべ：")
 vs("IG スポーツ 閲覧", rows("account_daily.csv"), "views")
 vs("IG スポーツ プロフィール", rows("account_daily.csv"), "profile_views")
 vs("Threads 食事・AI 閲覧", rows("threads_daily.csv"), "views", lambda r: r.get("account") == "ai")
 vs("Threads スポーツ 閲覧", rows("threads_daily.csv"), "views", lambda r: r.get("account") == "sports")
 vs("公式LINE 友だち", rows("line_daily.csv"), "followers")
+print("下がった・同じ数字は、会議で2つ答える：①何が足りなかったか ②何があれば超えられたか（→明日の変更1つ）")
 for o in out: print(" -", o)
 p = os.path.join(D, "exp_daily.csv"); new = not os.path.exists(p)
 with open(p, "a", newline="", encoding="utf-8") as f:
