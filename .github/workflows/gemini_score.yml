@@ -1,0 +1,25 @@
+name: Gemini で投稿を採点（注意だけ）
+# 12/24 社長 ③：出す前の投稿を、ほかの AI（Gemini 無料枠）に採点してもらう。止めない・注意だけ。
+on:
+  pull_request:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q opencv-python-headless pillow numpy
+      - name: 採点
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini_score.py --since "$(TZ=Asia/Tokyo date +%F)" --max 20
+      - name: 結果を残す（main で動かした時だけ。PR の時は画面のまとめだけ＝枝をぶつけない）
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898314+github-actions[bot]@users.noreply.github.com"
+          git add data/review/gemini_scores.csv 2>/dev/null || exit 0
+          git diff --cached --quiet || { git commit -qm "Gemini の採点"; git push; }
