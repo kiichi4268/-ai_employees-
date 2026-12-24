@@ -52,3 +52,6 @@ description: Instagram の週次PDCA（リサーチ・コメント数・改善�
 
 ## 調べ（12/24 社長）
 - 日曜は ai_employees/RESEARCH_CC.md の 02 のとおり vidIQ の outlier search を1回（instagram・日本語）して、その日の data/research/日付.md に足す。結果は1週間使い回す。
+
+## EXP（自動化していない媒体・12/24 社長）
+- 日曜 21:00 に、シート「他SNS結果」のその週の行（Muse が 18:30 に入れる。X・note・YouTube・TikTok・Facebook・HP・イベントアプリなど）を前の週と比べ、GROWTH.md 1.4 の同じ配点で33人全員に足す：フォロワー1人増 +5／いいね・スキが前の週より増えた媒体 +10／表示・再生が前の週より伸びた媒体 +40。「不明」・空欄は 0（推測しない）。報告に「他の媒体 EXP +◯」。
