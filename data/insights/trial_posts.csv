@@ -17,3 +17,5 @@ posted_at,id,to,ok,url,note
           either publish_to_groups permission with user token, or both "
 2026-12-24 03:57,1217-fb-ai,facebook,no,,"(#200) If posting to a group, requires app being installed in the group, and \
           either publish_to_groups permission with user token, or both "
+2026-12-25 03:40,1217-fb-ai,facebook,no,,"(#200) If posting to a group, requires app being installed in the group, and \
+          either publish_to_groups permission with user token, or both "
