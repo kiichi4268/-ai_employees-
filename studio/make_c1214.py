@@ -48,8 +48,8 @@ for i, (t, s) in enumerate([("会場に着いたら受付へ", "主催者のと�
     r = step_row(i + 1, t, s, color=LINE_GREEN); put(c, r, W / 2, y); y += r.height - 20
 save6(c, 3)
 
-# 4 当日の流れ（例）
-c = bg("ceiling"); head(c, "当日は", "こんな流れ（例）", seed=6)
+# 4 当日の流れ
+c = bg("ceiling"); head(c, "当日は", "こんな流れ", seed=6)
 y = 330
 for i, (t, s) in enumerate([("受付", "参加受付証を見せて参加費を払う"), ("ストレッチ・基礎練習", "体をほぐしてから"),
                             ("シャッフルゲーム", "メンバーを入れ替えて試合"), ("片付け → 解散", "終わったらそのまま解散")]):

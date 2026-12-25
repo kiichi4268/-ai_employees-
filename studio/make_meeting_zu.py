@@ -1,5 +1,5 @@
 """AI社員会議の図解（毎晩23:55・日曜21:00。11/28 加藤さん「会議の内容を図解で。毎回お願いね」）
-11/28 加藤さんの直し：「今夜のテーマ」と言う・テーマは5〜10個・リンクタップは数で数える・閲覧→LINE まで全部の段と「なぜ行かない」・
+12/25 社長：テーマは3個まで・会議は 23:55〜長くて2時間（4個目からは翌日へ持ち越す）。11/28 加藤さんの直し：「今夜のテーマ」と言う・リンクタップは数で数える・閲覧→LINE まで全部の段と「なぜ行かない」・
 テーマごとに全部の話し合い・Instagram 以外の SNS も入れる。
 使い方: python3 studio/make_meeting_zu.py content/meeting/図解_2026-11-28.json → studio/out/meeting/会議_図解_日付.png"""
 import json, os, sys
@@ -190,6 +190,10 @@ def spoke(m):
 
 if __name__ == "__main__":
     m = json.load(open(sys.argv[1], encoding="utf-8"))
+    if len(m.get("themes", [])) > 3:  # 12/25 社長「テーマは3個まで」：4個目からは翌日へ
+        later = m["themes"][3:]; m["themes"] = m["themes"][:3]
+        m.setdefault("carry", []).extend(t.get("title", str(t)) if isinstance(t, dict) else str(t) for t in later)
+        print(f"テーマが {3 + len(later)} 個あったので、4個目から翌日へ持ち越し：" + "・".join(m["carry"][-len(later):]))
     miss = spoke(m)
     if miss: print("まだ発言していない AI 社員：", miss, "（voices に1行ずつ足す）")
     print(render(m, os.path.join(D, "out", "meeting", f"会議_図解_{m['date']}.png")))

@@ -16,7 +16,7 @@ for day, md, tm, place_, acc, acc_long, lead, at in EV:
     h = text_img("@macachette_sports", F(BOLD, 34), WHITE); c.alpha_composite(h, (W - h.width - 40, 40))
     name = f"{day}_feed_01.jpg"; p = os.path.join(D, "out", name); c.convert("RGB").save(p, quality=93); shutil.copy(p, MEDIA)
     cap = (f"今日 {md} {tm}、バドミントンです🏸\n\n{lead}\nまだ参加者募集中です。\n\n📍{place_}（{acc_long}）\n💰参加費1,500円（当日、現金またはPayPay）\n🏸ラケット貸出あり\n\n"
-           "ほとんどが1人参加で、初心者7割・経験者3割くらい。\n当日の流れ（例）：受付 → ストレッチ・基礎練習 → シャッフルゲーム（試合）→ 片付け → 解散\n\n"
+           "ほとんどが1人参加で、初心者7割・経験者3割くらい。\n当日の流れ：受付 → ストレッチ・基礎練習 → シャッフルゲーム（試合）→ 片付け → 解散\n\n"
            "申し込みはプロフィールのリンクから公式LINEへ（LINEで @827lnqaq を検索でもOK）\nわからないことはDMでお気軽にどうぞ\n\n"
            "#社会人スポーツ #社会人サークル #バドミントン #1人参加 #初心者歓迎 #東京スポーツ #マカシェットスポーツ")
     json.dump({"id": f"{day}-feed-01", "type": "feed", "scheduled_at": at, "caption": cap, "media": [name],
