@@ -12,6 +12,7 @@ CLAUDE.md の絶対ルールと投稿の型に、全部の下書きを機械的�
 終了コード: 重大な減点（絶対ルール違反）があれば 1。
 """
 import argparse, datetime, glob, json, os, re, sys
+TODAY = datetime.date.today().isoformat()
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -124,6 +125,100 @@ def check_post(p, media_dir=MEDIA, lv=1):
             if (w, h) != SIZES[t]: minus(10, "size", f"{m} の大きさ {w}×{h}（{t} は {SIZES[t][0]}×{SIZES[t][1]}）")
     return max(0, 100 - sum(i[0] for i in issues)), issues
 
+# ── 3人の採点（12/25 社長）：15 事実確認・16 表現チェック・17 品質確認。3人とも 100点で出す ──
+# 「決まりを破ったら引く」に加えて「良い所が無いと点が入らない（want）」を足す。want は LV が上がるほど重い。
+# 社長の感覚（12/25）：今の下書きは LV3 で60点・LV30 で30点くらい → WANT_A・WANT_B で合わせる。
+GATE_FROM = "2027-01-01"   # 案B（12/25 社長）：12/31 までは出しながら直す。1/1 から3人とも100点でないと出さない
+WANT_A, WANT_B = 5.05, 0.152  # 重さ = WANT_A + WANT_B × LV
+CHECKERS = {"15": "15 事実確認", "16": "16 表現チェック", "17": "17 品質確認"}
+SCENE = ["手元", "汗", "ラケット", "シャトル", "ボール", "受付", "1人", "ひとり", "帰り", "仕事", "昼", "夜", "駅", "初めて",
+         "カレー", "スパイス", "席", "画面", "手順", "失敗", "メモ", "コート", "靴", "着替え", "体育館"]
+OWN_OF = {"fact": "15", "ng": "16", "human": "16", "caption": "16", "cta": "17", "size": "17", "media": "17",
+          "hashtag": "17", "note": "17", "time": "17"}
+
+
+def weight(lv): return WANT_A + WANT_B * lv
+
+
+def wants(p):
+    """良い所が無い時の減点（重さ1あたり）。返り値 {担当: [(点, 理由)]}"""
+    cap, note, t = p.get("caption", "") or "", p.get("note", "") or "", p.get("type")
+    w = {"15": [], "16": [], "17": []}
+    if t in ("carousel", "feed", "reel"):
+        if not re.search(r"\d{1,2}/\d{1,2}\(", cap): w["15"].append((6, "日付と曜日（例 1/9(土)）がない"))
+        if not re.search(r"\d{1,2}:\d{2}\s*[-〜~]\s*\d{1,2}:\d{2}", cap): w["15"].append((5, "時間（13:00-15:00 の形）がない"))
+        if not ("駅" in cap and "徒歩" in cap): w["15"].append((5, "会場の駅と徒歩分数がない"))
+        if not re.search(r"参加枠|募集中|残り\s*\d|あと\s*\d", cap): w["15"].append((3, "残り人数か「まだ参加枠あります」がない"))
+        first = cap.strip().splitlines()[0] if cap.strip() else ""
+        if not re.search(r"[0-9０-９？?]", first): w["16"].append((5, "1行目に数字か問いがない"))
+        if sum(1 for s in SCENE if s in cap) < 2: w["16"].append((5, "その場の具体（手元・汗・帰り道など）が2つない"))
+        sents = [s for s in re.split(r"[。！!？?\n]", cap) if s.strip() and not s.strip().startswith("#")]
+        if sents and sum(map(len, sents)) / len(sents) > 30: w["16"].append((3, "1文が長い（平均30字まで）"))
+        ends = re.findall(r"(です|ます)[。！!]", cap)
+        if any(ends[k] == ends[k + 1] == ends[k + 2] for k in range(len(ends) - 2)): w["16"].append((3, "同じ文末が3回続く"))
+        if t == "carousel" and len(p.get("media", [])) != 8: w["17"].append((5, "カルーセルが8枚でない"))
+    if t == "story":
+        if not p.get("text"):
+            w["15"].append((6, "画像の文（text）が下書きに無く、日時・会場・参加費を確かめられない"))
+            w["16"].append((6, "画像の文（text）が下書きに無く、言い回しを確かめられない"))
+        else:
+            tx = p["text"]
+            if not re.search(r"[0-9０-９？?]", tx.splitlines()[0]): w["16"].append((5, "画像の1行目に数字か問いがない"))
+            if sum(1 for s_ in SCENE if s_ in tx) < 1: w["16"].append((4, "画像の文にその場の具体がない"))
+        if not re.search(r"\d{1,2}/\d{1,2}", note): w["15"].append((4, "note に何日の分か（日付）がない"))
+        if all(not m.lower().endswith(".mp4") for m in p.get("media", [])): w["17"].append((8, "曲がない（ストーリーは①②③全部に曲・12/25 社長）"))
+    if not re.search(r"シート|イベント状況|確認|社長", note): w["15"].append((3, "note に事実をどこで確かめたかがない"))
+    if not re.search(r"逆張り|31", note): w["16"].append((5, "note に 31 逆張りの別の角度がない"))
+    if not re.search(r"改善[:：]?K-|改善", note): w["17"].append((3, "note に改善ID（改善:K-00X）がない"))
+    if not re.search(r"見た目|型|フォント|色", note): w["17"].append((3, "note に見た目で直した所がない"))
+    return w
+
+
+def lv_of(no):
+    try:
+        exp = json.load(open(LEVELS, encoding="utf-8"))[no]["exp"]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from levels import star_lv
+        s, lv, _, _ = star_lv(exp)
+        return (s - 1) * 100 + lv
+    except Exception:
+        return 1
+
+
+def three(p, lvs, media_dir=MEDIA):
+    """3人それぞれの点数。返り値 {担当: (点数, [理由])}"""
+    out = {}
+    W = wants(p)
+    for no in CHECKERS:
+        lv = lvs[no]
+        _, iss = check_post(p, media_dir, lv=lv)
+        pts, why = 0.0, []
+        for pt, sv, ow, rs in iss:
+            key = next((k for k, v in OWNER.items() if v == ow), "note")
+            if OWN_OF.get(key) == no: pts += pt; why.append(f"-{pt} {rs}")
+        for pt, rs in W[no]:
+            d = round(pt * weight(lv), 1); pts += d; why.append(f"-{d} {rs}")
+        out[no] = (max(0, round(100 - pts)), why)
+    return out
+
+
+def report3(posts, lvs, show=8):
+    tot = {no: [] for no in CHECKERS}; worst = []
+    for p in posts:
+        r = three(p, lvs)
+        for no, (s, why) in r.items(): tot[no].append(s)
+        worst.append((min(s for s, _ in r.values()), p["id"], r))
+    print("3人の採点（12/25 社長・3人とも100点で出す／" + ("今は案B：出しながら直す" if TODAY < GATE_FROM else "100点でないと出さない") + "）")
+    for no, name in CHECKERS.items():
+        v = tot[no]; avg = sum(v) / len(v) if v else 0
+        print(f"  {name}（LV{lvs[no]}）：平均 {avg:.1f}点・100点 {sum(1 for x in v if x == 100)}/{len(v)}件")
+    worst.sort()
+    for m, pid, r in worst[:show]:
+        print(f"  ▼ {pid}：" + "／".join(f"{CHECKERS[no][:2]} {s}点" for no, (s, _) in r.items()))
+        for no, (s, why) in r.items():
+            for w_ in why[:3]: print(f"      {CHECKERS[no]}：{w_}")
+    return all(all(x == 100 for x in v) for v in tot.values())
+
 
 def load(since=None):
     out = []
@@ -167,6 +262,9 @@ def self_test():
     s1, _ = check_post(hard, d, lv=1); s30, _ = check_post(hard, d, lv=30)
     assert s1 == 100 and s30 < 100, (s1, s30)
     assert all(rules(lv + 1)[k] <= rules(lv)[k] for lv in range(1, 300) for k in ("first", "emoji", "bullets", "tags"))
+    lo = three(good, {"15": 3, "16": 3, "17": 3}, d); hi = three(good, {"15": 30, "16": 30, "17": 30}, d)
+    assert all(hi[k][0] <= lo[k][0] for k in CHECKERS), (lo, hi)
+    print("self-test: 3人の採点は LV30 のほうが LV3 より低いか同じ（想定どおり）")
     print("self-test: 良い下書き100点・違反だらけ0点・大きさ違い90点・AIっぽい言い回し94点・LV30 は同じ下書きでも100点にならない すべて想定どおり")
 
 
@@ -175,5 +273,9 @@ if __name__ == "__main__":
     ap.add_argument("--lv", type=int)
     a = ap.parse_args()
     if a.self_test: self_test(); sys.exit(0)
-    avg, severe = report(load(a.since), a.lv or quality_lv())
-    sys.exit(1 if severe else 0)
+    posts = load(a.since)
+    avg, severe = report(posts, a.lv or quality_lv())
+    lvs = {no: (a.lv or lv_of(no)) for no in CHECKERS}
+    all100 = report3(posts, lvs)
+    # 案B（12/25 社長）：12/31 までは重大だけで止める。2027-01-01 から3人とも100点でないと止める
+    sys.exit(1 if severe or (TODAY >= GATE_FROM and not all100) else 0)
