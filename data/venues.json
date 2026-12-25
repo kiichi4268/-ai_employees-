@@ -1,0 +1,12 @@
+{
+ "_説明": "会場のアクセスの台帳（12/25 社長「会場のアクセスは公式で確かめてから書く」）。status: official＝公式で確かめた／unconfirmed＝まだ／mismatch＝公式と今の書き方が違う（社長に確認）。tools/quality_check.py が読む。直したら checked を今日に。",
+ "港区スポーツセンター": {"status": "official", "access": ["JR田町駅東口から徒歩約5分", "都営三田駅A6出口から徒歩約6分"], "keys": ["田町", "三田"], "minutes": {"田町": "5", "三田": "6"}, "source": "港区（芝浦港南地区総合支所のパンフレット）city.minato.tokyo.jp/shiba-koushisetsu/documents/panhuretto.pdf", "checked": "2026-12-25"},
+ "新宿中央公園": {"status": "official", "access": ["都営大江戸線 都庁前駅から徒歩約1分"], "keys": ["都庁前"], "minutes": {"都庁前": "1"}, "source": "新宿区 city.shinjuku.lg.jp/seikatsu/midori01_002037.html（公園全体のアクセス。12/29〜1/3 は休場）", "checked": "2026-12-25"},
+ "西戸山公園野球場": {"status": "official", "access": ["JR高田馬場駅から徒歩約8分"], "keys": ["高田馬場"], "minutes": {"高田馬場": "8"}, "source": "新宿区 city.shinjuku.lg.jp/seikatsu/midori01_002190.html", "checked": "2026-12-25"},
+ "まもりやまテラス": {"status": "official", "access": ["京王井の頭線 新代田駅から徒歩約5分"], "keys": ["新代田"], "minutes": {"新代田": "5"}, "source": "世田谷区 city.setagaya.lg.jp/01015/10365.html", "checked": "2026-12-25"},
+ "雑司が谷体育館": {"status": "official", "access": ["東京メトロ副都心線 雑司が谷駅から徒歩約1分", "JR目白駅から徒歩約10分"], "keys": ["雑司が谷駅", "目白"], "minutes": {"雑司が谷駅": "1", "目白": "10"}, "source": "豊島区の案内（12/4 確認）", "checked": "2026-12-04"},
+ "麻布運動場": {"status": "mismatch", "access": ["東京メトロ日比谷線 広尾駅から徒歩5分"], "keys": ["広尾"], "minutes": {"広尾": "5"}, "now": "広尾駅1番出口から徒歩約7〜10分（11/14 社長）", "source": "港区 city.minato.tokyo.jp/sports/kodomo/sports/sports/azabu.html（公式は徒歩5分）", "checked": "2026-12-25"},
+ "中野区中部スポーツ・コミュニティプラザ": {"status": "unconfirmed", "access": ["丸ノ内線 新中野駅（4番出口）から徒歩9分"], "keys": ["新中野"], "source": "中野区の公式ページで徒歩分数がまだ見つからない", "checked": "2026-12-25"},
+ "大久保プラザ": {"status": "unconfirmed", "access": ["大久保駅・新大久保駅すぐ"], "keys": ["大久保駅"], "source": "新宿区の公式ページで正式な施設名と徒歩分数がまだ見つからない", "checked": "2026-12-25"},
+ "代々木の杜": {"status": "unconfirmed", "access": ["JR代々木駅から徒歩5分"], "keys": ["代々木駅"], "source": "渋谷区の公式ページで徒歩分数がまだ見つからない", "checked": "2026-12-25"}
+}
