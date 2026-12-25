@@ -100,7 +100,9 @@ def shade(im, place):
 
 def draw_line(c, x, text, size, y, emph, accent, alpha, scale=1.0, cut=None):
     """1行。強調の1語だけ色を変え、下に帯を引く（21 字幕）。"""
-    f = F(BLACK, int(size * scale)); d = ImageDraw.Draw(c)
+    d = ImageDraw.Draw(c)
+    while size > 30 and d.textlength(text, font=F(BLACK, size)) > W - 120: size -= 4  # 21 字幕：幅に収まるまで小さく
+    f = F(BLACK, int(size * scale))
     shown = text if cut is None else text[:cut]
     parts = [(shown, WHITE)] if not emph or emph not in shown else \
         [(shown.split(emph, 1)[0], WHITE), (emph, accent), (shown.split(emph, 1)[1], WHITE)]
@@ -138,6 +140,16 @@ def diagram(c, s20, t, y0):
         d.rounded_rectangle((180, y, W - 90, y + 70), 20, fill=(255, 255, 255, 230)); d.text((206, y + 8), it, font=f, fill=NAVY)
 
 
+def _qr():
+    q = Image.open(os.path.join(D, "assets", "line_qr.png")).convert("RGBA").resize((300, 300))
+    card = Image.new("RGBA", (420, 470), (255, 255, 255, 240)); card.alpha_composite(q, (60, 30))
+    d = ImageDraw.Draw(card); f = F(BLACK, 40); s = "LINE ID @827lnqaq"
+    d.text(((420 - d.textlength(s, font=f)) / 2, 350), s, font=f, fill=NAVY)
+    f2 = F(BOLD, 26); s2 = "スクショ→QRリーダーで読み込み"; d.text(((420 - d.textlength(s2, font=f2)) / 2, 412), s2, font=f2, fill=NAVY)
+    return card
+QR = _qr()
+
+
 def render(b, out):
     bad = check(b)
     if bad: raise SystemExit("制作メモに空き欄があるので作らない：\n" + "\n".join(f"  {r}：{w}" for r, w in bad))
@@ -156,6 +168,8 @@ def render(b, out):
             if st: draw_line(c, None, x["text"], size, y + st["dy"], x.get("emph"), accent, st["alpha"], st["scale"], st["cut"])
             y += int(size * 1.32)
         diagram(c, b["20"], t, y + 30)
+        if b["19"].get("qr") and t >= b["19"].get("qr_t", 0):  # ③：公式LINE の QR と ID（CLAUDE.md 3章）
+            c.alpha_composite(QR, ((W - QR.width) // 2, H - QR.height - 380))
         ImageDraw.Draw(c).text((W - 330, H - 150), "@macachette_sports", font=F(BOLD, 30), fill=(255, 255, 255, 200))
         p.stdin.write(c.convert("RGB").tobytes())
     p.stdin.close(); p.wait()
@@ -206,7 +220,7 @@ def publish(path):
     post = {"id": b["id"], "type": "story", "scheduled_at": b["at"], "caption": "", "media": [name],
             "text": "\n".join(x["text"] for x in b["21"]) + ("\n" + "\n".join(b["20"].get("items", [])) if b["20"].get("items") else ""),
             "brief": os.path.relpath(path, R),
-            "note": f"制作メモで作った（studio/brief.py）。言いたい事：{b['say']}。書いた人：{'・'.join(filled(b))}。{b.get('note', '')}"}
+            "note": f"制作メモで作った（studio/brief.py）。言いたい事：{b['say']}。見た目：{b['19']['uiux']}・型 {b['19']['style']}・動き {b['22']['move']}。書いた人：{'・'.join(filled(b))}。{b.get('note', '')}"}
     json.dump(post, open(os.path.join(R, "content", "instagram", "posts", b["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return post
 
