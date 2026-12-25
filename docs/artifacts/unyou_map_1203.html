@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>マカシェット運用マップ 12月</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,7 +102,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .sysband{margin:12px 0 0;font-weight:900;font-size:15px;color:var(--fg)}.sysband span{display:inline-block;background:var(--accent);color:#fff;font-family:var(--display);font-weight:400;font-size:22px;padding:2px 14px;border-radius:8px;margin-right:10px}.sys.mu .sysband span{background:var(--muse)}.sysband.cm{margin-top:48px}.sysband.cm span{background:var(--band)}
 .flow .nd.ghs rect{stroke:#3cc4d6;stroke-width:3.5}.flow .nd.mus rect{stroke:#b48cf0;stroke-width:3.5}.flow .nd.busy rect{stroke:#ffffff;stroke-width:5}
 </style>
-<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="yon">4つの投稿のいま</button></nav>
+<nav class="tabs" role="tablist" aria-label="ページの切り替え"><button role="tab" data-t="map" aria-selected="true">運用マップ</button><button role="tab" data-t="mikan">終わっていない内容</button><button role="tab" data-t="yon">4つの投稿のいま</button><button role="tab" data-t="kotae">答え合わせ 64項目</button></nav>
 <p class="sub" style="margin:6px 0 0">別の3枚（12/21 社長「別個に分けて」）：<a href="https://claude.ai/artifact/Q7qSZQSUA4g2z2GoFpEpaT" target="_blank" rel="noopener">だれがいつ動くか</a>／<a href="https://claude.ai/artifact/CK5XCxZ44v2Ebj4LnR8Vpx" target="_blank" rel="noopener">X と note 以外は全部自動</a>／<a href="https://claude.ai/artifact/NbjLevS7zZUS4XSQ7GNArS" target="_blank" rel="noopener">5つの柱</a></p>
 <div id="tp-map" role="tabpanel">
 <div class="wrap">
@@ -374,6 +375,7 @@ tick();setInterval(tick,2600);
 </div>
 <iframe class="sub-frame" id="tp-mikan" title="終わっていない内容" data-src="mikanryou.html" hidden></iframe>
 <iframe class="sub-frame" id="tp-yon" title="4つの投稿のいま" data-src="yon_1221.html" hidden></iframe>
+<iframe class="sub-frame" id="tp-kotae" title="答え合わせ 64項目" data-src="kotae_1225.html" hidden></iframe>
 <script>
 {
 const B=[...document.querySelectorAll('.tabs button')];
@@ -390,3 +392,5 @@ addEventListener('message',e=>{const h=e.data&&e.data.mcH;if(!h)return;document.
 show((location.hash||'#map').slice(1));
 }
 </script>
+
+</body></html>

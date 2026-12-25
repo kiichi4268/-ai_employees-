@@ -11,7 +11,7 @@ GitHub Actions（.github/workflows/ig_insights.yml）から毎晩 23:50 に動�
   python3 tools/ig_insights.py --self-test     # 通信なしの動作確認
 
 出力（同じ日・同じ投稿の行は上書き。消えたストーリーの行は残る）:
-  data/insights/account_daily.csv   日付ごと：閲覧・リーチ・反応・保存・シェア・リンクタップ・フォロワー数など
+  data/insights/account_daily.csv   日付ごと：閲覧・リーチ・反応・保存・シェア・フォロワー数など（リンクタップは 12/25 から記録しない）
   data/insights/media.csv           投稿ごと：種類・投稿日時・閲覧・リーチ・保存・シェア・いいね・コメント など
   ※ストーリーの数字は出てから24時間しか取れない。毎晩23:50に取れば、その日の8:00・12:00・夜の分がすべて間に合う。
 
@@ -35,7 +35,7 @@ import run_queue as q  # noqa: E402
 JST = q.JST
 OUT = ROOT / "data" / "insights"
 ACCOUNT_METRICS = ["views", "reach", "accounts_engaged", "total_interactions", "likes", "comments",
-                   "saves", "shares", "replies", "profile_links_taps", "profile_views"]
+                   "saves", "shares", "replies", "profile_views"]  # 12/25 社長「リンクタップは記録もしない」：profile_links_taps を外した
 MEDIA_METRICS = {  # 種類ごとに取れる数字（取れないものは空欄になるだけで止まらない）
     "FEED": ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions", "profile_visits", "follows"],
     "REELS": ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions",
@@ -261,7 +261,7 @@ def summary_text(now, acc, media):
     stories = [m for m in media if m["kind"] == "story" and m["posted_at"].startswith(f"{now:%Y-%m-%d}")]
     best = sorted([m for m in media if m["kind"] != "story" and str(m.get("saved", "")).isdigit()],
                   key=lambda m: -int(m["saved"]))[:3]
-    lines = [f"閲覧 {today.get('views', '?')}／リーチ {today.get('reach', '?')}／リンクタップ {today.get('profile_links_taps', '?')}"
+    lines = [f"閲覧 {today.get('views', '?')}／リーチ {today.get('reach', '?')}"
              f"／保存 {today.get('saves', '?')}／フォロワー {today.get('followers', '?')}"]
     if stories:
         lines.append("ストーリー（時刻：閲覧）：" + "、".join(f"{s['posted_at'][11:]} {s.get('views', '?')}" for s in sorted(stories, key=lambda s: s["posted_at"])))

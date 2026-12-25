@@ -195,7 +195,7 @@ def s_done(c, t):
     draw_mascot(c, 380, W / 2, 760, t, 0, hop=40)
     pop(c, bubble("いってらっしゃい！", 50), W / 2, 220, t, 0.4)
     place(c, fit(shadowed(yellow_band("受付完了！", size=110))), W / 2, 790, appear(t, .5))
-    place(c, sub("このあとの流れ（例）"), W / 2, 1060, appear(t, .9))
+    place(c, sub("このあとの流れ"), W / 2, 1060, appear(t, .9))
     for i, s in enumerate(["ストレッチ・基礎練習", "シャッフルゲーム（試合）", "片付け → 解散"]):
         place(c, big(s, 50), W / 2, 1180 + 140 * i, appear(t, 1.1 + .3 * i))
 

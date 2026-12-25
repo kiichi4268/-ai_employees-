@@ -1,0 +1,29 @@
+name: Merge の関所（4段）
+# 12/25 社長：①15 事実確認・16 表現チェック・17 品質確認の3人とも100点 ②30 監督・31 逆張り（Claude Code が PR で見る）
+# ③見た目の機械チェック（visual_check）④Gemini の採点。案B：12/31 までは注意だけ、2027-01-01 から ①③④ のどれかが足りなければ赤になり Merge しない。
+on:
+  pull_request:
+    branches: [main]
+    paths: ["content/**", "tools/quality_check.py", "tools/visual_check.py", "tools/gemini_score.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash  # pipefail：tee を通しても止まる
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q opencv-python-headless pillow numpy
+      - name: ① 品質チェック（15・16・17 の3人とも100点）
+        run: python3 tools/quality_check.py --self-test && python3 tools/quality_check.py --since "$(TZ=Asia/Tokyo date +%F)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ③ 見た目の機械チェック
+        if: always()
+        run: python3 tools/visual_check.py --since "$(TZ=Asia/Tokyo date +%F)" --gate | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ④ Gemini の採点
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini_score.py --since "$(TZ=Asia/Tokyo date +%F)" --max 20 --gate

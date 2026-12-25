@@ -8,7 +8,7 @@ description: Instagram のリール・カルーセル・開催日フィード・
 2.5 フック・台本・キャプションには ai_employees/VOICES.md（参加者の生の声）の一言を使ってよい（言葉はそのまま・名前なし・「つなげーとのレビューより」を添える）。
 3. ai_employees/PIPELINE.md「A. 制作」の順に回す（各段は CARDS.md の担当カードだけ。担当（Agent）を動かすときは作業カード ai_employees/tasks/リール・カルーセル制作_〇〇.md の1枚だけ読ませる・11/18）。デザインは「デザインの決まり」、リールの動きは「リールの動き（Remotion）」。動いている改善を入れ、note に `改善:K-00X`。
 4. **イベント後のレポートのカルーセルは、写真を待たずに AI 画像で作る**（11/10 加藤さん。※画像はイメージです・顔は描かない・見ていないことは書かない）。それ以外の写真は Drive「Macachette素材／2026-11」。無ければ AI 画像（※画像はイメージです・顔は描かない）か過去写真（注記なし・11/19）。リールは読み上げ＋BGM（studio/tools/audio.py）とクレジット。カルーセル8枚・1080×1350・JPG。顔は必ず隠す。
-5. `--self-test`・`--check`・`tools/quality_check.py`（100点未満は出さない）・`tools/visual_check.py --since 投稿日`（見た目の機械チェック・12/24〜。点数なしの注意。「画面の端に文字」と「動画に音がない」は出す前に直す）→ 30 監督の関所（QUALITY.md の2段目で採点し「AI社員の成績」タブへ）（PIPELINE.md 6.5）→ コミット（担当ログ）→ push → PR を作る（GitHub の create_pull_request：base `main`・head `claude/awesome-tesla-dbf5p1`。もう開いている PR があれば作らずにそのリンクを使う）→ **30 監督がOKなら Claude が merge_pull_request で Merge する**（先に承認・11/10。差し戻しが多くなったら案2に戻す）→ 加藤さんに「Merge しました」と PR のリンク・中身・投稿日時を送る（予定時刻より前）。「加藤からの修正・決定」に1行。報告は短く。
+5. `--self-test`・`--check`・`tools/quality_check.py`（100点未満は出さない）・`tools/visual_check.py --since 投稿日`（見た目の機械チェック・12/24〜。点数なしの注意。「画面の端に文字」と「動画に音がない」は出す前に直す）→ 30 監督の関所（QUALITY.md の2段目で採点し「AI社員の成績」タブへ）（PIPELINE.md 6.5）→ コミット（担当ログ）→ push → PR を作る（GitHub の create_pull_request：base `main`・head `claude/awesome-tesla-dbf5p1`。もう開いている PR があれば作らずにそのリンクを使う）→ **PR の「Merge の関所（4段）」が緑か確かめる（12/25 社長。1/1 から赤なら Merge しない・`gh api repos/kiichi4268/-ai_employees-/commits/<head>/check-runs`）** → **30 監督・31 逆張りがOKなら Claude が Merge する**（先に承認・11/10。差し戻しが多くなったら案2に戻す）→ 加藤さんに「Merge しました」と PR のリンク・中身・投稿日時を送る（予定時刻より前）。「加藤からの修正・決定」に1行。報告は短く。
 
 ## 作業の終わり（11/9 仕組み化）
 - **GitHub は1日2回まで**（11/11 加藤さん）：①朝8:00の回（数字の読み込み＋残りの push）②夜の制作の回（この手順：push → PR → Merge をひと続きで1回と数える）。この2回以外では fetch・push・PR・Merge をしない。
@@ -25,3 +25,5 @@ description: Instagram のリール・カルーセル・開催日フィード・
 - **画面の安全な所（12/14 取り込み・KNOWLEDGE.md 8）**：リール・ストーリーは上 0〜220px・右端・下の説明文の所に文字を置かない。保存狙いのリールは「項目を積み上げる冒頭 → 番号付きの章と進行バー → ビフォー→アフター」を使ってよい。
 
 - **ほかの AI の採点（12/24 社長 ③）**：PR を作ると GitHub Actions「Gemini で投稿を採点」が動き、1投稿1枚目を5項目×10点で採点する（tools/gemini_score.py・鍵は GEMINI_API_KEY）。最初の2週間は注意だけ。7点未満・顔の点が8未満の物は、Merge の前に 30 監督・31 逆張りが見て、直すか・直さない理由を1行。結果は PR の Actions のまとめに出る。
+
+- **制作メモ（12/25 社長「作る係が名前だけ」）**：ストーリーは `content/briefs/日付/` に1本1枚の制作メモを書き、`python3 studio/brief.py --post メモ.json` で作る。メモは 18 素材→19 デザイン（mg_styles の型・uiux の見直し1つ）→20 図解→21 字幕（秒・強調・出し方）→22 動き→23 効果音・間→33 曲 の順に、それぞれのカード（CARDS.md）を見て書く。空き欄があると作れず、quality_check の 17 も減点する。見本は content/briefs/2026-12-25/。

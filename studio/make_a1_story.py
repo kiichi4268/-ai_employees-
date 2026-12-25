@@ -201,7 +201,7 @@ def main(day):
             else: im = food3(*c, k=k, line=last)
             rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
             media = {"image": rel}
-            if k == 1:  # ②は動画（スポーツと同じ 画像→動画→画像）
+            if True:  # 12/25 社長「ストーリーは①②③全部に曲」：3本とも動画にして曲を付ける（元は②だけ）
                 vrel = rel.replace(".jpg", ".mp4"); to_video(os.path.join(R, rel), os.path.join(R, vrel), tm, day); media = {"video": vrel}
             q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", **media,
                       "note": f"ストーリー {tm} {k + 1}/3（{'AI' if kd == 'ai3' else '食事'}）make_a1_story.py・12/24 新しい型"})

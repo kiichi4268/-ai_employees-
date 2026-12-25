@@ -136,7 +136,7 @@ put(c, fit(shadowed(pill([text_img("当日、受付証を見せたあとにお�
 save(c, 6)
 
 # 7 day flow
-c = bg("base"); head(c, "当日の流れ", "（例）", seed=10)
+c = bg("base"); head(c, "当日の流れ", "", seed=10)
 y = 280
 for i, (t, s) in enumerate([("受付", "受付証を見せて参加費をお支払い"), ("ストレッチ・基礎練習", "体をほぐしてから"), ("シャッフルゲーム（試合）", "メンバーを入れ替えて楽しむ"), ("片付け → 解散", "※時間はイベントごとに当日お伝えします")]):
     r = step_row(i + 1, t, s, color=ORANGE); put(c, r, W / 2, y); y += r.height + 8
