@@ -1,9 +1,7 @@
 name: Gemini で投稿を採点（注意だけ）
 # 12/24 社長 ③：出す前の投稿を、ほかの AI（Gemini 無料枠）に採点してもらう。止めない・注意だけ。
 on:
-  pull_request:
-    branches: [main]
-    paths: ["content/**"]
+  # PR の時は merge_gate.yml の④で採点する（同じ PR で2回採点しない）
   workflow_dispatch:
 permissions:
   contents: write

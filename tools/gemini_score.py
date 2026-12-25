@@ -35,12 +35,16 @@ def ask(key, img, acc, kind):
     d = json.load(urllib.request.urlopen(req, timeout=90))
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
+GATE_FROM = "2027-01-01"  # 案B（12/25 社長）：12/31 までは注意だけ。1/1 から止める（quality_check.py と同じ日）
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--since", default=dt.date.today().isoformat()); ap.add_argument("--max", type=int, default=20)
+    ap.add_argument("--gate", action="store_true", help="Merge の関所：1/1 から 7点未満・顔隠し8点未満があれば止める")
     a = ap.parse_args()
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
-        print("GEMINI_API_KEY がないので採点しない（社長が GitHub Secrets に入れたら動く）"); return
+        print("GEMINI_API_KEY がないので採点しない（社長が GitHub Secrets に入れたら動く・鍵が無い間は止めない）"); return
     seen, rows = set(), []
     for acc, pid, kind, path in items(a.since):
         if pid in seen or not os.path.exists(path): continue  # 1投稿1枚目だけ
@@ -54,6 +58,7 @@ def main():
         except Exception as e:
             print(f"{acc} {pid}: 採点できない（{type(e).__name__}）")
         time.sleep(7)  # 無料枠の1分あたりの回数を超えない
+    low = [r for r in rows if r[4] < 7 or int(r[8] or 10) < 8]
     if not rows: return
     p = os.path.join(ROOT, "data", "review", "gemini_scores.csv"); os.makedirs(os.path.dirname(p), exist_ok=True)
     new = not os.path.exists(p)
@@ -64,6 +69,10 @@ def main():
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s:
         with open(s, "a", encoding="utf-8") as f:
+            f.write(f"Gemini：{len(rows)}件・7点未満か顔隠し8点未満 {len(low)}件\n\n")
             f.write("| 投稿 | 点 | 一番の直し |\n|---|---|---|\n" + "".join(f"| {r[1]} {r[2]} | {r[4]} | {r[10].split(' / ')[0]} |\n" for r in rows))
+    if a.gate and low:
+        if dt.date.today().isoformat() >= GATE_FROM: print("関所：Gemini の点が足りないので Merge しない"); sys.exit(1)
+        print("関所：今は案B（12/31 まで注意だけ）")
 
 if __name__ == "__main__": main()

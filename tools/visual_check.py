@@ -122,8 +122,12 @@ def items(since):
                 yield "食事・AI", p.get("id"), kind, m if os.path.isabs(m) else os.path.join(ROOT, m)
 
 
+GATE_FROM = "2027-01-01"  # 案B（12/25 社長）：12/31 までは注意だけ。1/1 から止める（quality_check.py と同じ日）
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--since"); ap.add_argument("--draw")
+    ap.add_argument("--gate", action="store_true", help="Merge の関所：1/1 から注意が1枚でもあれば止める")
     a = ap.parse_args()
     if a.draw:
         import cv2
@@ -137,7 +141,11 @@ def main():
         n += 1; notes = check_file(path, kind)
         if notes:
             bad += 1; print(f"【注意】{acc} {pid} {os.path.basename(path)}：" + "／".join(notes))
-    print(f"見た目チェック：{n}枚・注意 {bad}枚（点数は付けない。2週間ためて減点にするか決める）")
+    print(f"見た目チェック：{n}枚・注意 {bad}枚")
+    if a.gate and bad:
+        import datetime
+        if datetime.date.today().isoformat() >= GATE_FROM: print("関所：注意があるので Merge しない"); sys.exit(1)
+        print("関所：今は案B（12/31 まで注意だけ）")
 
 
 if __name__ == "__main__":
