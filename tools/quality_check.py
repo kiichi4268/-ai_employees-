@@ -148,7 +148,7 @@ MAKER = [("日付と曜日", "06 企画立案"), ("時間（", "06 企画立案"
          ("具体", "11 台本・13 キャプション"), ("1文が長い", "13 キャプション"), ("文末", "13 キャプション"),
          ("逆張り", "31 逆張り発想"), ("8枚", "08 構成設計"), ("曲がない", "33 音楽制作・22 動画編集"),
          ("画像の文（text）", "19 画像生成（作った文を下書きに残す）"), ("改善ID", "25 進行管理"),
-         ("見た目", "19 画像生成・21 字幕作成"), ("どこで確かめた", "15 事実確認"), ("何日の分", "24 投稿管理")]
+         ("見た目", "19 画像生成・21 字幕作成"), ("どこで確かめた", "15 事実確認"), ("何日の分", "24 投稿管理"), ("制作メモ", "18〜23・33 の作る係（studio/brief.py）")]
 
 
 def maker_of(why):
@@ -182,6 +182,16 @@ def wants(p):
             if sum(1 for s_ in SCENE if s_ in tx) < 1: w["16"].append((4, "画像の文にその場の具体がない"))
         if not re.search(r"\d{1,2}/\d{1,2}", note): w["15"].append((4, "note に何日の分か（日付）がない"))
         if all(not m.lower().endswith(".mp4") for m in p.get("media", [])): w["17"].append((8, "曲がない（ストーリーは①②③全部に曲・12/25 社長）"))
+    if t == "story":
+        bp = p.get("brief")
+        if not bp: w["17"].append((6, "制作メモ（brief）が無い＝作る係が書いていない（12/25 社長）"))
+        else:
+            try:
+                sys.path.insert(0, os.path.join(ROOT, "studio")); from brief import check as bcheck
+                miss = bcheck(json.load(open(os.path.join(ROOT, bp), encoding="utf-8")))
+                for r_, why_ in miss: w["17"].append((4, f"制作メモの空き：{r_} {why_}"))
+            except Exception as e:
+                w["17"].append((6, f"制作メモが読めない（{type(e).__name__}）"))
     if not re.search(r"シート|イベント状況|確認|社長", note): w["15"].append((3, "note に事実をどこで確かめたかがない"))
     if not re.search(r"逆張り|31", note): w["16"].append((5, "note に 31 逆張りの別の角度がない"))
     if not re.search(r"改善[:：]?K-|改善", note): w["17"].append((3, "note に改善ID（改善:K-00X）がない"))
