@@ -9,7 +9,8 @@ import csv, os, sys, datetime as dt
 D = "data/insights"
 def rows(name):
     p = os.path.join(D, name)
-    return list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
+    rs = list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
+    return [r for r in rs if "使わない" not in (r.get("note") or "")]  # 12/26：印の付いた数字はくらべない
 def num(v):
     try: return int(float(v))
     except (TypeError, ValueError): return 0

@@ -143,6 +143,15 @@ if __name__ == "__main__":
     if "--date" in sys.argv:
         day = dt.date.fromisoformat(sys.argv[sys.argv.index("--date") + 1])
     daily, media = run(day)
+    # 12/26：数字に印を付ける。「使わない」が入った行は exp_daily.py・week_avg.py がくらべない
+    mark = ""
+    if "--date" not in sys.argv:
+        if day < now.date():
+            mark = "遅れて動いたので前の日を数えた"
+        elif now.hour < 23:
+            mark = f"{now:%H:%M} までの途中の数字・使わない"
+    for r in daily:
+        if mark: r["note"] = (r.get("note", "") + " " + mark).strip()
     save(daily, media)
     for r in daily:
         print(r["account"], "followers", r.get("followers", ""), "views", r.get("views", ""), "posts", r.get("posts", ""), r.get("note", ""))
