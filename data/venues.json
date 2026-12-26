@@ -5,7 +5,7 @@
  "西戸山公園野球場": {"status": "official", "access": ["JR高田馬場駅から徒歩約8分"], "keys": ["高田馬場"], "minutes": {"高田馬場": "8"}, "source": "新宿区 city.shinjuku.lg.jp/seikatsu/midori01_002190.html", "checked": "2026-12-25"},
  "まもりやまテラス": {"status": "official", "access": ["京王井の頭線 新代田駅から徒歩約5分"], "keys": ["新代田"], "minutes": {"新代田": "5"}, "source": "世田谷区 city.setagaya.lg.jp/01015/10365.html", "checked": "2026-12-25"},
  "雑司が谷体育館": {"status": "official", "access": ["東京メトロ副都心線 雑司が谷駅から徒歩約1分", "JR目白駅から徒歩約10分"], "keys": ["雑司が谷駅", "目白"], "minutes": {"雑司が谷駅": "1", "目白": "10"}, "source": "豊島区の案内（12/4 確認）", "checked": "2026-12-04"},
- "麻布運動場": {"status": "mismatch", "access": ["東京メトロ日比谷線 広尾駅から徒歩5分"], "keys": ["広尾"], "minutes": {"広尾": "5"}, "now": "広尾駅1番出口から徒歩約7〜10分（11/14 社長）", "source": "港区 city.minato.tokyo.jp/sports/kodomo/sports/sports/azabu.html（公式は徒歩5分）", "checked": "2026-12-25"},
+ "麻布運動場": {"status": "official", "access": ["東京メトロ日比谷線 広尾駅から徒歩5分"], "keys": ["広尾"], "minutes": {"広尾": "5"}, "now": "東京メトロ日比谷線 広尾駅から徒歩5分（12/26 社長「広尾駅徒歩5分に直す」）", "source": "港区 city.minato.tokyo.jp/sports/kodomo/sports/sports/azabu.html（公式は徒歩5分）", "checked": "2026-12-26"},
  "中野区中部スポーツ・コミュニティプラザ": {"status": "unconfirmed", "access": ["丸ノ内線 新中野駅（4番出口）から徒歩9分"], "keys": ["新中野"], "source": "中野区の公式ページで徒歩分数がまだ見つからない", "checked": "2026-12-25"},
  "大久保プラザ": {"status": "unconfirmed", "access": ["大久保駅・新大久保駅すぐ"], "keys": ["大久保駅"], "source": "新宿区の公式ページで正式な施設名と徒歩分数がまだ見つからない", "checked": "2026-12-25"},
  "代々木の杜": {"status": "unconfirmed", "access": ["JR代々木駅から徒歩5分"], "keys": ["代々木駅"], "source": "渋谷区の公式ページで徒歩分数がまだ見つからない", "checked": "2026-12-25"}
