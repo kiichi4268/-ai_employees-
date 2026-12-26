@@ -56,3 +56,9 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 - 23:55 に `python3 tools/predict.py check`（自動の4媒体）。手の媒体（X・note・YouTube・TikTok）は、Muse がタブ「他SNS結果」に入れた数字で `python3 tools/predict.py set <id> <閲覧> <保存> "Muse◯ 他SNS結果"`。Muse の連絡帳の「伸びた・落ちた」の気づきも理由の列に足す。
 - `python3 tools/predict.py report` で2倍以上ずれた型を1つ選び、明日の制作の変更1つに入れる。
 - 「社長の決め待ち」タブを見て、決まった物を「済」にする。8:00 の回で、まだの物を社長へ1行ずつ出す（Muse がもう社長に聞いている物は入れない）。
+
+## 12/26 社長OK：コメントを企画と返事に
+- `data/comments.csv` の新しいコメント（is_ours が空・まだ返していない物）を読み、返事を `data/comment_replies.json` に足す：`{"platform","account","comment_id","text"}`。返さない物は `"skip": "理由"`（悪口・売り込み・出会い目的）。
+- 返事の決まり：120字まで・URL なし・申込は「公式LINE から」・合言葉／受付証／当日の支払い方は書かない・分からない事は「詳しくはDMでお気軽にどうぞ」・AI っぽい言い回しにしない。ありがとうは短く、質問にはまっすぐ答える。
+- 返事は次の Merge のあと、comments.yml（8:10・22:10）が出す。
+- `python3 tools/comments.py themes` の上位の質問を、明日の制作のテーマ案3つのうち1つに入れる。
