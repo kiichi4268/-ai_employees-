@@ -190,10 +190,11 @@ def spoke(m):
 
 if __name__ == "__main__":
     m = json.load(open(sys.argv[1], encoding="utf-8"))
-    if len(m.get("themes", [])) > 3:  # 12/25 社長「テーマは3個まで」：4個目からは翌日へ
-        later = m["themes"][3:]; m["themes"] = m["themes"][:3]
+    cap = m.get("max_themes", 3)  # 社長が特例で4つ目を作った時だけ JSON に "max_themes": 4（12/25 夜）
+    if len(m.get("themes", [])) > cap:  # 12/25 社長「テーマは3個まで」：4個目からは翌日へ
+        later = m["themes"][cap:]; m["themes"] = m["themes"][:cap]
         m.setdefault("carry", []).extend(t.get("title", str(t)) if isinstance(t, dict) else str(t) for t in later)
-        print(f"テーマが {3 + len(later)} 個あったので、4個目から翌日へ持ち越し：" + "・".join(m["carry"][-len(later):]))
+        print(f"テーマが {cap + len(later)} 個あったので、4個目から翌日へ持ち越し：" + "・".join(m["carry"][-len(later):]))
     miss = spoke(m)
     if miss: print("まだ発言していない AI 社員：", miss, "（voices に1行ずつ足す）")
     print(render(m, os.path.join(D, "out", "meeting", f"会議_図解_{m['date']}.png")))

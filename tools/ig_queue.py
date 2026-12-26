@@ -34,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import chatwork_notify  # noqa: E402
+import stop_guard  # noqa: E402
 import run_queue as q  # noqa: E402
 
 JST = q.JST
@@ -241,6 +242,13 @@ def run(now, dry):
             if now - at <= WINDOW + datetime.timedelta(hours=1):  # 期限切れの知らせは1回だけ
                 summary["expired"].append(p["id"])
                 tell(f"[info][title]【Instagram】予定時刻を過ぎたため送りませんでした[/title]{p['id']}（予定 {at:%m/%d %H:%M}）[/info]", dry)
+            continue
+        why = stop_guard.reason((p.get("caption") or "") + "\n" + (p.get("text") or ""), now.date().isoformat())
+        if why:  # 12/26 社長：中止・募集終了の回は出さない
+            summary["skipped"].append(p["id"])
+            print(f"- {p['id']}: {why} のため出さない")
+            if now - at <= datetime.timedelta(hours=1):
+                tell(f"[info][title]【Instagram】中止の回が入っていたので出しませんでした[/title]{p['id']}：{why}[/info]", dry)
             continue
         if dry:
             summary["planned"].append(p["id"])

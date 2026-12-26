@@ -16,7 +16,7 @@ ACCOUNTS = {"sports": "THREADS_ACCESS_TOKEN", "ai": "THREADS_ACCESS_TOKEN_ACC1"}
 USER_METRICS = ["views", "likes", "replies", "reposts", "quotes"]
 POST_METRICS = ["views", "likes", "replies", "reposts", "quotes", "shares"]
 D_COLS = ["date", "account", "followers", "views", "likes", "replies", "reposts", "quotes", "posts", "fetched_at", "note"]
-M_COLS = ["account", "id", "posted_at", "permalink", "text"] + POST_METRICS + ["fetched_at"]
+M_COLS = ["account", "id", "posted_at", "permalink", "text"] + POST_METRICS + ["fetched_at", "posted_time"]
 
 
 def get(path, params, tok):
@@ -72,6 +72,10 @@ def post_metrics(tok, pid, getf=get):
         return {}
 
 
+def posted_hm(ts):  # 投稿の時刻（日本時間）。勝ちパターン表に使う（12/26）
+    return dt.datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc).astimezone(JST).strftime("%H:%M")
+
+
 def posted_day(ts):
     return dt.datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc).astimezone(JST).date()
 
@@ -88,7 +92,7 @@ def run(day, env=os.environ, getf=get, now=None):
         recent = [p for p in posts if p.get("timestamp") and (day - posted_day(p["timestamp"])).days in range(0, 7)]
         for p in recent:
             m = post_metrics(tok, p["id"], getf)
-            media.append({"account": acc, "id": p["id"], "posted_at": posted_day(p["timestamp"]).isoformat(),
+            media.append({"account": acc, "id": p["id"], "posted_at": posted_day(p["timestamp"]).isoformat(), "posted_time": posted_hm(p["timestamp"]),
                           "permalink": p.get("permalink", ""), "text": (p.get("text") or "")[:30].replace("\n", " "),
                           **{k: m.get(k, "") for k in POST_METRICS}, "fetched_at": now})
         daily.append({"date": day.isoformat(), "account": acc, "followers": row.get("followers_count", ""),
@@ -137,10 +141,21 @@ def self_test():
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         self_test(); sys.exit(0)
-    day = dt.datetime.now(JST).date()
+    now = dt.datetime.now(JST)
+    # 12/26：23:46 の予定が GitHub の遅れで翌朝5時ごろに動く。その時は「今日の0〜5時」だけを数えていたので、昼前なら前の日を数える
+    day = now.date() - dt.timedelta(days=1) if now.hour < 12 else now.date()
     if "--date" in sys.argv:
         day = dt.date.fromisoformat(sys.argv[sys.argv.index("--date") + 1])
     daily, media = run(day)
+    # 12/26：数字に印を付ける。「使わない」が入った行は exp_daily.py・week_avg.py がくらべない
+    mark = ""
+    if "--date" not in sys.argv:
+        if day < now.date():
+            mark = "遅れて動いたので前の日を数えた"
+        elif now.hour < 23:
+            mark = f"{now:%H:%M} までの途中の数字・使わない"
+    for r in daily:
+        if mark: r["note"] = (r.get("note", "") + " " + mark).strip()
     save(daily, media)
     for r in daily:
         print(r["account"], "followers", r.get("followers", ""), "views", r.get("views", ""), "posts", r.get("posts", ""), r.get("note", ""))

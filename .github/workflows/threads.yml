@@ -1,11 +1,9 @@
 # Threads の自動投稿（本番・12/18 社長）。スポーツ（@macachette_sports）と食事・AI（@kkbirthday0129）。
-# 日本時間 7:07〜22:37 の毎時 7分・37分に、予定の時間になった投稿を出す（tools/threads_post.py）。
+# 毎時5分の instagram.yml に起こされて、予定の時間になった投稿を出す（12/26 社長「スポーツが出来ているなら30分ごとは不要」で自分の時計は外した）（tools/threads_post.py）。
 # 予定表は content/threads/queue.json（Claude Code が金曜21:30の回で翌週分を足す）。結果は data/insights/threads_posts.csv と ChatWork。
 name: threads
 
 on:
-  schedule:
-    - cron: "7,37 22,23,0-13 * * *"
   push:
     branches: [main]
     paths: ["content/threads/queue.json", "tools/threads_post.py", ".github/workflows/threads.yml"]

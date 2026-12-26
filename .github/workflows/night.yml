@@ -1,0 +1,61 @@
+# 夜中の仕事（12/26 社長「C でお願いしたい」）。Claude のトークンは使わない（Python だけ）。
+# - 3:00 JST 見回り：その日に出す投稿（品質・中止の回・ファイル・3本セット・明日の下書き・公式LINE のリンク）。問題がある時だけ ChatWork。
+# - 5:00 JST 下準備：8:00 の回の計算を先に済ませて data/morning/<日付>.md に置く（朝の Claude は読むだけ）。
+name: night
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 3:00 JST 見回り
+    - cron: "0 20 * * *"   # 5:00 JST 下準備
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "patrol（見回り）か prep（下準備）"
+        default: "patrol"
+        type: choice
+        options: ["patrol", "prep"]
+
+permissions:
+  contents: write  # data/morning/ を main に保存するため
+
+concurrency:
+  group: night
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: which
+        id: w
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "0 18 * * *" ]; then echo "job=patrol" >> "$GITHUB_OUTPUT";
+          else echo "job=prep" >> "$GITHUB_OUTPUT"; fi
+      - name: tools for visual_check
+        if: steps.w.outputs.job == 'prep'
+        run: |
+          pip install -q numpy opencv-python-headless pillow || true
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+      - name: night
+        env:
+          CHATWORK_API_TOKEN: ${{ secrets.CHATWORK_API_TOKEN }}
+          CHATWORK_ROOM_ID: ${{ vars.CHATWORK_ROOM_ID }}
+        run: python3 -B tools/night.py ${{ steps.w.outputs.job }}
+      - name: save
+        if: steps.w.outputs.job == 'prep'
+        run: |
+          git config user.name "ig-insights-bot"
+          git config user.email "ig-insights-bot@users.noreply.github.com"
+          git add data/morning/ data/story_times.json ai_employees/02_planning/idea_generation.md ai_employees/03_content_creation/caption_writer.md ai_employees/03_content_creation/hook_creator.md 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "morning prep: $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

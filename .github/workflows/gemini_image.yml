@@ -1,0 +1,31 @@
+# AI 画像を作る（12/26 社長「全部入れて」）。鍵は Secrets の GEMINI_API_KEY。手で動かすだけ（時計なし）。
+# 作った画像は成果物（artifact）に入る。Claude Code が受け取り、顔隠し・「※画像はイメージです」を入れてから使う。
+name: gemini_image
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "作る画像の説明（英語でも日本語でも）"
+        required: true
+      name:
+        description: "ファイル名（.png まで）"
+        required: true
+        default: "ai_image.png"
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make image
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PROMPT: ${{ inputs.prompt }}
+          NAME: ${{ inputs.name }}
+        run: python3 tools/gen_image.py "$PROMPT" "out/$NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-image
+          path: out/
+          retention-days: 7

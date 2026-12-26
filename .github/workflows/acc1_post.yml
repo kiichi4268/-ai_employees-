@@ -1,11 +1,9 @@
 # 食事・AI（アカウント1）の Instagram・Facebook ページの自動投稿（12/21 社長「朝から本番同様で試して」）。
-# 日本時間 7:07〜22:37 の毎時 7分・37分に、予定の時間になった投稿を出す（tools/acc1_post.py）。
+# 毎時5分の instagram.yml に起こされて、予定の時間になった投稿を出す（12/26 社長「スポーツが出来ているなら30分ごとは不要」で自分の時計は外した）（tools/acc1_post.py）。
 # 予定表は content/account1/queue.json。結果は data/insights/acc1_posts.csv と ChatWork。
 name: acc1_post
 
 on:
-  schedule:
-    - cron: "7,37 22,23,0-13 * * *"
   workflow_dispatch:
 
 concurrency:

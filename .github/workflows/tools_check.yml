@@ -1,0 +1,25 @@
+# 道具が壊れていないかを確かめる（12/26 社長OK）。push と PR のたびに動く。本物の投稿はしない。
+name: tools_check
+
+on:
+  push:
+    branches: ["claude/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install
+        run: |
+          sudo apt-get install -y ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q Pillow numpy "opencv-python<5"
+          mkdir -p studio/fonts && for w in Black Bold Medium; do cp /usr/share/fonts/opentype/noto/NotoSansCJK-$w.ttc studio/fonts/ || true; done
+      - name: check
+        run: python3 tools/check_all.py

@@ -7,7 +7,8 @@ D = Path(__file__).resolve().parent.parent / "data" / "insights"
 end = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today() - dt.timedelta(days=1)
 def rows(n):
     p = D / n
-    return list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
+    rs = list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
+    return [r for r in rs if "使わない" not in (r.get("note") or "")]  # 12/26：印の付いた数字はくらべない
 def num(v):
     try: return float(v)
     except (TypeError, ValueError): return None

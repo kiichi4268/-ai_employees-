@@ -15,6 +15,8 @@ content/account1/queue.json の投稿を、予定の日時（日本時間）に�
   python3 tools/acc1_post.py --check    # 予定表の確認だけ（送らない）
 """
 import csv, json, os, sys, time, datetime, urllib.request, urllib.parse, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stop_guard  # noqa: E402
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 QUEUE = "content/account1/queue.json"
@@ -209,7 +211,11 @@ def main():
         if len(fails) >= 2 and all(r["ok"] == "no" for r in fails[-2:]):
             print(f"- {p['id']}: {NAMES[plat]} は今日2回続けて失敗したため止めている（手に戻す）")
             continue
-        if now - when(p) > WINDOW:
+        why = stop_guard.reason(p.get("text"), now.date().isoformat())
+        if why:  # 12/26 社長：中止・募集終了の回は出さない
+            row.update(ok="skip", note=why + " のため出していない")
+            notes.append(f"✗ 出さなかった {NAMES[plat]} {row['planned']} {p['id']}（{why}）")
+        elif now - when(p) > WINDOW:
             row.update(ok="skip", note="予定から3時間を過ぎたので出していない")
             notes.append(f"✗ 出さなかった {NAMES[plat]} {row['planned']} {p['id']}（3時間を過ぎた）")
         else:

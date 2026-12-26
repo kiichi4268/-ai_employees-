@@ -9,7 +9,8 @@ import csv, os, sys, datetime as dt
 D = "data/insights"
 def rows(name):
     p = os.path.join(D, name)
-    return list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
+    rs = list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
+    return [r for r in rs if "使わない" not in (r.get("note") or "")]  # 12/26：印の付いた数字はくらべない
 def num(v):
     try: return int(float(v))
     except (TypeError, ValueError): return 0
@@ -20,7 +21,7 @@ def last_two(rs, key="followers", flt=None):
     prev = max([d for d in by if d < day], default=None)
     return (by[prev], by[day], day) if prev and day in by else (None, None, day)
 
-day = sys.argv[1] if len(sys.argv) > 1 else (dt.date.today() - dt.timedelta(days=1)).isoformat()
+day = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1][0].isdigit() else (dt.date.today() - dt.timedelta(days=1)).isoformat()
 out, total = [], 0
 def add(label, pts):
     global total
@@ -48,6 +49,9 @@ for r in seen.values():
     for k, lab in [("likes", "いいね"), ("comments", "コメント"), ("replies", "返信"), ("saved", "保存"), ("shares", "シェア"), ("reposts", "再投稿")]:
         if num(r.get(k)) > 0: add(f"{lab}（{r.get('id','')[-4:]}）", 10)
     if r.get("kind") == "story" and num(r.get("views")) >= 100: add(f"ストーリー閲覧100超（{r.get('id','')[-4:]}）", 20)
+    # 12/26 社長「結果でも」：リール・カルーセル・Threads の投稿も、見られた数で足す
+    elif r.get("kind") != "story" and num(r.get("views")) >= 300: add(f"閲覧300超（{r.get('id','')[-4:]}）", 20)
+    elif r.get("kind") != "story" and num(r.get("views")) >= 100: add(f"閲覧100超（{r.get('id','')[-4:]}）", 10)
 # 失敗0（4つの媒体の自動投稿が全部出た日）
 fails = [r for r in rows("acc1_posts.csv") if r.get("posted_at", "")[:10] == day and r.get("ok") != "yes"]
 if not fails and any(r.get("posted_at", "")[:10] == day for r in rows("acc1_posts.csv")): pass  # 失敗0 は配点に無いので数えない（記録だけ）
@@ -71,8 +75,13 @@ vs("Threads 食事・AI フォロワー", rows("threads_daily.csv"), "followers"
 vs("公式LINE 友だち", rows("line_daily.csv"), "followers")
 print("下がった・同じ数字は、会議で2つ答える：①何が足りなかったか ②何があれば超えられたか（→明日の変更1つ）")
 for o in out: print(" -", o)
-p = os.path.join(D, "exp_daily.csv"); new = not os.path.exists(p)
-with open(p, "a", newline="", encoding="utf-8") as f:
+if "--dry" in sys.argv: sys.exit()  # 見るだけ（書かない）
+# --auto（12/26 社長 D）：5:00 の night.yml が、23:50 の数字がそろった後に前の日を計算し直して別のファイルに残す（同じ日は書き直す）
+p = os.path.join("data", "morning", "exp_auto.csv") if "--auto" in sys.argv else os.path.join(D, "exp_daily.csv")
+os.makedirs(os.path.dirname(p), exist_ok=True)
+old = [r for r in csv.reader(open(p, encoding="utf-8"))][1:] if os.path.exists(p) else []
+if "--auto" in sys.argv: old = [r for r in old if r and r[0] != day]
+with open(p, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    if new: w.writerow(["date", "per_person", "detail"])
-    w.writerow([day, total, " / ".join(out)])
+    w.writerow(["date", "per_person", "detail"])
+    w.writerows(old + [[day, total, " / ".join(out)]])
