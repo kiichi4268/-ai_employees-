@@ -228,6 +228,25 @@ def ledger(p, w):
         y, m, d = e["date"].split("-")
         if re.search(rf"(?<!\d){int(m)}/{int(d)}(?!\d)", body):
             w["15"].append((100, f"中止：{int(m)}/{int(d)} {e['sport']} は「{e['stop']}」なのに告知している（イベント状況）"))
+    # 6.6 日程はシート「イベント状況」と同じか（12/26 社長「スプレッドシートから読むようになっていないの？」）
+    evd = {}
+    for e in _data("event_status.json").get("events", []):
+        evd.setdefault(e["date"], []).append(e)
+    today, seen = __import__("datetime").date.today(), set()
+    for mm in re.finditer(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:\(([月火水木金土日])\))?(?:[^\n]{0,12}?(\d{1,2}:\d{2}))?", body):
+        m, d, wd, tm = int(mm.group(1)), int(mm.group(2)), mm.group(3), mm.group(4)
+        if (m, d, wd, tm) in seen: continue
+        seen.add((m, d, wd, tm))
+        if not (1 <= m <= 12 and 1 <= d <= 31): continue
+        y = today.year + (1 if m < today.month - 2 else 0)
+        try: day = __import__("datetime").date(y, m, d)
+        except ValueError: continue
+        if wd and "月火水木金土日"[day.weekday()] != wd:
+            w["15"].append((30, f"曜日：{m}/{d} は{'月火水木金土日'[day.weekday()]}曜なのに（{wd}）と書いている"))
+        evs = evd.get(day.isoformat(), [])
+        if tm and evs and not any(e.get("start") and tm.zfill(5) == e["start"].zfill(5) for e in evs):
+            if any(e["sport"][:2] in body or e["venue"][:3] in body for e in evs):
+                w["15"].append((30, f"時間：{m}/{d} {tm} はシート「イベント状況」の開始（{'・'.join(e['start'] for e in evs)}）と違う"))
     # 6 残り人数：イベント状況で分かる時は数を書く
     dm = re.match(r"(\d{4}-\d{2}-\d{2})", p.get("id", ""))
     evs = [e for e in _data("event_status.json").get("events", []) if dm and e["date"] == dm.group(1) and e.get("left") is not None]
