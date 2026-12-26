@@ -33,3 +33,4 @@ description: Instagram のリール・カルーセル・開催日フィード・
 - **見本とくらべて採点**：自分の投稿で一番見られた・保存された物（data/insights/media.csv の上位3つ）と、Muse 3 の見本集（Obsidian 00_Inbox「Muse3_伸びている投稿_日付.md」）を見本にして、「目に止まるか・字が読めるか・1秒で何の投稿か分かるか」を比べる。作った画像は必ず自分の目で見る。
 - **出す前に予想**：1本ごとに `python3 tools/predict.py add <id> <媒体> <閲覧> <保存> "<型・時刻>"`。
 - **Threads で2案くらべ**：週に1組、同じ中身で書き出しだけ違う2本を別の日の同じ時刻に出す（queue.json の note に `AB:<組の名前>:A`／`B`）。日曜の週次PDCA で閲覧が多い方の書き出しを残し、Instagram のフックにも使う。悪ければ組み方を直す（社長「やってみよう。悪ければ修正」）。
+- **時間を測る**：手順ごとに `python3 tools/timer.py start 制作 <手順>`（テーマ案・素材・書き出し・チェック・PR）。最後に `python3 tools/timer.py stop`。
