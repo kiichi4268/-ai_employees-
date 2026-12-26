@@ -63,3 +63,4 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 - 返事は次の Merge のあと、comments.yml（8:10・22:10）が出す。
 - `python3 tools/comments.py themes` の上位の質問を、明日の制作のテーマ案3つのうち1つに入れる。
 - **今日やった事の1枚（12/26 社長）**：会議のあと、`tools/report_card.py` で「今日やった事」だけの1枚を作って送る（結果のみ。質問は入れない。社長から直しが来たら合わせる）。
+- **12/26 G・I**：`data/insights/early_views.csv`（1時間後の閲覧・low）と1日の数字をくらべ、後押しが効いたかを1行。`python3 tools/line_attrib.py` の上位の形・媒体を、明日の制作の変更1つの候補にする（目安なので Muse の数字と合わせて見る）。
