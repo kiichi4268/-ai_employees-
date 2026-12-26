@@ -129,6 +129,7 @@
 
 - 新しい環境では最初に `bash studio/setup_studio.sh`。実写の素材はリポジトリに無い（Drive「00_共通素材」か社長の zip）。
 - ストーリー：`studio/make_briefs_*.py` で制作メモ → `python3 studio/brief.py --post メモ.json`。リール：`studio/make_r_simple.py`。出力は `studio/out/`（コミットしない）、完成品だけ `content/instagram/media/`。
+- **GitHub から入れた道具（12/26 社長「全部入れて」・マカシェット用に直した）**：スキル `image-annotations`（画像に枠・矢印・日本語ラベル。GIF の注釈の決まり）・`generate-image`（Gemini で AI 画像。鍵は Secrets、作るのは Actions の gemini_image）・`excalidraw-diagram-generator`・`draw-io-diagram-generator`（社長や Muse があとで手で直す図だけ。見せる時は PNG）。数字・英字用フォント Mona Sans／Hubot Sans（setup_studio.sh が入れる・日本語は無い）。アイコンは `tools/octicon.py`（Octicons・MIT）。どれも顔隠しが先・字は日本語・色はマカシェットの色。
 - 色：TEAL (24,160,178)／YEL (255,236,30)／NAVY (20,42,92)。種目の色は、バド＝緑、バレー＝オレンジ、卓球・野球＝青。
 
 ## 10. まだ決めていない（社長と相談）

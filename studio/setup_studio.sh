@@ -29,6 +29,15 @@ if ! ls fonts/NotoSansCJK-Black.ttc >/dev/null 2>&1; then
   for w in Black Bold Medium; do [ -f fonts/NotoSansJP-$w.ttf ] && cp fonts/NotoSansJP-$w.ttf fonts/NotoSansCJK-$w.ttc; done
   mkdir -p ~/.fonts && cp fonts/Noto*JP-*.ttf ~/.fonts/ 2>/dev/null && fc-cache -f >/dev/null 2>&1
 fi
+# 1b) 数字・英字用の Mona Sans／Hubot Sans（GitHub の書体・SIL OFL。12/26 社長「全部入れて」。日本語は無いので数字・英字だけに使う）
+for fam in "Mona+Sans:MonaSans" "Hubot+Sans:HubotSans"; do
+  q=${fam%%:*}; n=${fam##*:}
+  [ -f "fonts/$n-ExtraBold.ttf" ] && continue
+  urls=$(curl -s -m 30 -A "curl/8" "https://fonts.googleapis.com/css2?family=$q:wght@400;800" | grep -o "https://[^)]*")
+  set -- $urls
+  [ -n "${1:-}" ] && curl -s -m 60 -o "fonts/$n-Regular.ttf" "$1"
+  [ -n "${2:-}" ] && curl -s -m 60 -o "fonts/$n-ExtraBold.ttf" "$2"
+done
 # 2) Python と ffmpeg
 PIPX="pip install -q ${HTTPS_PROXY:+--proxy $HTTPS_PROXY}"  # 11/18：この作業場の pip はプロキシを明示しないと届かない
 python3 -c "import PIL, numpy, cv2" 2>/dev/null || $PIPX -r ../requirements.txt
