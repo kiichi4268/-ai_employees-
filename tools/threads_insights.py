@@ -137,7 +137,9 @@ def self_test():
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         self_test(); sys.exit(0)
-    day = dt.datetime.now(JST).date()
+    now = dt.datetime.now(JST)
+    # 12/26：23:46 の予定が GitHub の遅れで翌朝5時ごろに動く。その時は「今日の0〜5時」だけを数えていたので、昼前なら前の日を数える
+    day = now.date() - dt.timedelta(days=1) if now.hour < 12 else now.date()
     if "--date" in sys.argv:
         day = dt.date.fromisoformat(sys.argv[sys.argv.index("--date") + 1])
     daily, media = run(day)

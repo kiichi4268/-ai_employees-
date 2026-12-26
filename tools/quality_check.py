@@ -222,6 +222,12 @@ def ledger(p, w):
                 if m and d.get("minutes", {}).get(k) and m.group(1) != d["minutes"][k]:
                     w["15"].append((6, f"駅と徒歩：{v} の {k} からの分数が公式（{d['minutes'][k]}分）と違う"))
             break
+    # 6.5 中止・募集終了（12/26 社長：イベント状況の「手動の切り替え」）：その回を告知していたら出さない
+    for e in _data("event_status.json").get("events", []):
+        if not e.get("stop"): continue
+        y, m, d = e["date"].split("-")
+        if re.search(rf"(?<!\d){int(m)}/{int(d)}(?!\d)", body):
+            w["15"].append((100, f"中止：{int(m)}/{int(d)} {e['sport']} は「{e['stop']}」なのに告知している（イベント状況）"))
     # 6 残り人数：イベント状況で分かる時は数を書く
     dm = re.match(r"(\d{4}-\d{2}-\d{2})", p.get("id", ""))
     evs = [e for e in _data("event_status.json").get("events", []) if dm and e["date"] == dm.group(1) and e.get("left") is not None]
