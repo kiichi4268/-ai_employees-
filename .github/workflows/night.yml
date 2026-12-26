@@ -39,6 +39,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "0 18 * * *" ]; then echo "job=patrol" >> "$GITHUB_OUTPUT";
           else echo "job=prep" >> "$GITHUB_OUTPUT"; fi
+      - name: tools for visual_check
+        if: steps.w.outputs.job == 'prep'
+        run: |
+          pip install -q numpy opencv-python-headless pillow || true
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
       - name: night
         env:
           CHATWORK_API_TOKEN: ${{ secrets.CHATWORK_API_TOKEN }}
@@ -49,7 +54,7 @@ jobs:
         run: |
           git config user.name "ig-insights-bot"
           git config user.email "ig-insights-bot@users.noreply.github.com"
-          git add data/morning/ data/predictions.csv 2>/dev/null || true
+          git add data/morning/ data/story_times.json ai_employees/02_planning/idea_generation.md ai_employees/03_content_creation/caption_writer.md ai_employees/03_content_creation/hook_creator.md 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "morning prep: $(TZ=Asia/Tokyo date +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done

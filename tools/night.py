@@ -11,7 +11,8 @@
   ④ ストーリーが3本セット（①②③）でそろっているか
   ⑤ 明日の分の下書きがあるか（無ければ知らせる）
   ⑥ 公式LINE のリンクが開けるか
-下準備では、予想の答え合わせ（predict.py check）も先に済ませる（23:55 の Claude の仕事を減らす）。
+下準備では、予想の答え合わせ・EXP の記録・見た目の機械チェック（C）も先に済ませる。
+日曜はさらに、ストーリーの時刻選び（A）・効いた型を指示文へ（B）・時間がかかった手順（E）。
 朝の Claude（8:00）は data/morning/<日付>.md を読むだけにして、同じ計算をし直さない。
 """
 import datetime, glob, io, json, os, re, subprocess, sys, urllib.request
@@ -117,20 +118,25 @@ def prep(write=True):
     y = (d - datetime.timedelta(days=1)).isoformat()
     parts = [f"# 朝の下準備 {d}（5:00 自動・Claude のトークンを使わずに計算）",
              "", "8:00 の回はこれを読むだけ。計算し直さない。", ""]
-    jobs = [("昨日くらべ・EXP（見るだけ）", ["tools/exp_daily.py", y, "--dry"]),
+    jobs = [("昨日くらべ・EXP（23:50 の数字で計算し直して data/morning/exp_auto.csv に記録・D）", ["tools/exp_daily.py", y, "--auto"]),
             ("LINE につながった投稿の目安", ["tools/line_attrib.py", "7"]),
             ("ストーリー①から②へ進んだ割合", ["tools/story_flow.py", "7"]),
             ("2案くらべ", ["tools/ab.py", "report"]),
             ("予想の答え合わせ（実際の数字を入れる）", ["tools/predict.py", "check"]),
             ("予想の当たり外れ", ["tools/predict.py", "report"]),
-            ("今日の投稿の品質", ["tools/quality_check.py", "--since", d.isoformat()])]
+            ("今日の投稿の品質", ["tools/quality_check.py", "--since", d.isoformat()]),
+            ("今日の画像・動画の見た目（C・注意だけ）", ["tools/visual_check.py", "--since", d.isoformat()])]
     if d.weekday() == 6 or (d + datetime.timedelta(days=1)).day == 1:  # 日曜と月末の日
         jobs += [("7日平均くらべ", ["tools/week_avg.py", y]),
                  ("媒体ごとの1位", ["tools/weekly_best.py", "best"]),
                  ("勝ちパターン表", ["tools/weekly_best.py", "table"])]
+    if d.weekday() == 6:  # 日曜だけ（A・B・E）
+        jobs += [("来週のストーリーの時刻（A・data/story_times.json を書き直す）", ["tools/story_times.py"]),
+                 ("効いた型を指示文へ（B）", ["tools/learn_types.py", y]),
+                 ("時間がかかった手順（E）", ["tools/timer.py", "report"])]
     for title, args in jobs:
         out = run_tool(args)
-        if args[0].endswith("quality_check.py"):
+        if args[0].endswith(("quality_check.py", "visual_check.py")):
             out = "\n".join(out.splitlines()[:25])
         parts += [f"## {title}", "```", out[:3000], "```", ""]
     body = "\n".join(parts)

@@ -76,8 +76,12 @@ vs("公式LINE 友だち", rows("line_daily.csv"), "followers")
 print("下がった・同じ数字は、会議で2つ答える：①何が足りなかったか ②何があれば超えられたか（→明日の変更1つ）")
 for o in out: print(" -", o)
 if "--dry" in sys.argv: sys.exit()  # 見るだけ（書かない）
-p = os.path.join(D, "exp_daily.csv"); new = not os.path.exists(p)
-with open(p, "a", newline="", encoding="utf-8") as f:
+# --auto（12/26 社長 D）：5:00 の night.yml が、23:50 の数字がそろった後に前の日を計算し直して別のファイルに残す（同じ日は書き直す）
+p = os.path.join("data", "morning", "exp_auto.csv") if "--auto" in sys.argv else os.path.join(D, "exp_daily.csv")
+os.makedirs(os.path.dirname(p), exist_ok=True)
+old = [r for r in csv.reader(open(p, encoding="utf-8"))][1:] if os.path.exists(p) else []
+if "--auto" in sys.argv: old = [r for r in old if r and r[0] != day]
+with open(p, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    if new: w.writerow(["date", "per_person", "detail"])
-    w.writerow([day, total, " / ".join(out)])
+    w.writerow(["date", "per_person", "detail"])
+    w.writerows(old + [[day, total, " / ".join(out)]])

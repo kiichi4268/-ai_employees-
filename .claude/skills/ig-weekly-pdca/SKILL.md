@@ -74,3 +74,6 @@ description: Instagram の週次PDCA（リサーチ・コメント数・改善�
 
 ## 12/26 社長「月末締めにして欲しい」：毎月の振り返り
 - 月末の日の 21:00 に1か月分の振り返り（1回目 12/31）。`tools/week_avg.py`・`tools/weekly_best.py best`・`table` を1か月の範囲で読み、媒体ごとの1位・下がった数字・来月の変更3つを出す。日曜と重なったら週次と一緒に1回で。
+
+## 12/26 社長「全部お願いします」：日曜 5:00 に自動で済む物（トークンを使わない）
+- night.yml が日曜 5:00 に、ストーリーの時刻選び（story_times.py）・効いた型を指示文へ（learn_types.py 土曜の日付）・時間がかかった手順（timer.py report）・7日平均・媒体ごとの1位・勝ちパターン表を済ませ、`data/morning/<日曜>.md` に置く。21:00 の回は main のこのファイルを読むだけ（`git show origin/main:data/morning/<日付>.md`）。learn_types は同じ週を2回足さない。
