@@ -144,7 +144,7 @@ def weight(lv): return WANT_A + WANT_B * lv
 # 12/25 社長「チェックは4つしかないけど、作るのはもっといっぱいいる。協力すれば100点は取れる」
 # → want の1つずつに「作る側の担当」を付ける。作る側が作る時に先に埋め、チェックの3人は確かめるだけ。
 MAKER = [("日付と曜日", "06 企画立案"), ("時間（", "06 企画立案"), ("駅と徒歩", "15 事実確認・18 素材収集"),
-         ("残り人数", "24 投稿管理（イベント状況の人数）"), ("1行目", "10 フック"), ("画像の1行目", "10 フック"),
+         ("残り人数", "24 投稿管理（イベント状況の人数）"), ("時刻：", "25 進行管理・27 数値分析（data/story_times.json）"), ("1行目", "10 フック"), ("画像の1行目", "10 フック"),
          ("具体", "11 台本・13 キャプション"), ("1文が長い", "13 キャプション"), ("文末", "13 キャプション"),
          ("逆張り", "31 逆張り発想"), ("8枚", "08 構成設計"), ("曲がない", "33 音楽制作・22 動画編集"),
          ("画像の文（text）", "19 画像生成（作った文を下書きに残す）"), ("改善ID", "25 進行管理"),
@@ -192,11 +192,55 @@ def wants(p):
                 for r_, why_ in miss: w["17"].append((4, f"制作メモの空き：{r_} {why_}"))
             except Exception as e:
                 w["17"].append((6, f"制作メモが読めない（{type(e).__name__}）"))
+    ledger(p, w)
     if not re.search(r"シート|イベント状況|確認|社長", note): w["15"].append((3, "note に事実をどこで確かめたかがない"))
     if not re.search(r"逆張り|31", note): w["16"].append((5, "note に 31 逆張りの別の角度がない"))
     if not re.search(r"改善[:：]?K-|改善", note): w["17"].append((3, "note に改善ID（改善:K-00X）がない"))
     if not re.search(r"見た目|型|フォント|色", note): w["17"].append((3, "note に見た目で直した所がない"))
     return w
+
+
+def _data(name):
+    try: return json.load(open(os.path.join(ROOT, "data", name), encoding="utf-8"))
+    except Exception: return {}
+
+
+def ledger(p, w):
+    """台帳（data/）とくらべる（12/25 社長：会場は公式で・残り人数は分かる時は書く・時刻は固定しない）。"""
+    body = (p.get("caption") or "") + "\n" + (p.get("text") or ""); note = p.get("note") or ""
+    # 14 会場のアクセス：書いた駅が台帳で公式に確かめた物か
+    for v, d in _data("venues.json").items():
+        if v.startswith("_") or not isinstance(d, dict): continue
+        names = [v, v.replace("まもりやま", "まもり山"), v.replace("スポーツ・", "")]
+        if not any(n in body for n in names): continue
+        for k in d.get("keys", []):
+            if k not in body or "徒歩" not in body and "すぐ" not in body: continue
+            if d["status"] != "official":
+                w["15"].append((4, f"駅と徒歩：{v} のアクセスが公式で確かめられていない（{d['status']}・data/venues.json）"))
+            else:
+                m = re.search(re.escape(k) + r"[^\n]{0,14}?徒歩約?(\d+)", body)
+                if m and d.get("minutes", {}).get(k) and m.group(1) != d["minutes"][k]:
+                    w["15"].append((6, f"駅と徒歩：{v} の {k} からの分数が公式（{d['minutes'][k]}分）と違う"))
+            break
+    # 6 残り人数：イベント状況で分かる時は数を書く
+    dm = re.match(r"(\d{4}-\d{2}-\d{2})", p.get("id", ""))
+    evs = [e for e in _data("event_status.json").get("events", []) if dm and e["date"] == dm.group(1) and e.get("left") is not None]
+    for e in evs:
+        if e["sport"][:2] not in body and e["venue"][:3] not in body: continue
+        n = re.search(r"(?:残り|あと)\s*(\d+)", body)
+        if e["left"] <= 0 and re.search(r"参加枠|募集中", body):
+            w["15"].append((10, f"残り人数：{e['date']} {e['sport']} は満員なのに「参加枠あります」"))
+        elif n and int(n.group(1)) != e["left"]:
+            w["15"].append((8, f"残り人数：書いた数 {n.group(1)} がイベント状況（残り {e['left']}）と違う"))
+        elif not n and e["left"] > 0:
+            w["16"].append((3, f"残り人数：{e['sport']} は残り {e['left']} 人と分かるのに書いていない"))
+    # 13 時刻：数字で選んだ時刻（data/story_times.json）以外は理由を1行
+    if p.get("type") == "story":
+        tm = re.search(r"story-(\d{2})(\d{2})", p.get("id", ""))
+        st = _data("story_times.json")
+        ok = set(st.get("base", [])) | {x["time"] for x in st.get("extra", [])}
+        if tm and ok and f"{tm.group(1)}:{tm.group(2)}" not in ok and not re.search(r"時刻[:：]", note):
+            w["17"].append((3, f"時刻：{tm.group(1)}:{tm.group(2)} は数字で選んだ時刻（data/story_times.json）に無いのに note に「時刻：理由」がない"))
 
 
 def lv_of(no):

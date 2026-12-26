@@ -1,0 +1,123 @@
+{
+ "updated": "2026-12-25",
+ "from": "シート「イベント状況」（tools/sync_sheet.py）",
+ "events": [
+  {
+   "date": "2026-12-29",
+   "start": "13:30",
+   "sport": "バドミントン",
+   "venue": "港区スポーツセンター",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2026-12-30",
+   "start": "12:00",
+   "sport": "野球",
+   "venue": "麻布運動場",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-06",
+   "start": "18:00",
+   "sport": "バドミントン",
+   "venue": "代々木の杜",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-09",
+   "start": "12:20",
+   "sport": "卓球",
+   "venue": "大久保プラザ",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-09",
+   "start": "18:00",
+   "sport": "バドミントン",
+   "venue": "雑司が谷体育館",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-10",
+   "start": "16:15",
+   "sport": "バレーボール",
+   "venue": "中野区中部コミュニティプラザ",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-10",
+   "start": "13:00",
+   "sport": "野球",
+   "venue": "西戸山公園野球場",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-15",
+   "start": "13:00",
+   "sport": "バドミントン",
+   "venue": "代々木の杜",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-16",
+   "start": "12:20",
+   "sport": "卓球",
+   "venue": "大久保プラザ",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-20",
+   "start": "18:00",
+   "sport": "バドミントン",
+   "venue": "代々木の杜",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-24",
+   "start": "14:00",
+   "sport": "フットサル",
+   "venue": "新宿中央公園",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-24",
+   "start": "17:00",
+   "sport": "野球",
+   "venue": "西戸山公園野球場",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  },
+  {
+   "date": "2027-01-28",
+   "start": "18:00",
+   "sport": "バドミントン",
+   "venue": "まもり山テラス",
+   "capacity": null,
+   "joined": null,
+   "left": null
+  }
+ ]
+}

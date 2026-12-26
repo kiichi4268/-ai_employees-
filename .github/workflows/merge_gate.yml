@@ -4,7 +4,7 @@ name: Merge の関所（4段）
 on:
   pull_request:
     branches: [main]
-    paths: ["content/**", "tools/quality_check.py", "tools/visual_check.py", "tools/gemini_score.py"]
+    paths: ["content/**", "data/*.json", "tools/quality_check.py", "tools/visual_check.py", "tools/gemini_score.py"]
   workflow_dispatch:
 permissions:
   contents: read
