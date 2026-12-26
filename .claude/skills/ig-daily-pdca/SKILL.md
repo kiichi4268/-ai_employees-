@@ -51,3 +51,8 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 - **Threads 食事・AI は「AI 社員の裏話」を毎日1本以上（12/24 社長「3は出来る」）**：伸びたのは裏話（12/22「AIの社員たちに毎晩会議をさせています」361・12/23「AIに任せていない仕事」325）、カレー会の告知だけの投稿は 0〜2。裏話は会議・33人・失敗と直し・数字の話から1つ（鍵・個人情報は書かない）。カレー会の案内は裏話の最後に1行だけ足す形にする。受付のカード・会場とのコラボは「できない」（社長）ので出さない。
 
 - **台帳を書き直す（12/25 社長・毎回 8:00・23:55）**：①シート「AI社員のレベル」A1:F36 と「イベント状況」A1:L60 を get_values で読み、そのままファイルに置いて `python3 tools/sync_sheet.py levels 値.json`・`python3 tools/sync_sheet.py events 値.json`（data/ai_levels.json・data/event_status.json。チェック係の LV と残り人数はここから）②`python3 tools/story_times.py` で明日の追加ストーリーの時刻を数字で決める（data/story_times.json。8:00・12:00 は基準のまま。違う時刻で作る時は note に「時刻：理由」を1行）③会場のアクセスは data/venues.json の official だけを書く。unconfirmed・mismatch の会場は駅と徒歩を書かず、18 素材収集・15 事実確認が公式を確かめて台帳を直す（直したら checked を今日に）。
+
+## 12/26 社長OK：予想の答え合わせ
+- 23:55 に `python3 tools/predict.py check`（自動の4媒体）。手の媒体（X・note・YouTube・TikTok）は、Muse がタブ「他SNS結果」に入れた数字で `python3 tools/predict.py set <id> <閲覧> <保存> "Muse◯ 他SNS結果"`。Muse の連絡帳の「伸びた・落ちた」の気づきも理由の列に足す。
+- `python3 tools/predict.py report` で2倍以上ずれた型を1つ選び、明日の制作の変更1つに入れる。
+- 「社長の決め待ち」タブを見て、決まった物を「済」にする。8:00 の回で、まだの物を社長へ1行ずつ出す（Muse がもう社長に聞いている物は入れない）。
