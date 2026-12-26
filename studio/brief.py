@@ -30,7 +30,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
-from make_1101 import BLACK, BOLD, TEAL, YEL, NAVY, WHITE, F, W, H, FPS
+try:
+    from make_1101 import BLACK, BOLD, TEAL, YEL, NAVY, WHITE, F, W, H, FPS
+except FileNotFoundError:
+    # 実写の素材（studio/photos）はリポジトリに無い。GitHub の自己テストでは作らないので止めない（12/27）
+    if "--self-test" not in sys.argv: raise
+    from PIL import ImageFont
+    BLACK = WHITE = TEAL = YEL = NAVY = (0, 0, 0); BOLD = None; W, H, FPS = 1080, 1920, 30
+    def F(_font, size): return ImageFont.load_default()
 
 ROLES = {"18": "18 素材収集", "19": "19 画像生成", "20": "20 図解", "21": "21 字幕", "22": "22 動画編集",
          "23": "23 音声調整", "33": "33 音楽制作"}
