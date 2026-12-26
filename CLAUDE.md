@@ -38,6 +38,7 @@
 - **道具の見張り（12/26）**：push・PR のたびに `tools_check.yml` が `tools/check_all.py`（全部の書き間違い＋自己テスト）を動かす。制作の回は `tools/timer.py start <回> <手順>` で時間を測り、日曜に一番遅い手順を1つ速くする。
 - **コメント（12/26 社長「返答もお願いしたい」）**：`comments.yml` が 22:10 に集め、23:55 に Claude Code が返事を `data/comment_replies.json` に書き、Merge のあと 8:10 に出す。多い質問は次の投稿のテーマに（`tools/comments.py themes`）。
 - **伸びた投稿の分解と勝ちパターン表（12/26）**：日曜に `tools/weekly_best.py best`（媒体ごとの1位・全媒体）と `table`（曜日×時間帯×形）。手の媒体の1位は Muse の「他SNS結果」。
+- **社長の直しを学ぶ（12/26）**：直しが来たら `tools/fixes.py add`（前と後）。制作は作る前に `list`、出す前に `check`。同じ直しが3回で quality_check へ。
 - **EXP**：33人は携わった回ごと＋結果（フォロワー・LINE・いいね・保存・閲覧100／300超）で足す（`tools/exp_daily.py`）。LV は 23:55 にシートの EXP で書き直す。
 - **他の媒体の数字**：Muse が日曜 18:30 にタブ「他SNS結果」へ、Claude Code が日曜 21:00 に読む。
 - **数字**：GitHub Actions が毎晩 `data/insights/` に保存する。「使わない」の印が付いた行は判断に使わない。リンクタップは記録もしない。

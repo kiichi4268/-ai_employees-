@@ -34,3 +34,7 @@ description: Instagram のリール・カルーセル・開催日フィード・
 - **出す前に予想**：1本ごとに `python3 tools/predict.py add <id> <媒体> <閲覧> <保存> "<型・時刻>"`。
 - **Threads で2案くらべ**：週に1組、同じ中身で書き出しだけ違う2本を別の日の同じ時刻に出す（queue.json の note に `AB:<組の名前>:A`／`B`）。日曜の週次PDCA で閲覧が多い方の書き出しを残し、Instagram のフックにも使う。悪ければ組み方を直す（社長「やってみよう。悪ければ修正」）。
 - **時間を測る**：手順ごとに `python3 tools/timer.py start 制作 <手順>`（テーマ案・素材・書き出し・チェック・PR）。最後に `python3 tools/timer.py stop`。
+
+## 12/26 社長OK：社長の直しの「前と後」を先に入れる
+- 作る前に `python3 tools/fixes.py list` を読む。出す前に `python3 tools/fixes.py check <下書き>`（quality_check の前）。× が出たら「後」に直す。
+- 社長から「この投稿のここをこう」が来たら、その場で `python3 tools/fixes.py add <媒体> <場所> "<前>" "<後>" "<社長の言葉>"`。同じ直しが3回で quality_check に入れる。

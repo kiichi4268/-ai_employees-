@@ -277,7 +277,15 @@ def main():
     ap.add_argument("--token-only", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--now")
+    ap.add_argument("--account", default="sports", choices=["sports", "ai"])  # ai＝食事・AI（12/26 社長「Instagram 食事・AI は？」）
     args = ap.parse_args()
+    pre = ""
+    if args.account == "ai":  # 食事・AI の鍵に差し替え、acc1_ の付いた別の CSV に書く。ChatWork のまとめは送らない
+        for k in ("INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_USER_ID"):
+            os.environ[k] = os.environ.get(k + "_ACC1", "")
+        if not os.environ["INSTAGRAM_ACCESS_TOKEN"]:
+            print("食事・AI の鍵なし（INSTAGRAM_ACCESS_TOKEN_ACC1）"); return
+        pre = "acc1_"
     if args.self_test:
         return self_test()
     dry = os.environ.get("DRY_RUN", "0") != "0"
@@ -299,13 +307,13 @@ def main():
              "Meta のグラフAPIエクスプローラで instagram_manage_insights にチェックを入れて META_ACCESS_TOKEN を取り直し、"
              "`python3 tools/get_tokens.py instagram` ➔ GitHub Secrets を上書きしてください（フォロワー100人未満の数字・48時間以内の数字は空のことがあります）。[/info]", dry)
     if not dry:
-        upsert(OUT / "account_daily.csv", ACCOUNT_COLS, "date", acc)
-        upsert(OUT / "media.csv", MEDIA_COLS, "id", media)
+        upsert(OUT / f"{pre}account_daily.csv", ACCOUNT_COLS, "date", acc)
+        upsert(OUT / f"{pre}media.csv", MEDIA_COLS, "id", media)
         hours = online_followers()
         if hours:
-            upsert(OUT / "online_followers.csv", ["hour", "followers", "fetched_at"], "hour",
+            upsert(OUT / f"{pre}online_followers.csv", ["hour", "followers", "fetched_at"], "hour",
                    [dict(h, fetched_at=f"{now:%Y-%m-%d %H:%M}") for h in hours])
-    tell(summary_text(now, acc, media), dry)
+    tell(summary_text(now, acc, media), dry or bool(pre))
 
 
 # ---------------------------------------------------------------------------

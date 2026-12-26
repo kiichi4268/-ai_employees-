@@ -46,6 +46,14 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
         run: python3 tools/ig_insights.py --days "${{ github.event_name == 'workflow_dispatch' && inputs.days || '3' }}"
+      - name: read Instagram 食事・AI（12/26 社長「Instagram 食事・AI は？」・鍵が無ければ何もしない）
+        continue-on-error: true
+        env:
+          INSTAGRAM_ACCESS_TOKEN_ACC1: ${{ secrets.INSTAGRAM_ACCESS_TOKEN_ACC1 }}
+          INSTAGRAM_USER_ID_ACC1: ${{ secrets.INSTAGRAM_USER_ID_ACC1 }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+        run: python3 tools/ig_insights.py --account ai --days 3
       - name: read LINE friends（公式LINEの友だち数。鍵が無ければ何もしない）
         continue-on-error: true
         env:

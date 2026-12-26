@@ -34,8 +34,13 @@ def posts(days):
                     "saves": r.get("saved") or "0", "head": (r.get("caption_head") or "")[:40], "url": r["permalink"]})
     for r in latest(os.path.join(INS, "threads_media.csv")):
         if r["posted_at"][:10] < since: continue
-        out.append({"media": "Threads " + ("スポーツ" if r["account"] == "sports" else "食事・AI"), "kind": "文", "at": r["posted_at"],
+        out.append({"media": "Threads " + ("スポーツ" if r["account"] == "sports" else "食事・AI"), "kind": "文",
+                    "at": (r["posted_at"] + " " + r["posted_time"]) if r.get("posted_time") else r["posted_at"],
                     "views": int(float(r["views"] or 0)), "saves": "-", "head": (r.get("text") or "")[:40], "url": r["permalink"]})
+    for r in latest(os.path.join(INS, "acc1_media.csv")):
+        if r["posted_at"][:10] < since: continue
+        out.append({"media": "Instagram 食事・AI", "kind": r["kind"], "at": r["posted_at"], "views": int(float(r["views"] or 0)),
+                    "saves": r.get("saved") or "0", "head": (r.get("caption_head") or "")[:40], "url": r["permalink"]})
     return out
 
 
@@ -45,7 +50,7 @@ def best(days=7):
     for m, ps in sorted(by.items()):
         p = max(ps, key=lambda x: x["views"]); avg = sum(x["views"] for x in ps) / len(ps)
         print(f"■ {m}（{len(ps)}本・平均{avg:.0f}）\n  1位：閲覧{p['views']}・保存{p['saves']}・{p['kind']}・{p['at']}（{WD[dt.date.fromisoformat(p['at'][:10]).weekday()]}）\n  冒頭：{p['head']}\n  {p['url']}")
-    print("■ Instagram 食事・AI／X／note／YouTube／TikTok：数字は Muse の「他SNS結果」と連絡帳の「気づき」から1位を足す（ここには無い）")
+    print("■ X／note／YouTube／TikTok：数字は Muse の「他SNS結果」と連絡帳の「気づき」から1位を足す（ここには無い）")
 
 
 def table(days=28):
