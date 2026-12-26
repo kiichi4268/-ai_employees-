@@ -7,6 +7,7 @@ J（ストーリー③）は閲覧に加えて、その日に増えた LINE の�
 A・B の差が 20% 未満なら「差なし」（もう1組やる）。勝った方の言い方を次の制作の決まりに入れ、負けた方は使わない。
 """
 import csv, os, sys, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,13 +65,17 @@ def report():
     for r in csv.DictReader(open(CSV, encoding="utf-8")): g[r["group"]][r["variant"]] = r
     for name, v in g.items():
         if set(v) != {"A", "B"}: print(f"■ {name}：片方だけ（{'・'.join(v)}）"); continue
-        a, b = (views(v[x]["media"], v[x]["at"]) for x in "AB")
+        if name.startswith("M"):  # ストーリー①の見出し：②まで進んだ割合でくらべる
+            import story_flow
+            a, b = ((lambda st: story_flow.ratio(st) if st else None)(story_flow.find(v[x]["at"], "acc1_media.csv" if "食事" in v[x]["media"] else "media.csv")) for x in "AB")
+        else:
+            a, b = (views(v[x]["media"], v[x]["at"]) for x in "AB")
         line = ""
         if name.startswith("J"):
             la, lb = (line_new(v[x]["at"][:10]) for x in "AB")
             line = f"／LINE 友だち A {la if la is not None else '不明'}・B {lb if lb is not None else '不明'}"
         if a is None or b is None: res = "数字がまだ"
-        elif max(a, b) == 0 or abs(a - b) / max(a, b) < 0.2: res = "差なし（もう1組）"
+        elif max(a, b) == 0 or (abs(a - b) < 0.08 if name.startswith("M") else abs(a - b) / max(a, b) < 0.2): res = "差なし（もう1組）"
         else: res = "A の勝ち" if a > b else "B の勝ち"
         print(f"■ {name}：{res}　A {a}「{v['A']['what']}」／B {b}「{v['B']['what']}」{line}")
 

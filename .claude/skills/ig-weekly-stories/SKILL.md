@@ -24,3 +24,7 @@ description: Instagram の翌週（月〜日）のストーリー下書きを作
 - **制作メモ（12/25 社長「作る係が名前だけ」）**：ストーリーは `content/briefs/日付/` に1本1枚の制作メモを書き、`python3 studio/brief.py --post メモ.json` で作る。メモは 18 素材→19 デザイン（mg_styles の型・uiux の見直し1つ）→20 図解→21 字幕（秒・強調・出し方）→22 動き→23 効果音・間→33 曲 の順に、それぞれのカード（CARDS.md）を見て書く。空き欄があると作れず、quality_check の 17 も減点する。見本は content/briefs/2026-12-25/。
 
 - **台帳（12/25）**：作る前に data/event_status.json（残り人数が分かる開催は数を書く）・data/venues.json（official の会場だけ駅と徒歩を書く）を見る。どちらも quality_check が照らし合わせる。
+
+## 12/26 社長 M：ストーリー①の最初の1秒
+- ①の見出しは毎回2種類作り、週の中で A と B を分けて出す（同じ時刻帯の日どうし）。`python3 tools/ab.py add M-<週>-<番号> A|B "Instagram スポーツ" "<①の日時>" "<①の見出し>"`。
+- くらべるのは「②まで進んだ割合」（`tools/story_flow.py`・今は平均 0.91）。差が 0.08 未満なら差なし。勝った見出しの形を次の週に使う。
