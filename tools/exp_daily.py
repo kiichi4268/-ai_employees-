@@ -21,7 +21,7 @@ def last_two(rs, key="followers", flt=None):
     prev = max([d for d in by if d < day], default=None)
     return (by[prev], by[day], day) if prev and day in by else (None, None, day)
 
-day = sys.argv[1] if len(sys.argv) > 1 else (dt.date.today() - dt.timedelta(days=1)).isoformat()
+day = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1][0].isdigit() else (dt.date.today() - dt.timedelta(days=1)).isoformat()
 out, total = [], 0
 def add(label, pts):
     global total
@@ -49,6 +49,9 @@ for r in seen.values():
     for k, lab in [("likes", "いいね"), ("comments", "コメント"), ("replies", "返信"), ("saved", "保存"), ("shares", "シェア"), ("reposts", "再投稿")]:
         if num(r.get(k)) > 0: add(f"{lab}（{r.get('id','')[-4:]}）", 10)
     if r.get("kind") == "story" and num(r.get("views")) >= 100: add(f"ストーリー閲覧100超（{r.get('id','')[-4:]}）", 20)
+    # 12/26 社長「結果でも」：リール・カルーセル・Threads の投稿も、見られた数で足す
+    elif r.get("kind") != "story" and num(r.get("views")) >= 300: add(f"閲覧300超（{r.get('id','')[-4:]}）", 20)
+    elif r.get("kind") != "story" and num(r.get("views")) >= 100: add(f"閲覧100超（{r.get('id','')[-4:]}）", 10)
 # 失敗0（4つの媒体の自動投稿が全部出た日）
 fails = [r for r in rows("acc1_posts.csv") if r.get("posted_at", "")[:10] == day and r.get("ok") != "yes"]
 if not fails and any(r.get("posted_at", "")[:10] == day for r in rows("acc1_posts.csv")): pass  # 失敗0 は配点に無いので数えない（記録だけ）
@@ -72,6 +75,7 @@ vs("Threads 食事・AI フォロワー", rows("threads_daily.csv"), "followers"
 vs("公式LINE 友だち", rows("line_daily.csv"), "followers")
 print("下がった・同じ数字は、会議で2つ答える：①何が足りなかったか ②何があれば超えられたか（→明日の変更1つ）")
 for o in out: print(" -", o)
+if "--dry" in sys.argv: sys.exit()  # 見るだけ（書かない）
 p = os.path.join(D, "exp_daily.csv"); new = not os.path.exists(p)
 with open(p, "a", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
