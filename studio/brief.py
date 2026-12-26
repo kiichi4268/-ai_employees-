@@ -23,6 +23,7 @@
  "33": {"track": "曲の名前（assets/music）か bgm:mood", "start": 0, "why": "なぜこの曲か"}
 }
 """
+import functools
 import json, math, os, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -140,13 +141,14 @@ def diagram(c, s20, t, y0):
         d.rounded_rectangle((180, y, W - 90, y + 70), 20, fill=(255, 255, 255, 230)); d.text((206, y + 8), it, font=f, fill=NAVY)
 
 
-def _qr():
+@functools.lru_cache(maxsize=8)
+def _qr(scale=1.0, note="スクショ→QRリーダーで読み込み"):  # J（12/26）：③の QR の大きさと言葉を試す（"qr_size": 1.0〜1.4・"qr_note"）
     q = Image.open(os.path.join(D, "assets", "line_qr.png")).convert("RGBA").resize((300, 300))
     card = Image.new("RGBA", (420, 470), (255, 255, 255, 240)); card.alpha_composite(q, (60, 30))
     d = ImageDraw.Draw(card); f = F(BLACK, 40); s = "LINE ID @827lnqaq"
     d.text(((420 - d.textlength(s, font=f)) / 2, 350), s, font=f, fill=NAVY)
-    f2 = F(BOLD, 26); s2 = "スクショ→QRリーダーで読み込み"; d.text(((420 - d.textlength(s2, font=f2)) / 2, 412), s2, font=f2, fill=NAVY)
-    return card
+    f2 = F(BOLD, 26 if len(note) <= 16 else 22); d.text(((420 - d.textlength(note, font=f2)) / 2, 412), note, font=f2, fill=NAVY)
+    return card if scale == 1.0 else card.resize((int(420 * scale), int(470 * scale)), Image.LANCZOS)
 QR = _qr()
 
 
@@ -169,7 +171,8 @@ def render(b, out):
             y += int(size * 1.32)
         diagram(c, b["20"], t, y + 30)
         if b["19"].get("qr") and t >= b["19"].get("qr_t", 0):  # ③：公式LINE の QR と ID（CLAUDE.md 3章）
-            c.alpha_composite(QR, ((W - QR.width) // 2, H - QR.height - 380))
+            qr = QR if not (b["19"].get("qr_size") or b["19"].get("qr_note")) else _qr(min(1.4, float(b["19"].get("qr_size", 1.0))), b["19"].get("qr_note") or "スクショ→QRリーダーで読み込み")
+            c.alpha_composite(qr, ((W - qr.width) // 2, max(240, H - qr.height - 380)))
         ImageDraw.Draw(c).text((W - 330, H - 150), "@macachette_sports", font=F(BOLD, 30), fill=(255, 255, 255, 200))
         p.stdin.write(c.convert("RGB").tobytes())
     p.stdin.close(); p.wait()
