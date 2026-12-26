@@ -67,3 +67,6 @@ description: Instagram の日次PDCA（その日の数字をシートに入れ�
 
 ## 12/26 社長「C」：夜中の下準備を使う
 - 8:00 の回は、まず `git fetch origin main` のあと `git show origin/main:data/morning/<今日>.md`（5:00 に night.yml が main に作る）を読む。EXP の自動の記録は `data/morning/exp_auto.csv`（23:50 の数字で前の日を計算し直した物。シートに足す数はこちらを正にする）。そこにある計算（昨日くらべ・LINE の結び付け・①→②・2案くらべ・予想）はし直さない。無い日だけ自分で動かす。3:00 の見回りの ChatWork が来ていたら、その投稿を先に直す。
+
+## 12/26 社長：手の媒体のやり忘れ
+- 8:00 にタブ「やった確認」の前の日の行を読み、✗ と空欄だけを拾う。直し方を G 列に1行（Muse が直す）。23:00 の manual_check の ChatWork が来ていたら同じ所を見る。YouTube のチャンネル ID は分かったら data/manual_sources.json に入れる（推測で入れない）。
