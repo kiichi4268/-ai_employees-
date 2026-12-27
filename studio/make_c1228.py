@@ -107,6 +107,6 @@ cap = ("週末の2回、どんな日だった？🏐🏓\n12/26(土) バレー�
        "#社会人スポーツ #社会人サークル #1人参加 #初心者歓迎 #バレーボール #卓球 #東京スポーツ #マカシェットスポーツ")
 json.dump({"id": f"{DAY}-carousel-01", "type": "carousel", "scheduled_at": f"{DAY}T18:00:00+09:00", "caption": cap,
            "media": [f"{DAY}_carousel_{n:02d}.jpg" for n in range(1, 9)], "collaborators": ["kkbirthday0129"],
-           "note": "月曜レポート（12/26 バレー・12/27 卓球）studio/make_c1228.py。写真は未着・過去の処理済み背景だけ（人の顔は分からない）。見ていない事（人数・盛り上がり）は書かない。31 逆張り：感想でなく流れと次の回だけ（採用）。駅は venues.json の official だけ。1/28 は中止で外した。改善:K-本文URL（12/27 社長）"},
+           "note": "月曜レポート（12/26 バレー・12/27 卓球）studio/make_c1228.py。写真は未着・過去の処理済み背景だけ（人の顔は分からない）。見ていない事（人数・盛り上がり）は書かない。31 逆張り：感想でなく流れと次の回だけ（採用）。駅は venues.json の official だけ。月末の中止の回は外した。改善:K-本文URL（12/27 社長）"},
           open(os.path.join(D, "..", "content", "instagram", "posts", f"{DAY}-carousel-01.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("ok", OUT)
