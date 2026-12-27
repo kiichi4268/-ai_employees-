@@ -132,7 +132,7 @@ def ai_screen(q, title, items, ans, line, n):  # ② 画面の写し（イメー
         win.alpha_composite(fitw(text_img(b, ImageFont.truetype(BOLD, 40), (90, 100, 120)), 680), (198, y + 142))
         y += 270
     place(c, shadowed(win), W / 2, 280)
-    place(c, text_img("※画像はイメージです", ImageFont.truetype(BOLD, 30), (200, 210, 230)), W / 2, 1310)
+    # 「※画像はイメージです」は画像に入れない（キャプションだけ・12/27 社長）
     foot(c, line); return c.convert("RGB")
 
 

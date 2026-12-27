@@ -3,7 +3,7 @@
 鍵は GitHub Secrets の GEMINI_API_KEY だけ（チャット・リポジトリ・シェルの設定には書かない）。
 この作業場に鍵が無い時は、GitHub Actions の gemini_image.yml（手で動かす）で作り、成果物（artifact）を受け取る。
   python3 tools/gen_image.py "プロンプト" studio/out/ai_xxx.png [--size 1080x1350]
-決まり：人を描く時は顔をはっきり描かない（後ろ姿・手元・道具・遠景）。投稿に使う時は画像に「※画像はイメージです」を入れる。
+決まり：人を描く時は顔をはっきり描かない（後ろ姿・手元・道具・遠景）。「※画像はイメージです」は画像に入れず、キャプションだけに書く（12/27 社長）。
 """
 import base64, json, os, sys, urllib.request
 
