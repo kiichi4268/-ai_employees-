@@ -32,16 +32,16 @@ def ask(key, img, acc, kind):
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
                                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    d = json.load(urllib.request.urlopen(req, timeout=90))
+    d = json.load(urllib.request.urlopen(req, timeout=40))
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
 
-def pick_model(key):
+def pick_model(key, skip=""):
     """MODEL が無くなった時（404）に、今使える flash の型を1つ選ぶ（12/27：鍵は入ったのに全部 HTTPError だった）。"""
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key})
     ms = json.load(urllib.request.urlopen(req, timeout=30)).get("models", [])
     ok = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
-    return choose(ok)
+    return choose([n for n in ok if n != skip])
 
 
 def choose(names):
@@ -68,7 +68,7 @@ def main():
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         print("GEMINI_API_KEY がないので採点しない（社長が GitHub Secrets に入れたら動く・鍵が無い間は止めない）"); return
-    seen, rows = set(), []
+    seen, rows, fails = set(), [], 0
     for acc, pid, kind, path in items(a.since):
         if pid in seen or not os.path.exists(path): continue  # 1投稿1枚目だけ
         seen.add(pid)
@@ -77,9 +77,9 @@ def main():
             try:
                 r = ask(key, frame(path), acc, kind)
             except urllib.error.HTTPError as e:
-                if e.code != 404: raise
+                if e.code not in (404, 503): raise  # 503＝混んでいる（12/27 夜の Merge の関所で多発）→ 別の flash へ
                 global MODEL
-                m = pick_model(key)
+                m = pick_model(key, MODEL)
                 if not m or m == MODEL: raise
                 print(f"型 {MODEL} が使えないので {m} で採点する（GEMINI_MODEL で変えられる）"); MODEL = m
                 r = ask(key, frame(path), acc, kind)
@@ -87,7 +87,11 @@ def main():
             rows.append([dt.datetime.now().strftime("%Y-%m-%d %H:%M"), acc, pid, kind, avg, r.get("glance"), r.get("readable"), r.get("human"), r.get("face_hidden"), r.get("want"), " / ".join(r.get("fixes", []))])
             print(f"{'注意 ' if avg < 7 or int(r.get('face_hidden', 10)) < 8 else ''}{acc} {pid} {avg}点  {' / '.join(r.get('fixes', [])[:1])}")
         except Exception as e:
-            print(f"{acc} {pid}: 採点できない（{why(e)}）")
+            print(f"{acc} {pid}: 採点できない（{why(e)}）"); fails += 1
+            if fails >= 3 and not rows:
+                print("3回続けて採点できないので、今回はここで止める（混雑か回数の枠。止めずに Merge の関所は通す）"); break
+            continue
+        fails = 0
         time.sleep(7)  # 無料枠の1分あたりの回数を超えない
     low = [r for r in rows if r[4] < 7 or int(r[8] or 10) < 8]
     if not rows: return
