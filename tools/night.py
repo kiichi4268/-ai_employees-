@@ -39,6 +39,19 @@ def posts_of(day):
     return out
 
 
+def missing_slots(ps, times_file=os.path.join(ROOT, "data", "story_times.json")):
+    """12/27 会議①：12/26 は Merge 漏れで 15:00・19:00・23:00 のストーリーが main に無かった。
+    今日のストーリーの時刻が story_times.json の予定より少なければ知らせる"""
+    try:
+        t = json.load(open(times_file, encoding="utf-8"))
+        want = set(t.get("base", [])) | {x["time"] for x in t.get("extra", [])}
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    have = {p.get("scheduled_at", "")[11:16] for p in ps if "story" in (p.get("type") or p.get("kind") or json.dumps(p.get("media", "")))}
+    lack = sorted(want - have)
+    return [f"今日のストーリー {'・'.join(lack)} の下書きが main に無い（Merge 漏れ？8:00 の回で Merge する）"] if lack else []
+
+
 def text_of(p):
     return " ".join([p.get("caption") or "", p.get("note") or "", json.dumps(p.get("say", ""), ensure_ascii=False)])
 
@@ -161,6 +174,11 @@ def self_test():
     assert any("中止" in x for x in pr), pr
     ok = [{"id": f"x-story-0800-{i}", "media": ["a.mp4"], "caption": ""} for i in (1, 2, 3)]
     assert check_posts(ok, [], tmp) == []
+    tf = os.path.join(tmp, "times.json")
+    json.dump({"base": ["08:00", "12:00"], "extra": [{"time": "15:00"}]}, open(tf, "w"))
+    st = lambda t: {"scheduled_at": f"2026-12-26T{t}:00+09:00", "media": ["2026-12-26-story-x.mp4"]}
+    assert missing_slots([st("08:00"), st("12:00")], tf) and "15:00" in missing_slots([st("08:00"), st("12:00")], tf)[0]
+    assert missing_slots([st("08:00"), st("12:00"), st("15:00")], tf) == []
 
     class R:
         def __init__(s, st): s.status = st

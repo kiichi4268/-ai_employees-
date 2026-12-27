@@ -86,6 +86,11 @@ def run(env=os.environ, now=None, opener=None, send=None):
                f"ストーリーでシェアして後押ししてください（手で1分・「新しい投稿」のスタンプ）。\n{r['url']}[/info]")
         (send or tell)(msg)
     print(f"見た投稿 {new} 件・低め {len(lows)} 件")
+    if now.hour == 9:  # 12/27 会議①：8:00 の Merge が漏れて追加のストーリーが出ない日を、9:35 に1回だけ見つける
+        import night
+        for x in night.missing_slots(night.posts_of(now.date().isoformat())):
+            (send or tell)("[info][title]【Merge 漏れ？】今日のストーリー[/title]" + x + "[/info]")
+            print(x)
     return lows
 
 
