@@ -27,7 +27,7 @@ VENUES = {
 NG = {  # 言葉 → 理由（CLAUDE.md の NG・表記ルール）
     "一律": "参加費に「一律」とは書かない", "ガチ": "ガチ感の表現", "上級者向け": "初心者お断りに見える",
     "経験者限定": "初心者お断りに見える", "出会い": "出会いを連想させる", "ナンパ": "ナンパを連想させる",
-    "合コン": "出会いを連想させる",
+    "合コン": "出会いを連想させる", "PayPay": "「当日、現金またはPayPay」は書かない（参加費1,500円だけ）",
     "初心者8割": "表記は「初心者7割・経験者3割くらい」", "初心者6割": "表記は「初心者7割・経験者3割くらい」",
     "いかがでしたか": "AIっぽい言い回し", "ぜひぜひ": "AIっぽい言い回し", "〜しませんか？✨": "AIっぽい言い回し",
 }
@@ -71,7 +71,8 @@ def check_post(p, media_dir=MEDIA, lv=1):
     cap = p.get("caption", "") or ""
     t = p.get("type")
     # 絶対ルール（重大）
-    if re.search(r"https?://|lin\.ee|fanme\.link", cap): minus(30, "ng", "本文にURL（プロフィールのリンクへ誘導する）", True)
+    # 本文の URL は Instagram の公式LINE（lin.ee/T93OXDF）だけ書いてよい（12/27 社長「出来るならして欲しい」）
+    if re.search(r"https?://|lin\.ee|fanme\.link", re.sub(r"https://lin\.ee/T93OXDF", "", cap)): minus(30, "ng", "本文の URL は公式LINE（https://lin.ee/T93OXDF）だけ", True)
     for w, why in NG.items():
         if w in cap and not (w == "残り" and "残りわずか" not in cap and re.search(r"残り\s*\d", cap) is None):
             minus(20, "ng", f"「{w}」：{why}", True)

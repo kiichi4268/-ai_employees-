@@ -80,8 +80,11 @@ def validate(posts):
             errors.append(f"{where}: caption が {len(caption)}/{CAPTION_LIMIT} 字")
         if len(re.findall(r"#\S+", caption)) > HASHTAG_LIMIT:
             errors.append(f"{where}: ハッシュタグが{HASHTAG_LIMIT}個を超えている")
-        if re.search(r"https?://", caption):
-            errors.append(f"{where}: Instagram の本文のURLは押せないので「プロフィールのリンクから」と書く")
+        # 12/27 社長「出来るならして欲しい」：公式LINE の URL（https://lin.ee/T93OXDF）だけは本文に書いてよい。押せないので「プロフィールのリンクから」も残す
+        if re.search(r"https?://", re.sub(r"https://lin\.ee/T93OXDF", "", caption)):
+            errors.append(f"{where}: Instagram の本文の URL は公式LINE（https://lin.ee/T93OXDF）だけ")
+        elif "https://lin.ee/T93OXDF" in caption and "プロフィールのリンク" not in caption:
+            errors.append(f"{where}: 本文の URL は押せないので「プロフィールのリンクから」も書く")
         media = p.get("media") or []
         counts = {"feed": (1, 1), "carousel": (2, 10), "reel": (1, 1), "story": (1, 1)}[p["type"]]
         if not counts[0] <= len(media) <= counts[1]:

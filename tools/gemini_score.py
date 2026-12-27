@@ -5,7 +5,7 @@
 - 最初の2週間は「注意」だけ（止めない）。7点未満の投稿は 23:55 の会議で 30 監督・31 逆張りが見る。
 - 鍵は GitHub Secrets の GEMINI_API_KEY（社長が入れる）。無ければ何もしないで終わる。
 使い方: python3 tools/gemini_score.py --since 2026-12-25 [--max 20]"""
-import argparse, base64, csv, json, os, subprocess, sys, tempfile, time, urllib.request, datetime as dt
+import argparse, base64, csv, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request, datetime as dt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -35,6 +35,29 @@ def ask(key, img, acc, kind):
     d = json.load(urllib.request.urlopen(req, timeout=90))
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
+
+def pick_model(key):
+    """MODEL が無くなった時（404）に、今使える flash の型を1つ選ぶ（12/27：鍵は入ったのに全部 HTTPError だった）。"""
+    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key})
+    ms = json.load(urllib.request.urlopen(req, timeout=30)).get("models", [])
+    ok = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
+    return choose(ok)
+
+
+def choose(names):
+    fl = [n for n in names if "flash" in n and not any(w in n for w in ("image", "tts", "live", "lite", "exp", "preview", "thinking", "audio"))]
+    fl = fl or [n for n in names if "flash" in n and "image" not in n and "tts" not in n]
+    return sorted(fl, key=lambda n: [int(x) if x.isdigit() else 0 for x in n.replace("-", ".").split(".")], reverse=True)[0] if fl else None
+
+
+def why(e):
+    """HTTPError の番号と中身の始めだけ（鍵は出さない）。"""
+    if isinstance(e, urllib.error.HTTPError):
+        try: body = json.load(e).get("error", {}).get("message", "")[:120]
+        except Exception: body = ""
+        return f"HTTP {e.code} {body}"
+    return type(e).__name__
+
 GATE_FROM = "2027-01-01"  # 案B（12/25 社長）：12/31 までは注意だけ。1/1 から止める（quality_check.py と同じ日）
 
 
@@ -51,12 +74,20 @@ def main():
         seen.add(pid)
         if len(rows) >= a.max: break
         try:
-            r = ask(key, frame(path), acc, kind)
+            try:
+                r = ask(key, frame(path), acc, kind)
+            except urllib.error.HTTPError as e:
+                if e.code != 404: raise
+                global MODEL
+                m = pick_model(key)
+                if not m or m == MODEL: raise
+                print(f"型 {MODEL} が使えないので {m} で採点する（GEMINI_MODEL で変えられる）"); MODEL = m
+                r = ask(key, frame(path), acc, kind)
             avg = round(sum(int(r.get(k, 0)) for k in ("glance", "readable", "human", "face_hidden", "want")) / 5, 1)
             rows.append([dt.datetime.now().strftime("%Y-%m-%d %H:%M"), acc, pid, kind, avg, r.get("glance"), r.get("readable"), r.get("human"), r.get("face_hidden"), r.get("want"), " / ".join(r.get("fixes", []))])
             print(f"{'注意 ' if avg < 7 or int(r.get('face_hidden', 10)) < 8 else ''}{acc} {pid} {avg}点  {' / '.join(r.get('fixes', [])[:1])}")
         except Exception as e:
-            print(f"{acc} {pid}: 採点できない（{type(e).__name__}）")
+            print(f"{acc} {pid}: 採点できない（{why(e)}）")
         time.sleep(7)  # 無料枠の1分あたりの回数を超えない
     low = [r for r in rows if r[4] < 7 or int(r[8] or 10) < 8]
     if not rows: return
