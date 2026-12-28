@@ -32,3 +32,5 @@
 - 集計：日曜21:00 に LINE の「友だち追加経路」で流入元ごとの人数を見て、Obsidian [[公式LINE_友だち追加の経路]] に週1行。
 
 - **Googleビジネスプロフィール（11/23 加藤さん）**：https://lin.ee/zsCNJpn（スポーツの予約だけ。HP の予約案内ページに貼る）
+- **HP（barmacachette.org）の公式LINE ボタン3か所**：https://lin.ee/W9qQWF6（12/28 社長がチャットで出した・Muse 1 が貼った）。管理画面の経路名は未確認（不明）。
+- **note の記事の最後**：https://lin.ee/W8KfV3Q（12/28 同上）。経路名は未確認（不明）。
