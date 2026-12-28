@@ -19,7 +19,8 @@
 | 9 | ホームページ | labola | event | https://lin.ee/SpObwFp | LaBOLA の告知文 | Muse |
 | 10 | ホームページ | eventbox | event | https://lin.ee/Q3b8JQHT | イベントボックスの告知文（8文字・管理画面で確認済み） | Muse |
 | 11 | ホームページ | emoshicom | event | https://lin.ee/SAdwhUl | e-moshicom の告知文 | Muse |
-| 12 | SNS | tiktok | profile | https://lin.ee/vtTVjTI | TikTok のプロフィール | Muse（準備ができたら） |
+| 12 | SNS | tiktok | profile | https://lin.ee/vtTVjTI | TikTok（スポーツ @macachette_sports）の自己紹介文（ウェブサイト欄はフォロワー1,000人から・12/28 社長） | Muse 2 |
+| 12b | SNS | tiktok（食事・AI） | profile | https://lin.ee/UygRk3H | TikTok（食事・AI @macachette）の自己紹介文（ウェブサイト欄はフォロワー1,000人から・12/28 社長） | Muse 1 |
 | 13 | SNS | x | post | https://lin.ee/9BUPeRU | X の投稿・プロフィール | Muse（準備ができたら） |
 | 14 | SNS | threads | post | https://lin.ee/Tr6SQyw | Threads の投稿 | Muse（準備ができたら） |
 | 15 | SNS | pinterest | pin | https://lin.ee/VLwF9CC | Pinterest のピンのリンク先 | Muse（準備ができたら） |
@@ -31,3 +32,5 @@
 - 集計：日曜21:00 に LINE の「友だち追加経路」で流入元ごとの人数を見て、Obsidian [[公式LINE_友だち追加の経路]] に週1行。
 
 - **Googleビジネスプロフィール（11/23 加藤さん）**：https://lin.ee/zsCNJpn（スポーツの予約だけ。HP の予約案内ページに貼る）
+- **HP（barmacachette.org）の公式LINE ボタン3か所**：https://lin.ee/W9qQWF6（12/28 社長がチャットで出した・Muse 1 が貼った）。管理画面の経路名は未確認（不明）。
+- **note の記事の最後**：https://lin.ee/W8KfV3Q（12/28 同上）。経路名は未確認（不明）。

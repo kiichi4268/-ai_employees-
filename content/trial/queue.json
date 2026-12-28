@@ -19,7 +19,7 @@
   "to": "facebook",
   "token": "FACEBOOK_PAGE_TOKEN_ACC1",
   "page": "FACEBOOK_PAGE_ID_ACC1",
-  "text": "このページでは、ごはんの会のお知らせと、AIを使って運営を軽くしている話を出していきます。\n\nお知らせは公式LINEでも受け取れます👉 https://lin.ee/QuIhlkl"
+  "text": "このページでは、ごはんの会のお知らせと、AIを使って運営を軽くしている話を出していきます。\n\nお知らせは公式LINEでも受け取れます👉 https://lin.ee/ZB1JMAN"
  },
  {
   "id": "1218-th-ai",
@@ -27,5 +27,29 @@
   "to": "threads",
   "token": "THREADS_ACCESS_TOKEN_ACC1",
   "text": "試し2日目。\n\n昨日の1本は、予定の時間に1回で出ました。\nもう1つのアカウントは、鍵の権限が足りず止まりました。\n\n失敗した理由が1行で残るので、直す所がすぐ分かります。\n人が毎回画面を開いて確かめるより、ここが一番ラクになった所です。"
+ },
+ {
+  "id": "1228-fb-sports-1",
+  "date": "2026-12-28",
+  "to": "facebook",
+  "token": "FACEBOOK_PAGE_TOKEN",
+  "page": "FACEBOOK_PAGE_ID",
+  "text": "このページでは、新宿のまわりで開いている社会人のスポーツイベントのお知らせを出していきます。\n\nバドミントン・卓球・バレー・野球・フットサル。\n初心者7割・経験者3割くらいで、ほとんどが1人参加です。\n\nお知らせは公式LINEでも受け取れます👉 https://lin.ee/ZB1JMAN"
+ },
+ {
+  "id": "1229-fb-ai-2",
+  "date": "2026-12-29",
+  "to": "facebook",
+  "token": "FACEBOOK_PAGE_TOKEN_ACC1",
+  "page": "FACEBOOK_PAGE_ID_ACC1",
+  "text": "新大久保の BAR Macachette で、カレー会を開いています。\n\n水曜・日曜はお昼 12:30-14:00、木曜は夜 20:00-22:00。\n1人で来る人がほとんどです。\n\n日程は公式LINEで👉 https://lin.ee/ZB1JMAN"
+ },
+ {
+  "id": "1230-fb-sports-2",
+  "date": "2026-12-30",
+  "to": "facebook",
+  "token": "FACEBOOK_PAGE_TOKEN",
+  "page": "FACEBOOK_PAGE_ID",
+  "text": "1月は10回ひらきます。\n\n1/6(水) バドミントン 代々木の杜\n1/9(土) 卓球 大久保プラザ／バドミントン 雑司が谷体育館\n1/10(日) 野球 西戸山公園野球場／バレー 中野区中部スポーツ・コミュニティプラザ\nほか 1/15・1/16・1/20・1/24\n\n参加費1,500円。受付で名前を伝えて、支払うだけです。\n申し込みは公式LINEから👉 https://lin.ee/ZB1JMAN"
  }
 ]
