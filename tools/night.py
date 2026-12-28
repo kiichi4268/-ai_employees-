@@ -95,6 +95,18 @@ def link_ok(url, opener=urllib.request.urlopen):
         return False
 
 
+def acc1_gap(d, qp=os.path.join(ROOT, "content", "account1", "queue.json")):
+    """食事・AI（アカウント1）の予定表が、今日から2日先まで空なら知らせる（12/28：12/27〜28 が空だった）"""
+    try:
+        q = json.load(open(qp, encoding="utf-8"))
+    except Exception:
+        return "食事・AI の予定表（content/account1/queue.json）が読めない"
+    days = {p.get("date") for p in q}
+    empty = [(d + datetime.timedelta(days=i)).isoformat() for i in range(3)
+             if (d + datetime.timedelta(days=i)).isoformat() not in days]
+    return f"食事・AI（アカウント1）の予定が無い日：{'・'.join(empty)}（夜の制作で作る）" if empty else ""
+
+
 def patrol(send=None, opener=urllib.request.urlopen):
     import early_check
     send = send or early_check.tell
@@ -108,6 +120,9 @@ def patrol(send=None, opener=urllib.request.urlopen):
     tomorrow = (d + datetime.timedelta(days=1)).isoformat()
     if not posts_of(tomorrow):
         probs.append(f"明日 {tomorrow} の下書きが1本も無い（夜の制作で作る）")
+    gap = acc1_gap(d)
+    if gap:
+        probs.append(gap)
     bad = [u for u in LINKS if not link_ok(u, opener)]
     if bad:
         probs.append("公式LINE のリンクが開けない：" + "・".join(bad))
@@ -189,7 +204,12 @@ def self_test():
 
     def boom(req, timeout): raise OSError("no")
     assert not link_ok("https://x", boom)
-    print("self-test OK：ファイル・3本セット・止めた回・リンクの見回り")
+    qp = os.path.join(tmp, "q.json"); d0 = today()
+    json.dump([{"date": (d0 + datetime.timedelta(days=i)).isoformat()} for i in range(3)], open(qp, "w"))
+    assert acc1_gap(d0, qp) == ""
+    json.dump([{"date": d0.isoformat()}], open(qp, "w"))
+    assert "予定が無い日" in acc1_gap(d0, qp)
+    print("self-test OK：ファイル・3本セット・止めた回・リンク・食事AI の予定の見回り")
 
 
 if __name__ == "__main__":
