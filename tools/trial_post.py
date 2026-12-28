@@ -23,6 +23,16 @@ def err(e):
             return f"HTTP {e.code}"
     return type(e).__name__
 
+def fb_why(tok, page):
+    """失敗した時だけ、鍵がどの種類か・ID と同じページかを出す（値は出さない・12/28）"""
+    try:
+        me = call("GET", "https://graph.facebook.com/v21.0/me", {"fields": "id,name,category", "access_token": tok})
+    except Exception as e:
+        return "鍵の確認：" + err(e)
+    kind = "ページの鍵" if me.get("category") else "人（ユーザー）の鍵＝ページの鍵ではない"
+    same = "ID と同じページ" if me.get("id") == page else "ID と違うページ（または ID が人の ID）"
+    return f"鍵の確認：{kind}・名前「{me.get('name', '')}」・{same}"
+
 done = set()
 if os.path.exists(LOG):
     with open(LOG, encoding="utf-8") as f:
@@ -70,6 +80,8 @@ for p in json.load(open("content/trial/queue.json", encoding="utf-8")):
         row["ok"] = "yes"
     except Exception as e:
         row["note"] = err(e) if not isinstance(e, RuntimeError) else str(e)
+        if p["to"] == "facebook" and tok:
+            row["note"] += "／" + fb_why(tok, os.environ.get(p["page"], ""))
     rows.append(row)
     print(row)
 
