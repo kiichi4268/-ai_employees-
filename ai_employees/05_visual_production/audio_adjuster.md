@@ -106,7 +106,7 @@
 ## 🔌 【連携先（自動投稿・通知の接続先。投稿本文のCTAには使わない）】
 | 連携先 | URL | API・設定 | メモ |
 |---|---|---|---|
-| WordPress（ブログ） | https://sportsbackstage1.wordpress.com | https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts | WordPress.com のサイト。初期記事 https://sportsbackstage1.wordpress.com/2026/09/04/hello-world/ は公開前に削除する |
+| WordPress（ブログ） | https://barmacachette.org | https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts | WordPress.com のサイト。初期記事 https://barmacachette.org/2026/09/04/hello-world/ は公開前に削除する |
 | ChatWork（投稿失敗の通知先） | https://www.chatwork.com/#!rid363171715 | https://api.chatwork.com/v2/rooms/363171715/messages | ルームIDは環境変数 CHATWORK_ROOM_ID で上書きできる。APIトークンは環境変数 CHATWORK_API_TOKEN だけで渡す |
 | Pinterest | https://jp.pinterest.com/ | ― | ピンの投稿先。ボードは Make の Pinterest 接続で選ぶ |
 | Twitch（ライブ配信） | https://www.twitch.tv/ | https://www.twitch.tv/settings/profile | 配信開始（EventSub stream.online）を Webhook で受け、Threads に自動で告知する（X は手動予約のため対象外）。チャンネルURLは通知の broadcaster_user_login から組み立てる |
@@ -242,8 +242,8 @@
   {
     "id": "2026-10-20-wordpress-01",
     "platform": "wordpress",
-    "site": "https://sportsbackstage1.wordpress.com",
-    "endpoint": "https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts",
+    "site": "https://barmacachette.org",
+    "endpoint": "https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts",
     "scheduled_at": "2026-10-20T21:00:00+09:00",
     "funnel_stage": "オープン教育",
     "event": "2026-10-31-volleyball バレーボール＠中野区中部コミュニティプラザ",

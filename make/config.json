@@ -43,8 +43,8 @@
     "token": "環境変数 CHATWORK_API_TOKEN（.env）／Make の HTTP API key 接続。ここには書かない"
   },
   "wordpress": {
-    "site": "https://sportsbackstage1.wordpress.com",
-    "api": "https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts"
+    "site": "https://barmacachette.org",
+    "api": "https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts"
   },
   "twitch": {
     "event": "stream.online",

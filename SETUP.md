@@ -77,7 +77,7 @@
 ### ✅ ③ WordPress（10分）➔ ブログ記事
 1. https://developer.wordpress.com/apps/ ➔ アプリ（151333）を開く。なければ **「Create New Application」**
 2. 次のように入れて保存：
-   - Website URL：`https://sportsbackstage1.wordpress.com`
+   - Website URL：`https://barmacachette.org`
    - **Redirect URLs：`http://localhost:8080/callback`**（ここが一番大事）
    - Type：**Web**
 3. 画面の下にある **Client ID**（数字）と **Client Secret**（長い英数字）が鍵
@@ -107,7 +107,7 @@
 ### ✅ ⑥ Threads（30分）
 1. ⑤ と同じ Meta のアプリ（または新しいアプリ）で、**「ユースケース」➔「Threads API にアクセス」** を追加
 2. Threads の **「設定」** に **Threads アプリID** と **Threads App Secret** がある（Facebook のアプリIDとは別の番号）
-3. 同じ画面の **「コールバックURL」**（リダイレクト）に **`https://sportsbackstage1.wordpress.com/`** を入れて保存
+3. 同じ画面の **「コールバックURL」**（リダイレクト）に **`https://barmacachette.org/`** を入れて保存
 4. **「アプリの役割 ➔ 役割 ➔ Threads テスター」** に、自分の Threads アカウントを追加
 5. Threads アプリ ➔ 設定 ➔ **アカウント ➔ ウェブサイトのアクセス許可 ➔ 招待** ➔ **承認**
 - 🔑 もらうもの：**Threads アプリID**・**Threads App Secret**
@@ -226,7 +226,7 @@
 | `権限が足りません：instagram_content_publish` | 手順 2-⑤ の5 のチェック漏れ | 手順 2-⑤ の5 をやり直す |
 | `Instagram ビジネスアカウントにつながった Facebook ページが見つかりません` | 手順 2-⑤ の1・2 ができていない | プロアカウント（ビジネス）にして Facebook ページとリンク |
 | WordPress で `redirect_uri` のエラー | Redirect URL の登録ミス | 手順 2-③ の2 を `http://localhost:8080/callback` に（1文字も違わない） |
-| Threads で `redirect_uri` のエラー | コールバックURLの登録ミス | 手順 2-⑥ の3 を `https://sportsbackstage1.wordpress.com/` に（最後の `/` も） |
+| Threads で `redirect_uri` のエラー | コールバックURLの登録ミス | 手順 2-⑥ の3 を `https://barmacachette.org/` に（最後の `/` も） |
 | Threads で「アプリにアクセスできません」 | テスターの招待を承認していない | 手順 2-⑥ の4・5 |
 | `✗ ChatWork: NG HTTP 401` | トークンのまちがい | 手順 2-① で確認して、`.env` の `CHATWORK_API_TOKEN` の行を消して手順3 |
 | GitHub の実行が赤い ✗ | Secrets の名前か値のまちがい | ログの ✗ の行を Claude に見せる（鍵は表示されないので安全） |
