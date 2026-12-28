@@ -2,8 +2,8 @@
   {
     "id": "2026-10-20-wordpress-01",
     "platform": "wordpress",
-    "site": "https://sportsbackstage1.wordpress.com",
-    "endpoint": "https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts",
+    "site": "https://barmacachette.org",
+    "endpoint": "https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts",
     "scheduled_at": "2026-10-20T21:00:00+09:00",
     "funnel_stage": "オープン教育",
     "event": "2026-10-22-badminton バドミントン＠まもり山 / 2026-10-24-futsal フットサル＠新宿中央公園 / 2026-10-31-volleyball バレーボール＠中野区中部コミュニティプラザ",

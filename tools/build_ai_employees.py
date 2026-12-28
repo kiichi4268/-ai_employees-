@@ -41,12 +41,12 @@ LINK = {key: url for key, _, url, _ in LINKS}
 # 連携先（自動投稿・通知の接続先）。投稿本文のCTAには使わない
 #   APIトークン・パスワードはここに書かない（.env または Make の接続設定で管理する）
 # ---------------------------------------------------------------------------
-WP_SITE = "https://sportsbackstage1.wordpress.com"
+WP_SITE = "https://barmacachette.org"
 INTEGRATIONS = {
     "wordpress": dict(
         name="WordPress（ブログ）", url=WP_SITE,
         api=f"https://public-api.wordpress.com/wp/v2/sites/{WP_SITE.split('//')[1]}/posts",
-        note="WordPress.com のサイト。初期記事 https://sportsbackstage1.wordpress.com/2026/09/04/hello-world/ は公開前に削除する"),
+        note="WordPress.com のサイト。初期記事 https://barmacachette.org/2026/09/04/hello-world/ は公開前に削除する"),
     "chatwork": dict(
         name="ChatWork（投稿失敗の通知先）", url="https://www.chatwork.com/#!rid363171715", room_id="363171715",
         api="https://api.chatwork.com/v2/rooms/363171715/messages",

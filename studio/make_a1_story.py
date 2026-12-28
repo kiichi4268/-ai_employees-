@@ -40,6 +40,23 @@ DAYS = {
                 ("18:00", "food3", ("明日です", "12/27(日)", [("昼カレー会", "12:30-14:00・合計2,500円"), ("ゆるっとボドゲ会", "19:30-21:30・カレー食べ放題"), ("BAR Macachette", "新大久保駅から徒歩1分")],
                  ["food.jpg", "inside.jpg", "inside.jpg"]))],
 }
+
+# 12/28 社長「食事系は今まで通り。AI系を漫画系にすることで次の楽しみを感じさせる」：AI は manga（a1_episodes.py の第N話）
+DAYS.update({
+ "2026-12-29": [("11:00", "manga", 1),
+                ("18:00", "food3", ("明日です", "昼カレー会", [("12/30(水)", "12:30-14:00"), ("BAR Macachette", "新宿区百人町2-10-9"), ("参加費", "合計2,500円")],
+                 ["food.jpg", "inside.jpg", "food.jpg"]))],
+ "2026-12-30": [("08:00", "food3", ("今日のお昼", "昼カレー会", [("12/30(水)", "12:30-14:00"), ("BAR Macachette", "新宿区百人町2-10-9"), ("参加費", "合計2,500円")],
+                 ["food.jpg", "inside.jpg", "food.jpg"])),
+                ("18:00", "food3", ("明日の夜", "夜カレー会", [("12/31(木)", "20:00-22:00"), ("BAR Macachette", "新宿区百人町2-10-9"), ("参加費", "合計4,000円")],
+                 ["food.jpg", "inside.jpg", "food.jpg"]))],
+ "2026-12-31": [("08:00", "manga", 2),
+                ("18:00", "food3", ("今夜です", "夜カレー会", [("12/31(木)", "20:00-22:00"), ("BAR Macachette", "新宿区百人町2-10-9"), ("参加費", "合計4,000円")],
+                 ["food.jpg", "inside.jpg", "food.jpg"]))],
+ "2027-01-01": [("08:00", "manga", 3),
+                ("18:00", "food3", ("1/3(日)の昼はお休み", "1月のカレー会", [("1/6(水) 昼", "12:30-14:00・合計2,500円"), ("1/7(木) 夜", "20:00-22:00・合計4,000円"), ("BAR Macachette", "新宿区百人町2-10-9")],
+                 ["food.jpg", "inside.jpg", "food.jpg"]))],
+})
 from make_1101 import BLACK, BOLD, text_img, pill, shadowed, place, headline, yellow_band  # スポーツと同じ部品
 
 
@@ -198,13 +215,16 @@ def main(day):
         for k in range(3):
             n += 1; last = k == 2
             if kd == "ai3": im = (ai_q, ai_screen, ai_ans)[k](*c, line=last, n=k)
+            elif kd == "manga":
+                from a1_manga import episode; from a1_episodes import EPISODES
+                e = next(x for x in EPISODES if x[0] == c); im = episode(*e)[k]
             else: im = food3(*c, k=k, line=last)
             rel = f"content/account1/{day}/a1_{md}_story_{n}.jpg"; im.save(os.path.join(R, rel), quality=92)
             media = {"image": rel}
             if True:  # 12/25 社長「ストーリーは①②③全部に曲」：3本とも動画にして曲を付ける（元は②だけ）
                 vrel = rel.replace(".jpg", ".mp4"); to_video(os.path.join(R, rel), os.path.join(R, vrel), tm, day); media = {"video": vrel}
             q.append({"id": f"{md}-st{n}", "date": day, "time": tm, "platform": "instagram", "kind": "story", **media,
-                      "note": f"ストーリー {tm} {k + 1}/3（{'AI' if kd == 'ai3' else '食事'}）make_a1_story.py・12/24 新しい型"})
+                      "note": f"ストーリー {tm} {k + 1}/3（{'AI 漫画 第' + str(c) + '話' if kd == 'manga' else 'AI' if kd == 'ai3' else '食事'}）make_a1_story.py・{'12/28 漫画の型' if kd == 'manga' else '12/24 新しい型'}"})
             print(rel)
     json.dump(q, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 

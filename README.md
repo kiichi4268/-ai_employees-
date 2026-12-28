@@ -30,7 +30,7 @@
 ### 連携先（自動投稿・通知の接続先。投稿本文のCTAには使わない）
 | 連携先 | URL | API・設定 | メモ |
 |---|---|---|---|
-| WordPress（ブログ） | https://sportsbackstage1.wordpress.com | `POST https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts` | WordPress.com のサイト。初期記事 `/2026/09/04/hello-world/` は公開前に削除する |
+| WordPress（ブログ） | https://barmacachette.org | `POST https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts` | WordPress.com のサイト。初期記事 `/2026/09/04/hello-world/` は公開前に削除する |
 | ChatWork（投稿失敗の通知先） | https://www.chatwork.com/#!rid363171715 | `POST https://api.chatwork.com/v2/rooms/363171715/messages` | ルームID `363171715`（環境変数 `CHATWORK_ROOM_ID` で上書き可）。APIトークンは `CHATWORK_API_TOKEN` だけで渡す |
 | Pinterest | https://jp.pinterest.com/ | Make の Pinterest 接続 | ボードは接続時に選ぶ |
 | Twitch（ライブ配信） | https://www.twitch.tv/ | https://www.twitch.tv/settings/profile | 公開チャンネルURL（`https://www.twitch.tv/<ユーザー名>`）が決まるまで投稿のCTAには使わない |
@@ -178,7 +178,7 @@
    - X は自動投稿しません。`x_reserve_posts.md` を見て、前日までに X の予約投稿機能で予約し、配信管理表の status を `manual` ➔ `manual_posted` に変えます。
    - Make／Zapier／Python連携などで、自動投稿用JSONの配列を受け取り、`status` が `"ready"` のものだけを `scheduled_at` の時刻に `platform` へ送信するシナリオを作ります。
    - 動画（TikTok・Shorts・Pinterest）は `media.file` のファイル名で保存先（Googleドライブなど）から取得します。Pinterest は `link`（リンク先）と `board`（ボード名）も渡します。
-   - WordPress は `wordpress_posts.json` を読み、`title`・`content_html`・`excerpt`・`slug`・`wp_status`・`scheduled_at`（公開日時）を、各記事の `endpoint`（`https://public-api.wordpress.com/wp/v2/sites/sportsbackstage1.wordpress.com/posts`、WordPress.com の REST API）に渡します。認証は WordPress.com の OAuth2 です。Make の WordPress モジュールはサイト側にプラグインが必要なため、プラグインを入れられないプランでは Make の HTTP モジュール（OAuth2 接続）から送ります。`categories`・`tags` は名前で入っているので、Make 側でIDに変換します（存在しない名前は作らずにエラーにする）。
+   - WordPress は `wordpress_posts.json` を読み、`title`・`content_html`・`excerpt`・`slug`・`wp_status`・`scheduled_at`（公開日時）を、各記事の `endpoint`（`https://public-api.wordpress.com/wp/v2/sites/barmacachette.org/posts`、WordPress.com の REST API）に渡します。認証は WordPress.com の OAuth2 です。Make の WordPress モジュールはサイト側にプラグインが必要なため、プラグインを入れられないプランでは Make の HTTP モジュール（OAuth2 接続）から送ります。`categories`・`tags` は名前で入っているので、Make 側でIDに変換します（存在しない名前は作らずにエラーにする）。
    - 送信結果（成功・失敗・投稿URL）を配信管理表に書き戻すようにします。
    - **失敗したとき**は、エラーログを品質確認AI（または `tools/chatwork_notify.py`）に渡し、ChatWork に通知します（「9. 投稿失敗時のChatWork通知」）。
    - **動画・画像の自動生成**（任意）：CapCut／Remotion／Canva などに、投稿の `video_specs`（テロップ・背景素材・読み上げテキスト・BGM）を渡して動画を作ります。書き出しが終わったら `media_status.json` に `"<ファイル名>": {"ready": true}` を書き込みます。

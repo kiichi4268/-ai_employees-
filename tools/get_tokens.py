@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENV = ROOT / ".env"
 REDIRECT = os.environ.get("OAUTH_REDIRECT_URI", "http://localhost:8080/callback")
-WORDPRESS_SITE = "sportsbackstage1.wordpress.com"
+WORDPRESS_SITE = "barmacachette.org"
 META_API = "https://graph.facebook.com/v23.0"
 INSTAGRAM_USERNAME = "macachette_sports"
 INSTAGRAM_SCOPES = {"instagram_basic", "instagram_content_publish", "pages_show_list", "pages_read_engagement"}
