@@ -19,8 +19,8 @@
 | 9 | ホームページ | labola | event | https://lin.ee/SpObwFp | LaBOLA の告知文 | Muse |
 | 10 | ホームページ | eventbox | event | https://lin.ee/Q3b8JQHT | イベントボックスの告知文（8文字・管理画面で確認済み） | Muse |
 | 11 | ホームページ | emoshicom | event | https://lin.ee/SAdwhUl | e-moshicom の告知文 | Muse |
-| 12 | SNS | tiktok | profile | https://lin.ee/vtTVjTI | TikTok（スポーツ @macachette_sports）のプロフィール | Muse 2 |
-| 12b | SNS | tiktok（食事・AI） | profile | https://lin.ee/UygRk3H | TikTok（食事・AI @macachette）のプロフィール（12/28 社長） | Muse 1 |
+| 12 | SNS | tiktok | profile | https://lin.ee/vtTVjTI | TikTok（スポーツ @macachette_sports）の自己紹介文（ウェブサイト欄はフォロワー1,000人から・12/28 社長） | Muse 2 |
+| 12b | SNS | tiktok（食事・AI） | profile | https://lin.ee/UygRk3H | TikTok（食事・AI @macachette）の自己紹介文（ウェブサイト欄はフォロワー1,000人から・12/28 社長） | Muse 1 |
 | 13 | SNS | x | post | https://lin.ee/9BUPeRU | X の投稿・プロフィール | Muse（準備ができたら） |
 | 14 | SNS | threads | post | https://lin.ee/Tr6SQyw | Threads の投稿 | Muse（準備ができたら） |
 | 15 | SNS | pinterest | pin | https://lin.ee/VLwF9CC | Pinterest のピンのリンク先 | Muse（準備ができたら） |
