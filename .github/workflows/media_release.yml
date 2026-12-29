@@ -1,0 +1,25 @@
+# 画像・動画を Releases に全部残す（12/29 社長「Releases に置いといて、全部残したい」）
+# 投稿用 → タグ media-YYYY-MM（ファイル名の日付の月）。使い回す物（マカスポくん・スタンプ・曲）→ タグ assets-reuse。
+# すでにある名前は上書きしない（使い回す物だけ上書き）。最後に大きさを1つずつ確かめ、違えば失敗にする。
+name: media_release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["content/instagram/media/**", "studio/mascot/**", "studio/assets/music/**"]
+permissions:
+  contents: write
+concurrency: { group: media_release, cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Releases に置く
+        run: python3 tools/media_archive.py upload
+      - name: 大きさを確かめる
+        run: python3 tools/media_archive.py verify

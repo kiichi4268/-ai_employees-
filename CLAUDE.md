@@ -84,6 +84,7 @@
 |---|---|
 | **顔を隠す** | 「誰かわかるとダメ」。写真・写真から作る動画は顔（頭）にモザイク（`tools/anonymize.py`）。実写の動画クリップは全体を強くぼかす（GaussianBlur 4.6 以上）。出す前に1秒ごとに確かめる。 |
 | **公開リポジトリ** | ぼかす前の写真・動画は絶対にコミットしない（studio/clips・photos・inputs・out は .gitignore 済み）。コミットするのは完成品（content/instagram/media）だけ。 |
+| **置き場（12/29 社長）** | 画像・動画は全部 GitHub の Releases に残す（`media_release.yml`：投稿用＝media-YYYY-MM、使い回す物＝assets-reuse）。Obsidian（Drive 00_Inbox）には月ごとの「メディアの作り方_YYYY-MM.md」と「使い回す画像・動画・曲.md」（`tools/media_archive.py memo`・`reuse`）。リポジトリから外すのは、Releases で大きさが同じと確かめ、投稿日が過ぎ、これからの予約で使わない物だけ（`plan`）。外してもメモは残す。投稿の URL を Releases に替えるのは、1回試して通ってから。 |
 | **アクセス** | 会場の駅と徒歩分数は**公式で確かめた物だけ**書く（`data/venues.json`）。分からない会場は書かない。 |
 | **申込** | 「公式LINE から申し込む」まで（合言葉・参加受付証は書かない）。Instagram の本文には公式LINE の URL（https://lin.ee/T93OXDF）を書いてよい（押せないので「プロフィールのリンクから」も残す・12/27 社長）。ほかの URL は書かない。 |
 | **受付・参加費** | 「受付で名前を伝えて、支払うだけ」。「参加費1,500円」を画像とキャプションに書く。内訳・「当日、現金またはPayPay」は書かない。「一律」とは書かない。 |
