@@ -123,6 +123,13 @@ def patrol(send=None, opener=urllib.request.urlopen):
     gap = acc1_gap(d)
     if gap:
         probs.append(gap)
+    try:
+        import muse_late
+        ml = muse_late.check()
+    except Exception as e:
+        ml = [f"Muse の出し忘れを見られなかった（{type(e).__name__}）"]
+    if ml:
+        probs.append("Muse の出し忘れ（予定を1時間すぎて未投稿）：" + "／".join(ml[:8]))
     bad = [u for u in LINKS if not link_ok(u, opener)]
     if bad:
         probs.append("公式LINE のリンクが開けない：" + "・".join(bad))

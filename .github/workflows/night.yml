@@ -44,10 +44,14 @@ jobs:
         run: |
           pip install -q numpy opencv-python-headless pillow || true
           sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+      - name: tools for Muse の出し忘れ（シートを読む）
+        if: steps.w.outputs.job == 'patrol'
+        run: pip install -q cryptography==44.0.0 || true
       - name: night
         env:
           CHATWORK_API_TOKEN: ${{ secrets.CHATWORK_API_TOKEN }}
           CHATWORK_ROOM_ID: ${{ vars.CHATWORK_ROOM_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: python3 -B tools/night.py ${{ steps.w.outputs.job }}
       - name: save
         if: steps.w.outputs.job == 'prep'
