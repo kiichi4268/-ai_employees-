@@ -40,7 +40,7 @@ def build(d, lv=None):
                 for rg in d["common_hours"][w]:
                     hrs.append({"r": rg, "k": w})
         desks += (f'<div class="desk" data-h=\'{json.dumps(hrs)}\' style="--c:{c}"><div class="pc"><div class="scr"></div></div><div class="per" style="--h:{hair}"><div class="hd"></div><div class="bd"></div></div>'
-                  f'<div class="lvb">{lvs}</div><div class="lab">{r["no"]} {e(r["name"])}</div><div class="st">休み</div><div class="z">z z</div></div>')
+                  f'<div class="dept" style="background:{c}"></div><div class="lvb">{lvs}</div><div class="lab">{r["no"]} {e(r["name"])}</div><div class="st">休み</div><div class="z">z z</div></div>')
     pc, pd = "", ""
     PCOL = {"Muse": "#c2410c", "置き場": "#6b7280"}
     for r in d.get("partners", []):
@@ -90,12 +90,19 @@ h2{margin:26px 22px 4px;font-size:26px}.lead{margin:0 22px;color:#5a6680;font-si
 .shelf{position:absolute;left:50%;top:46px;transform:translateX(-50%);display:flex;gap:3px}.shelf i{width:9px;height:30px;background:var(--c);border-radius:2px;opacity:.85}.shelf i:nth-child(2){height:24px;margin-top:6px;background:#ffec1e}.shelf i:nth-child(3){background:#18a0b2}
 .desk.on .shelf{animation:bob .8s infinite alternate}
 .rack{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;flex-direction:column;gap:3px}.rack i{display:block;width:40px;height:9px;background:#14285c;border-radius:2px;position:relative}.rack i:after{content:"";position:absolute;right:4px;top:2px;width:5px;height:5px;border-radius:50%;background:#18a0b2}.desk.on .rack i:after{background:#3ddc6a;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.dept{position:absolute;top:0;left:0;right:0;height:8px;border-radius:8px 8px 0 0;z-index:2}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:10px 0}
+.dleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:700}.dleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#onlybtn{font:inherit;font-weight:900;font-size:14px;border:2px solid #142a5c;background:#fff;color:#142a5c;border-radius:99px;padding:6px 14px;cursor:pointer}
+#onlybtn[aria-pressed="true"]{background:#142a5c;color:#ffec1e}
+.room.only .desk:not(.on){display:none}
 .key{margin:10px 0 0;font-size:13px;color:#5a6680}
 </style></head><body><div class="wrap">
 <h1>33人の役割と会社<small>担当は毎日直す・行は消さない（12/28 社長）。LV と EXP は毎晩 23:55 に書き直す</small></h1>
 <h2>33人の会社（いまの時刻で動く・Muse と Obsidian と GitHub も）</h2>
 <p class="lead">後ろ姿で机に向かっています。黄色い枠でパソコンが光り、手が動いている人が「いま動いている」人。灰色で z z の人は休み。時刻は日本時間。</p>
 <div class="room"><div class="board"><div class="clk" id="clk">--:--</div><div class="now">いま動いている：<b id="cnt">0</b> 人<span id="what"></span></div></div>
+<div class="tools"><div class="dleg"><span><i style="background:#1c6fd1"></i>リサーチ</span><span><i style="background:#7a4fd6"></i>企画</span><span><i style="background:#e08a00"></i>文</span><span><i style="background:#d14343"></i>チェック</span><span><i style="background:#18a0b2"></i>画像・動画</span><span><i style="background:#2f9e5b"></i>運用・数字</span><span><i style="background:#142a5c"></i>監督</span></div><button type="button" id="onlybtn" aria-pressed="false">動いている人だけ</button></div>
 <div class="desks">{{DESKS}}</div>
 <div class="aisle">― 一緒に動く仲間 ―</div><div class="desks">{{PDESKS}}</div>
 <p class="key">Muse 1・2＝7:00〜22:30 の決まった時刻／Muse 3＝6:30・12:30・18:30・21:30／Obsidian＝Muse が書く朝と Claude Code が読む 8:00・23:55／GitHub＝1日中（毎時5分の投稿・3:00 見回り・5:00 下準備）。<br>8:00＝朝の回／20:00＝今日のタスク／21:00〜＝制作（月・水・金・日）／23:55〜1:55＝会議（33人全員）／3:00＝夜中の見回り（32）</p></div>
@@ -110,7 +117,9 @@ let c=0,ks=new Set();document.querySelectorAll(".desk").forEach(d=>{const hs=JSO
 for(const x of hs){const [a,b]=x.r;let d0=dow,hh=h;if(b>24&&h<b-24){hh=h+24;d0=(dow+6)%7;}
 if(x.k==="制作"&&!MAKE.includes(d0))continue;if(hh>=a&&hh<b){on=true;if(x.k)ks.add(x.k);}}
 d.classList.toggle("on",on);d.querySelector(".st").textContent=on?"作業中":"休み";if(on)c++;});
-document.getElementById("cnt").textContent=c;document.getElementById("what").textContent=ks.size?"（"+[...ks].join("・")+"の回）":"";}
+document.getElementById("cnt").textContent=c;document.getElementById("what").textContent=NOW?"（"+NOW+"）":(ks.size?"（"+[...ks].join("・")+"の回）":"");}
+let NOW="";addEventListener("message",e=>{if(e.data&&e.data.mcNow&&e.data.mcNow!==NOW){NOW=e.data.mcNow;tick();}});
+document.getElementById("onlybtn").addEventListener("click",function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);document.querySelector(".room").classList.toggle("only",on);this.textContent=on?"全員を出す":"動いている人だけ";});
 tick();setInterval(tick,30000);
 {const f=()=>{try{parent.postMessage({mcH:document.documentElement.scrollHeight},"*")}catch(e){}};addEventListener("load",f);setInterval(f,1500);new ResizeObserver(f).observe(document.documentElement);}
 </script></body></html>'''
