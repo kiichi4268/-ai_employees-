@@ -6,8 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "作る画像の説明（英語でも日本語でも）"
-        required: true
+        description: "作る画像の説明（英語でも日本語でも）。batch を使う時は空でよい"
+        required: false
+        default: ""
+      batch:
+        description: "見本をまねして何枚も作る時の指示ファイル（例 data/stamp_poses.json）"
+        required: false
+        default: ""
       name:
         description: "ファイル名（.png まで）"
         required: true
@@ -23,7 +28,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PROMPT: ${{ inputs.prompt }}
           NAME: ${{ inputs.name }}
-        run: python3 tools/gen_image.py "$PROMPT" "out/$NAME"
+          BATCH: ${{ inputs.batch }}
+        run: |
+          if [ -n "$BATCH" ]; then python3 tools/gen_image.py --batch "$BATCH" out/
+          else python3 tools/gen_image.py "$PROMPT" "out/$NAME"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: ai-image

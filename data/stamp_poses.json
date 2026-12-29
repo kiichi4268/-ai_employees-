@@ -1,0 +1,61 @@
+{
+ "ref": [
+  "studio/mascot/makaspo_cutout.png",
+  "studio/mascot/stamps/09.png",
+  "studio/mascot/stamps/13.png"
+ ],
+ "rule": "mascot",
+ "note": "LINE スタンプ 15〜24（12/29）。字は Claude Code があとで入れる（text は入れる言葉）。",
+ "items": [
+  {
+   "name": "stamp_15.png",
+   "prompt": "Same mascot character as the reference images. Pose: holding up both hands to say good job, cheerful, a small sparkle around.",
+   "text": "おつかれ！"
+  },
+  {
+   "name": "stamp_16.png",
+   "prompt": "Same mascot character as the reference images. Pose: bowing slightly with a heart floating above, grateful smile.",
+   "text": "ありがとう"
+  },
+  {
+   "name": "stamp_17.png",
+   "prompt": "Same mascot character as the reference images. Pose: saluting with right hand at the forehead, confident.",
+   "text": "了解！"
+  },
+  {
+   "name": "stamp_18.png",
+   "prompt": "Same mascot character as the reference images. Pose: stretching both arms up just after waking up, a small sun behind.",
+   "text": "おはよう"
+  },
+  {
+   "name": "stamp_19.png",
+   "prompt": "Same mascot character as the reference images. Pose: lying curled up asleep with a pillow, peaceful sleeping face.",
+   "text": "おやすみ"
+  },
+  {
+   "name": "stamp_20.png",
+   "prompt": "Same mascot character as the reference images. Pose: hands together in front of face apologizing, one eye open, a small sweat drop.",
+   "text": "ごめんね"
+  },
+  {
+   "name": "stamp_21.png",
+   "prompt": "Same mascot character as the reference images. Pose: running forward pointing ahead, excited.",
+   "text": "行こう！"
+  },
+  {
+   "name": "stamp_22.png",
+   "prompt": "Same mascot character as the reference images. Pose: waving goodbye with one hand, gentle smile.",
+   "text": "またね！"
+  },
+  {
+   "name": "stamp_23.png",
+   "prompt": "Same mascot character as the reference images. Pose: holding a plate of curry rice and a spoon, drooling a little, hungry face.",
+   "text": "おなかすいた"
+  },
+  {
+   "name": "stamp_24.png",
+   "prompt": "Same mascot character as the reference images. Pose: sitting and drinking from a water bottle, relaxed.",
+   "text": "ひと休み"
+  }
+ ]
+}
