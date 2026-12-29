@@ -47,7 +47,7 @@
 - **2案くらべ・③・出し直し（12/26 H・J・L）**：冒頭の1行は A・B を両方出して `tools/ab.py` で見比べる。ストーリー③は週2つ、言葉と QR の大きさを試す。週の1位は次の週に別の形で出し直し、その日のストーリーで後押し。
 - **33人の役割と会社**（運用マップのタブ・ずっと残す・12/28 社長）：担当は `data/yakuwari_33.json` を毎日直す（行は消さない）。LV・EXP は 23:55 にシート「AI社員のレベル」から `data/yakuwari_levels.json` に写し、`tools/make_yakuwari.py` で作り直す。
 - **EXP**：33人は携わった回ごと＋結果（フォロワー・LINE・いいね・保存・閲覧100／300超）で足す（`tools/exp_daily.py`）。LV は 23:55 にシートの EXP で書き直す。
-- **無料の道具を増やす（12/29 社長「毎週確認して、どんどん増やして」）**：日曜 21:00 に `python3 tools/free_tools_watch.py`（GitHub で新しい無料の画像・動画の道具を探し、`studio/無料の道具.md` に無い物を出す）。候補は1枚（1本）だけ試し、①商用で使える許可か ②仕上がり ③無料のまま続くか を見て、通った物だけ表と `tools/gen_image.py` の順番に足す。
+- **無料の道具を増やす（12/29 社長「毎週確認して、どんどん増やして」）**：日曜 21:00 に `python3 tools/free_tools_watch.py`（GitHub で新しい無料の画像・動画の道具を探し、`studio/無料の道具.md` に無い物を出す）。探すのは画像・動画・声・曲・字幕・切り抜き・SEO・数字・予約投稿・調べ物の10種と `data/tools_wishlist.json`（37人が欲しい物を書く）。数の上限は無し：①商用で使える許可 ②星が多い ③90日以内に直された（完成品は例外） ④安全 ⑤今の道具と役が重ならない、を全部通った物は全部「使う」に入れ、最初の1枚（1本）は 100点の採点を通った物だけ出す。入りきらない物は次の週へ。月末に、数字が上がらなかった道具・2回続けて失敗した道具は外す（12/29 会議2回目）。
 - **他の媒体の数字**：Muse が日曜 18:30 にタブ「他SNS結果」へ、Claude Code が日曜 21:00 に読む。
 - **数字**：GitHub Actions が毎晩 `data/insights/` に保存する。「使わない」の印が付いた行は判断に使わない。リンクタップは記録もしない。
 
@@ -146,7 +146,7 @@
 - 新しい環境では最初に `bash studio/setup_studio.sh`。実写の素材はリポジトリに無い（Drive「00_共通素材」か社長の zip）。
 - ストーリー：`studio/make_briefs_*.py` で制作メモ → `python3 studio/brief.py --post メモ.json`。リール：`studio/make_r_simple.py`。出力は `studio/out/`（コミットしない）、完成品だけ `content/instagram/media/`。
 - **GitHub から入れた道具（12/26 社長「全部入れて」・マカシェット用に直した）**：スキル `image-annotations`（画像に枠・矢印・日本語ラベル。GIF の注釈の決まり）・`generate-image`（Gemini で AI 画像。鍵は Secrets、作るのは Actions の gemini_image）・`excalidraw-diagram-generator`・`draw-io-diagram-generator`（社長や Muse があとで手で直す図だけ。見せる時は PNG）。数字・英字用フォント Mona Sans／Hubot Sans（setup_studio.sh が入れる・日本語は無い）。アイコンは `tools/octicon.py`（Octicons・MIT）。どれも顔隠しが先・字は日本語・色はマカシェットの色。
-- **見本→型（12/29 社長「一度 AI エージェントで作り、その後は AI 社員で」）**：新しい絵柄・デザインは、最初の1回だけ絵を描ける AI（Canva・Gemini・vidIQ）で見本を作る。そのあとは AI 社員（Claude Code）が、見本の色・字・余白・動きをコードの型（studio/ のテンプレート）にして毎回作る。新しいポーズなど絵そのものが要る時だけ、見本を渡して `tools/gen_image.py --batch` で描かせる。描かせる順番は Gemini → Cloudflare → Pollinations（鍵なし）→ Hugging Face → Canva → stable-diffusion.cpp（試し中）→ vidIQ（有料・最後の手段）。切れたら次へ自動で回る（`tools/gen_image.py`）。**どの道具も全部の SNS 投稿と LINE スタンプに使う**（12/29 社長「他のSNS投稿などでも利用して」）。同じキャラクターを続けて描く物（スタンプ・マカスポくんの連載）だけ Gemini・Canva を先に。使う・試す・使わないは `docs/会議/1229_無料の道具を決める.md`（37人で決定）。表に無い道具で作った物は出さない。
+- **見本→型（12/29 社長「一度 AI エージェントで作り、その後は AI 社員で」）**：新しい絵柄・デザインは、最初の1回だけ絵を描ける AI（Canva・Gemini・vidIQ）で見本を作る。そのあとは AI 社員（Claude Code）が、見本の色・字・余白・動きをコードの型（studio/ のテンプレート）にして毎回作る。新しいポーズなど絵そのものが要る時だけ、見本を渡して `tools/gen_image.py --batch` で描かせる。描かせる順番は Gemini → Cloudflare → Pollinations（鍵なし）→ Hugging Face → Canva → stable-diffusion.cpp（試し中）→ vidIQ（有料・最後の手段）。切れたら次へ自動で回る（`tools/gen_image.py`）。**どの道具も全部の SNS 投稿と LINE スタンプに使う**（12/29 社長「他のSNS投稿などでも利用して」）。同じキャラクターを続けて描く物（スタンプ・マカスポくんの連載）だけ Gemini・Canva を先に。使う・使わないは `docs/会議/1229-2_GitHubの道具_2回目.md`（37人で決定。GitHub から11個。回す順番は社長が決める）。表に無い道具で作った物は出さない。
 - 色：TEAL (24,160,178)／YEL (255,236,30)／NAVY (20,42,92)。種目の色は、バド＝緑、バレー＝オレンジ、卓球・野球＝青。
 
 ## 10. 決まった事（12/27 社長）・まだの事
