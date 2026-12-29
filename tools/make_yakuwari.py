@@ -50,7 +50,7 @@ def build(d, lv=None):
                f'<div class="m"><span>⏰ {e(r["time"])}</span><span>✍ {e(r["where"])}</span><span>→ {e(r["to"])}</span><span>代わり：{e(r["sub"])}</span></div></div></div>')
         hrs = [{"r": w} for w in r["when"]]
         hair = HAIR[hash(r["no"]) % len(HAIR)]
-        body = '<div class="per" style="--h:%s"><div class="hd"></div><div class="bd"></div></div>' % hair if r["group"] == "Muse" else '<div class="shelf"><i></i><i></i><i></i><i></i></div>'
+        body = '<div class="per" style="--h:%s"><div class="hd"></div><div class="bd"></div></div>' % hair if r["group"] == "Muse" else ('<div class="rack"><i></i><i></i><i></i></div>' if r["no"] == "GH" else '<div class="shelf"><i></i><i></i><i></i><i></i></div>')
         pd += (f'<div class="desk part" data-h=\'{json.dumps(hrs)}\' style="--c:{c}"><div class="pc"><div class="scr"></div></div>{body}'
                f'<div class="lvb" style="background:{c};color:#fff">{r["group"]}</div><div class="lab">{e(r["name"])}</div><div class="st">休み</div><div class="z">z z</div></div>')
     return TPL.replace("{{CARDS}}", cards).replace("{{DESKS}}", desks).replace("{{PCARDS}}", pc).replace("{{PDESKS}}", pd)
@@ -89,17 +89,18 @@ h2{margin:26px 22px 4px;font-size:26px}.lead{margin:0 22px;color:#5a6680;font-si
 .desk.part{background:#d8b98a}
 .shelf{position:absolute;left:50%;top:46px;transform:translateX(-50%);display:flex;gap:3px}.shelf i{width:9px;height:30px;background:var(--c);border-radius:2px;opacity:.85}.shelf i:nth-child(2){height:24px;margin-top:6px;background:#ffec1e}.shelf i:nth-child(3){background:#18a0b2}
 .desk.on .shelf{animation:bob .8s infinite alternate}
+.rack{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;flex-direction:column;gap:3px}.rack i{display:block;width:40px;height:9px;background:#14285c;border-radius:2px;position:relative}.rack i:after{content:"";position:absolute;right:4px;top:2px;width:5px;height:5px;border-radius:50%;background:#18a0b2}.desk.on .rack i:after{background:#3ddc6a;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 .key{margin:10px 0 0;font-size:13px;color:#5a6680}
 </style></head><body><div class="wrap">
 <h1>33人の役割と会社<small>担当は毎日直す・行は消さない（12/28 社長）。LV と EXP は毎晩 23:55 に書き直す</small></h1>
 <div class="grid">{{CARDS}}</div>
-<h2>一緒に動く仲間（Muse 1〜3・Obsidian）</h2><div class="grid">{{PCARDS}}</div>
-<h2>33人の会社（いまの時刻で動く・Muse と Obsidian も）</h2>
+<h2>一緒に動く仲間（Muse 1〜3・Obsidian・GitHub）</h2><div class="grid">{{PCARDS}}</div>
+<h2>33人の会社（いまの時刻で動く・Muse と Obsidian と GitHub も）</h2>
 <p class="lead">後ろ姿で机に向かっています。黄色い枠でパソコンが光り、手が動いている人が「いま動いている」人。灰色で z z の人は休み。時刻は日本時間。</p>
 <div class="room"><div class="board"><div class="clk" id="clk">--:--</div><div class="now">いま動いている：<b id="cnt">0</b> 人<span id="what"></span></div></div>
 <div class="desks">{{DESKS}}</div>
 <div class="aisle">― 一緒に動く仲間 ―</div><div class="desks">{{PDESKS}}</div>
-<p class="key">Muse 1・2＝7:00〜22:30 の決まった時刻／Muse 3＝6:30・12:30・18:30・21:30／Obsidian＝Muse が書く朝と Claude Code が読む 8:00・23:55。<br>8:00＝朝の回／20:00＝今日のタスク／21:00〜＝制作（月・水・金・日）／23:55〜1:55＝会議（33人全員）／3:00＝夜中の見回り（32）</p></div>
+<p class="key">Muse 1・2＝7:00〜22:30 の決まった時刻／Muse 3＝6:30・12:30・18:30・21:30／Obsidian＝Muse が書く朝と Claude Code が読む 8:00・23:55／GitHub＝1日中（毎時5分の投稿・3:00 見回り・5:00 下準備）。<br>8:00＝朝の回／20:00＝今日のタスク／21:00〜＝制作（月・水・金・日）／23:55〜1:55＝会議（33人全員）／3:00＝夜中の見回り（32）</p></div>
 </div><script>
 const MAKE=[0,1,3,5];
 function tick(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));let h=n.getHours()+n.getMinutes()/60;const dow=n.getDay();
