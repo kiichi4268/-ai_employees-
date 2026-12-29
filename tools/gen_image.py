@@ -47,7 +47,7 @@ def generate(prompt, out, key=None, refs=None, rule=None):
 
 
 # ---- 代わりの AI（12/29 社長「それぞれが切れたら変わりを行う」）----
-# 順番：Gemini → Cloudflare Workers AI → Hugging Face → Pollinations（鍵なし）。どれも無料の枠。
+# 順番：Gemini → Cloudflare Workers AI → Pollinations（鍵なし）→ Hugging Face（12/29 37人で決定）。どれも無料の枠。
 # 見本の絵をまねできるのは Gemini だけ。見本が要る絵（スタンプ・キャラクター）は Gemini で止まったら Canva（手）に回し、ほかの AI には回さない。
 def _cloudflare(prompt, out):
     acc, tok = os.environ.get("CF_ACCOUNT_ID", ""), os.environ.get("CF_API_TOKEN", "")
@@ -87,8 +87,8 @@ def generate_any(prompt, out, refs=None, rule=None):
     full = (RULE if rule is None else rule) + prompt
     tries = [("Gemini", lambda: generate(prompt, out, None, refs, rule))]
     if not refs:
-        tries += [("Cloudflare", lambda: _cloudflare(full, out)), ("HuggingFace", lambda: _huggingface(full, out)),
-                  ("Pollinations", lambda: _pollinations(full, out))]
+        tries += [("Cloudflare", lambda: _cloudflare(full, out)), ("Pollinations", lambda: _pollinations(full, out)),
+                  ("HuggingFace", lambda: _huggingface(full, out))]
     errs = []
     for name, f in tries:
         try:
