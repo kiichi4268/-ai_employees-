@@ -93,14 +93,15 @@ h2{margin:26px 22px 4px;font-size:26px}.lead{margin:0 22px;color:#5a6680;font-si
 .key{margin:10px 0 0;font-size:13px;color:#5a6680}
 </style></head><body><div class="wrap">
 <h1>33人の役割と会社<small>担当は毎日直す・行は消さない（12/28 社長）。LV と EXP は毎晩 23:55 に書き直す</small></h1>
-<div class="grid">{{CARDS}}</div>
-<h2>一緒に動く仲間（Muse 1〜3・Obsidian・GitHub）</h2><div class="grid">{{PCARDS}}</div>
 <h2>33人の会社（いまの時刻で動く・Muse と Obsidian と GitHub も）</h2>
 <p class="lead">後ろ姿で机に向かっています。黄色い枠でパソコンが光り、手が動いている人が「いま動いている」人。灰色で z z の人は休み。時刻は日本時間。</p>
 <div class="room"><div class="board"><div class="clk" id="clk">--:--</div><div class="now">いま動いている：<b id="cnt">0</b> 人<span id="what"></span></div></div>
 <div class="desks">{{DESKS}}</div>
 <div class="aisle">― 一緒に動く仲間 ―</div><div class="desks">{{PDESKS}}</div>
 <p class="key">Muse 1・2＝7:00〜22:30 の決まった時刻／Muse 3＝6:30・12:30・18:30・21:30／Obsidian＝Muse が書く朝と Claude Code が読む 8:00・23:55／GitHub＝1日中（毎時5分の投稿・3:00 見回り・5:00 下準備）。<br>8:00＝朝の回／20:00＝今日のタスク／21:00〜＝制作（月・水・金・日）／23:55〜1:55＝会議（33人全員）／3:00＝夜中の見回り（32）</p></div>
+<h2>33人の役割（1人ずつ）</h2>
+<div class="grid">{{CARDS}}</div>
+<h2>一緒に動く仲間（Muse 1〜3・Obsidian・GitHub）</h2><div class="grid">{{PCARDS}}</div>
 </div><script>
 const MAKE=[0,1,3,5];
 function tick(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));let h=n.getHours()+n.getMinutes()/60;const dow=n.getDay();
