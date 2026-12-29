@@ -84,3 +84,15 @@ checked_at,what,secret,token_set,id_set,ok,account,id_match,note
 2026-12-28 04:13,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,yes,yes,yes,都会での運動スポーツイベント,yes,graph.facebook.com
 2026-12-28 04:13,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,yes,飲食店のイベント,yes,graph.facebook.com
 2026-12-28 04:13,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
+2026-12-29 08:59,Instagram 食事・AI,INSTAGRAM_ACCESS_TOKEN_ACC1,yes,yes,yes,kkbirthday0129,yes,graph.facebook.com
+2026-12-29 08:59,Threads スポーツ,THREADS_ACCESS_TOKEN,yes,-,yes,macachette_sports,-,graph.threads.net
+2026-12-29 08:59,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
+2026-12-29 08:59,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,yes,yes,yes,都会での運動スポーツイベント,yes,graph.facebook.com
+2026-12-29 08:59,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Unsupported get request. Object with ID '61563357802722' does not exist, cannot be loaded due to missing permissions, or"
+2026-12-29 08:59,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
+2026-12-30 06:38,Instagram 食事・AI,INSTAGRAM_ACCESS_TOKEN_ACC1,yes,yes,yes,kkbirthday0129,yes,graph.facebook.com
+2026-12-30 06:38,Threads スポーツ,THREADS_ACCESS_TOKEN,yes,-,yes,macachette_sports,-,graph.threads.net
+2026-12-30 06:38,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
+2026-12-30 06:38,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,yes,yes,yes,都会での運動スポーツイベント,yes,graph.facebook.com
+2026-12-30 06:38,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Unsupported get request. Object with ID '61563357802722' does not exist, cannot be loaded due to missing permissions, or"
+2026-12-30 06:38,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
