@@ -26,6 +26,9 @@ jobs:
       - name: make image
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           PROMPT: ${{ inputs.prompt }}
           NAME: ${{ inputs.name }}
           BATCH: ${{ inputs.batch }}

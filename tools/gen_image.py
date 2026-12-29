@@ -46,6 +46,58 @@ def generate(prompt, out, key=None, refs=None, rule=None):
     sys.exit("画像が返ってこなかった：" + json.dumps(d)[:300])
 
 
+# ---- 代わりの AI（12/29 社長「それぞれが切れたら変わりを行う」）----
+# 順番：Gemini → Cloudflare Workers AI → Hugging Face → Pollinations（鍵なし）。どれも無料の枠。
+# 見本の絵をまねできるのは Gemini だけ。見本が要る絵（スタンプ・キャラクター）は Gemini で止まったら Canva（手）に回し、ほかの AI には回さない。
+def _cloudflare(prompt, out):
+    acc, tok = os.environ.get("CF_ACCOUNT_ID", ""), os.environ.get("CF_API_TOKEN", "")
+    if not (acc and tok): raise RuntimeError("Cloudflare の鍵なし")
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                                 data=json.dumps({"prompt": prompt}).encode(), method="POST",
+                                 headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+    d = json.load(urllib.request.urlopen(req, timeout=120))
+    img = (d.get("result") or {}).get("image")
+    if not img: raise RuntimeError("Cloudflare：画像なし " + json.dumps(d)[:200])
+    open(out, "wb").write(base64.b64decode(img))
+
+
+def _huggingface(prompt, out):
+    tok = os.environ.get("HF_TOKEN", "")
+    if not tok: raise RuntimeError("Hugging Face の鍵なし")
+    req = urllib.request.Request("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+                                 data=json.dumps({"inputs": prompt}).encode(), method="POST",
+                                 headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+    b = urllib.request.urlopen(req, timeout=180).read()
+    if b[:4] not in (b"\x89PNG", b"\xff\xd8\xff\xe0", b"\xff\xd8\xff\xe1") and not b.startswith(b"\xff\xd8"):
+        raise RuntimeError("Hugging Face：画像でない " + b[:150].decode("utf-8", "ignore"))
+    open(out, "wb").write(b)
+
+
+def _pollinations(prompt, out, w=1024, h=1024):
+    import urllib.parse
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width={w}&height={h}&nologo=true&private=true"
+    b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "image-client"}), timeout=180).read()
+    if not (b.startswith(b"\x89PNG") or b.startswith(b"\xff\xd8")): raise RuntimeError("Pollinations：画像でない")
+    open(out, "wb").write(b)
+
+
+def generate_any(prompt, out, refs=None, rule=None):
+    """切れたら次へ。見本つき（refs）の時は Gemini だけ。どれで作ったかを返す。"""
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    full = (RULE if rule is None else rule) + prompt
+    tries = [("Gemini", lambda: generate(prompt, out, None, refs, rule))]
+    if not refs:
+        tries += [("Cloudflare", lambda: _cloudflare(full, out)), ("HuggingFace", lambda: _huggingface(full, out)),
+                  ("Pollinations", lambda: _pollinations(full, out))]
+    errs = []
+    for name, f in tries:
+        try:
+            f(); print(f"作った（{name}）：{out}"); return name
+        except (SystemExit, Exception) as e:
+            errs.append(f"{name}：{e}"); print("次へ →", errs[-1][:160])
+    raise RuntimeError("全部だめ：" + " / ".join(x[:80] for x in errs))
+
+
 def batch(spec_path, out_dir, key=None, dry=False):
     """spec：{"ref": [見本の絵], "rule": "mascot" か省略, "items": [{"name": "15.png", "prompt": "..."}]}"""
     spec = json.load(open(spec_path, encoding="utf-8"))
@@ -59,8 +111,8 @@ def batch(spec_path, out_dir, key=None, dry=False):
         if dry:
             done.append(out); continue
         try:
-            generate(it["prompt"], out, key, refs, rule); done.append(out)
-        except SystemExit as e:
+            generate_any(it["prompt"], out, refs, rule); done.append(out)
+        except Exception as e:
             print("できなかった：", it["name"], e)
     print(f"{len(done)}/{len(spec['items'])} 枚")
     return done
@@ -77,4 +129,4 @@ if __name__ == "__main__":
     if a[:1] == ["--batch"] and len(a) >= 3:
         batch(a[1], a[2]); sys.exit(0)
     if len(a) < 2: sys.exit(__doc__)
-    generate(a[0], a[1])
+    generate_any(a[0], a[1])

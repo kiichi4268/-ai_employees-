@@ -145,7 +145,7 @@
 - 新しい環境では最初に `bash studio/setup_studio.sh`。実写の素材はリポジトリに無い（Drive「00_共通素材」か社長の zip）。
 - ストーリー：`studio/make_briefs_*.py` で制作メモ → `python3 studio/brief.py --post メモ.json`。リール：`studio/make_r_simple.py`。出力は `studio/out/`（コミットしない）、完成品だけ `content/instagram/media/`。
 - **GitHub から入れた道具（12/26 社長「全部入れて」・マカシェット用に直した）**：スキル `image-annotations`（画像に枠・矢印・日本語ラベル。GIF の注釈の決まり）・`generate-image`（Gemini で AI 画像。鍵は Secrets、作るのは Actions の gemini_image）・`excalidraw-diagram-generator`・`draw-io-diagram-generator`（社長や Muse があとで手で直す図だけ。見せる時は PNG）。数字・英字用フォント Mona Sans／Hubot Sans（setup_studio.sh が入れる・日本語は無い）。アイコンは `tools/octicon.py`（Octicons・MIT）。どれも顔隠しが先・字は日本語・色はマカシェットの色。
-- **見本→型（12/29 社長「一度 AI エージェントで作り、その後は AI 社員で」）**：新しい絵柄・デザインは、最初の1回だけ絵を描ける AI（Canva・Gemini・vidIQ）で見本を作る。そのあとは AI 社員（Claude Code）が、見本の色・字・余白・動きをコードの型（studio/ のテンプレート）にして毎回作る。新しいポーズなど絵そのものが要る時だけ、見本を渡して `tools/gen_image.py --batch` で描かせる。描かせる順番は Gemini → Canva → 無料のほかの AI → vidIQ（有料クレジット・最後の手段・12/29 社長）。
+- **見本→型（12/29 社長「一度 AI エージェントで作り、その後は AI 社員で」）**：新しい絵柄・デザインは、最初の1回だけ絵を描ける AI（Canva・Gemini・vidIQ）で見本を作る。そのあとは AI 社員（Claude Code）が、見本の色・字・余白・動きをコードの型（studio/ のテンプレート）にして毎回作る。新しいポーズなど絵そのものが要る時だけ、見本を渡して `tools/gen_image.py --batch` で描かせる。描かせる順番は Gemini → Cloudflare → Hugging Face → Pollinations（鍵なし）→ Canva → vidIQ（有料・最後の手段）。切れたら次へ自動で回る（`tools/gen_image.py`・12/29 社長）。見本をまねできるのは Gemini と Canva だけなので、キャラクターの絵はほかに回さない。GitHub で見つけた予備：Pollinations（MIT）・fastsdcpu（MIT・CPU で動く Stable Diffusion。Actions で動かせるか今後試す）。
 - 色：TEAL (24,160,178)／YEL (255,236,30)／NAVY (20,42,92)。種目の色は、バド＝緑、バレー＝オレンジ、卓球・野球＝青。
 
 ## 10. 決まった事（12/27 社長）・まだの事
