@@ -124,6 +124,8 @@ def plan(today=None):
     other = ""  # ほかの予約（Threads・Facebook など）が使う名前は外さない
     for f in glob.glob("content/**/*.json", recursive=True):
         if not f.startswith(POSTS): other += open(f, encoding="utf-8", errors="ignore").read()
+    for f in glob.glob("社長用/*.md") + glob.glob("docs/**/*.md", recursive=True):  # 社長が手で出す X の原稿のリンクも守る
+        other += open(f, encoding="utf-8", errors="ignore").read()
     out = [os.path.basename(m) for m in media_files() if os.path.basename(m) not in future
            and os.path.basename(m) not in other
            and os.path.basename(m)[:10] < today[:10]]
