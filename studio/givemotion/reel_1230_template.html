@@ -1,0 +1,54 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30">
+<head><meta charset="utf-8">
+<style>
+ :root{--teal:rgb(24,160,178);--yel:rgb(255,236,30);--navy:rgb(20,42,92)}
+ body{background:var(--navy);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:900}
+ .scene{display:grid;place-items:center;padding:260px 80px 360px}
+ .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
+ .stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center}
+ h1{margin:0;font-size:112px;line-height:1.15;text-shadow:0 6px 24px #000a}
+ .y{color:var(--yel)}
+ p{margin:0;font-size:56px;font-weight:700;line-height:1.4;text-shadow:0 4px 16px #000a}
+ .pill{background:var(--teal);padding:18px 44px;border-radius:60px;font-size:52px}
+ .steps{display:flex;flex-direction:column;gap:26px}
+ .step{background:#ffffffee;color:var(--navy);padding:22px 40px;border-radius:24px;font-size:56px;text-align:left}
+</style></head>
+<body>
+<main data-sequence data-transition="push-up 0.5">
+ <section class="scene" data-duration="3.6" data-camera="push 1.06">
+  <div class="bg" style="background-image:url(bg1.jpg)"></div>
+  <div class="stack">
+   <div class="pill" data-enter="fade-up 0.5">1/6(水) 18:00-21:00</div>
+   <h1 data-split="chars" data-enter="rise 0.6 0.2" data-stagger="0.04">今年最初の運動は<br><span class="y">バドミントン</span></h1>
+  </div>
+ </section>
+ <section class="scene" data-duration="3.4" data-camera="pull 1.06">
+  <div class="bg" style="background-image:url(bg2.jpg)"></div>
+  <div class="stack">
+   <h1 data-enter="rise 0.6">1人で来る人が<br><span class="y">ほとんど</span></h1>
+   <p data-enter="fade-up 0.5 0.6">初心者7割・経験者3割くらい</p>
+  </div>
+ </section>
+ <section class="scene" data-duration="4.2" data-camera="push 1.05">
+  <div class="bg" style="background-image:url(bg3.jpg)"></div>
+  <div class="stack">
+   <h1 data-enter="rise 0.5">当日は<span class="y">4つ</span>だけ</h1>
+   <div class="steps" data-enter="pop 0.4 0.4" data-stagger="0.45">
+    <div class="step">① 受付で名前を伝えて、支払う</div>
+    <div class="step">② ストレッチ・基礎練習</div>
+    <div class="step">③ シャッフルゲーム</div>
+    <div class="step">④ 片付けて解散</div>
+   </div>
+  </div>
+ </section>
+ <section class="scene" data-duration="3.6" data-camera="pull 1.05">
+  <div class="bg" style="background-image:url(bg4.jpg)"></div>
+  <div class="stack">
+   <p data-enter="fade-up 0.5">代々木の杜（南新宿駅から徒歩5分）</p>
+   <h1 data-enter="rise 0.6 0.3">参加費<span class="y">1,500円</span></h1>
+   <div class="pill" data-enter="pop 0.5 0.9">予約は公式LINEから</div>
+  </div>
+ </section>
+</main>
+</body></html>
