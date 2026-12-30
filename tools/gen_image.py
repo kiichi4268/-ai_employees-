@@ -8,7 +8,7 @@
   python3 tools/gen_image.py --self-test
 決まり：人を描く時は顔をはっきり描かない（後ろ姿・手元・道具・遠景）。「※画像はイメージです」は画像に入れず、キャプションだけに書く（12/27 社長）。
 """
-import base64, json, os, sys, urllib.request
+import base64, json, os, sys, urllib.request, urllib.error
 
 MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 RULE = ("No readable faces: show people only from behind, hands, equipment, or far away. "
@@ -42,7 +42,11 @@ def generate(prompt, out, key=None, refs=None, rule=None):
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
                                  data=json.dumps(body).encode(), method="POST",
                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"})
-    d = json.load(urllib.request.urlopen(req, timeout=120))
+    try:
+        d = json.load(urllib.request.urlopen(req, timeout=120))
+    except urllib.error.HTTPError as e:   # 429 の中身（回数の上限か・無料の枠が 0 か）を見えるように（12/30）
+        msg = e.read().decode("utf-8", "replace")[:400]
+        raise RuntimeError(f"HTTP {e.code}：{msg}")
     if d.get("promptFeedback", {}).get("blockReason"):
         sys.exit("止められた：" + d["promptFeedback"]["blockReason"])
     for c in d.get("candidates", []):
