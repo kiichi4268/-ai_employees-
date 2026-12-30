@@ -25,4 +25,28 @@ EPISODES = [
    dict(who="ai", say=[("ai", "あえて逆の\n案を出します")]),
    dict(who="both", say=[("boss", "それ、\nいいね"), ("ai", "採用です！")], mood="happy"),
  ], "AIに任せない3つのこと"),
+ (4, "AIに任せない3つのこと", [
+   dict(who="both", say=[("ai", "全部、ぼくに\n任せてください！"), ("boss", "全部は\nだめ")], mood="happy"),
+   dict(who="boss", say=[("narr", "1つめ：日程と会場を決めるのは人")]),
+   dict(who="ai", say=[("narr", "2つめ：分からない事を\nうめない（「不明」と書く）")]),
+   dict(who="boss", say=[("narr", "3つめ：出す・出さないの\n最後のOKは人")]),
+   dict(who="both", say=[("ai", "それ以外は？"), ("boss", "どんどん\nお願い")], mood="happy"),
+   dict(who="ai", say=[("narr", "任せない所を決めたら、\n安心して任せられた")], mood="happy"),
+ ], "AIに毎晩、数字をつけさせたら"),
+ (5, "AIに毎晩、数字をつけさせたら", [
+   dict(who="ai", say=[("narr", "毎晩23:55、AIが今日の数字をシートにつける")], mood="happy"),
+   dict(who="both", say=[("ai", "見た人、\n下がりました…"), ("boss", "ごまかさないで\nえらい")], mood="oops"),
+   dict(who="both", say=[("boss", "何が\n足りなかった？"), ("ai", "出した本数が\n少なかったです")]),
+   dict(who="ai", say=[("narr", "明日の目標は「昨日と今日の高い方＋100」")]),
+   dict(who="ai", say=[("ai", "明日は1つだけ\n変えてみます")]),
+   dict(who="both", say=[("boss", "下がった日ほど\n学べるね"), ("ai", "はい！")], mood="happy"),
+ ], "満員の回を、出す前に止める"),
+ (6, "満員の回を、出す前に止める", [
+   dict(who="ai", say=[("narr", "12/29のバドは、定員をこえて募集を止めた")]),
+   dict(who="ai", say=[("ai", "止めます！")], mood="oops", fx=True),
+   dict(who="both", say=[("boss", "どうしたの？"), ("ai", "その回の告知、\n予約に残ってます")], mood="oops"),
+   dict(who="ai", say=[("narr", "シートに「満員」と入った回は、出す前に止まる決まり")]),
+   dict(who="both", say=[("boss", "来られない人に\n案内しないで済んだ"), ("ai", "よかった")], mood="happy"),
+   dict(who="ai", say=[("narr", "次の回の案内に差し替える")], mood="happy"),
+ ], "AIの1年をふり返ったら"),
 ]
