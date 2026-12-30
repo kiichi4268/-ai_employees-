@@ -222,6 +222,8 @@ def ledger(p, w):
                 m = re.search(re.escape(k) + r"[^\n]{0,14}?徒歩約?(\d+)", body)
                 if m and d.get("minutes", {}).get(k) and m.group(1) != d["minutes"][k]:
                     w["15"].append((6, f"駅と徒歩：{v} の {k} からの分数が公式（{d['minutes'][k]}分）と違う"))
+                if re.search(re.escape(k) + r"[^\n]{0,6}?すぐ", body) and d.get("minutes", {}).get(k, "1") not in ("1", "2"):
+                    w["15"].append((6, f"駅と徒歩：{v} を「{k}…すぐ」と書いている（公式は徒歩{d['minutes'][k]}分・12/30）"))
             break
     # 6.5 中止・募集終了（12/26 社長：イベント状況の「手動の切り替え」）：その回を告知していたら出さない
     for e in _data("event_status.json").get("events", []):

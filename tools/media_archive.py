@@ -69,7 +69,7 @@ def upload():
         ensure(tag); have = assets(tag) or {}
         for p, name, clobber in items:
             if name in have and (not clobber or have[name] == os.path.getsize(p)): continue
-            tmp = f"/tmp/ma_{name}"
+            os.makedirs("/tmp/ma", exist_ok=True); tmp = f"/tmp/ma/{name}"  # 名前は元のまま（12/30：前は ma_ が付いて verify が全部「違う」になった）
             subprocess.run(["cp", p, tmp], check=True)
             gh("release", "upload", tag, tmp, "--clobber"); n += 1
     print(f"置いた：{n} 個")
