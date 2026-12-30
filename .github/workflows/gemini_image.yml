@@ -13,6 +13,10 @@ on:
         description: "見本をまねして何枚も作る時の指示ファイル（例 data/stamp_poses.json）"
         required: false
         default: ""
+      rule:
+        description: "決まり：空＝顔を描かない（いつもの）／manga＝漫画の人物（顔を描く）／mascot"
+        required: false
+        default: ""
       name:
         description: "ファイル名（.png まで）"
         required: true
@@ -35,8 +39,10 @@ jobs:
           PROMPT: ${{ inputs.prompt }}
           NAME: ${{ inputs.name }}
           BATCH: ${{ inputs.batch }}
+          RULE: ${{ inputs.rule }}
         run: |
           if [ -n "$BATCH" ]; then python3 tools/gen_image.py --batch "$BATCH" out/
+          elif [ -n "$RULE" ]; then python3 tools/gen_image.py "$PROMPT" "out/$NAME" --rule "$RULE"
           else python3 tools/gen_image.py "$PROMPT" "out/$NAME"; fi
       - name: Releases にも置く（この作業場から成果物の置き場が見えないため・12/30）
         env:
