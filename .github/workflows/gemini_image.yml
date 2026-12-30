@@ -18,6 +18,9 @@ on:
         required: true
         default: "ai_image.png"
 
+permissions:
+  contents: write
+
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -35,6 +38,12 @@ jobs:
         run: |
           if [ -n "$BATCH" ]; then python3 tools/gen_image.py --batch "$BATCH" out/
           else python3 tools/gen_image.py "$PROMPT" "out/$NAME"; fi
+      - name: Releases にも置く（この作業場から成果物の置き場が見えないため・12/30）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ai-images >/dev/null 2>&1 || gh release create ai-images --title ai-images --notes "AI で作った見本の絵（gemini_image.yml）。顔のある人物は AI 制作の架空の人物だけ。"
+          for f in out/*; do [ -f "$f" ] && gh release upload ai-images "$f" --clobber; done
       - uses: actions/upload-artifact@v4
         with:
           name: ai-image
