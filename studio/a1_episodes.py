@@ -96,5 +96,5 @@ EPISODES = [
    dict(who="ai", say=[("narr", "何もなければ、朝まで静か")], mood="happy"),
    dict(who="ai", say=[("narr", "朝は、その結果を読むだけで始められる")], mood="happy"),
    dict(who="both", say=[("boss", "朝が\n楽になった"), ("ai", "よかった")], mood="happy"),
- ], "駅から何分か、公式で確かめる"),
+ ], "新シリーズ『ハルトのAI入門』"),
 ]
