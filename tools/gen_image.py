@@ -4,6 +4,7 @@
 この作業場に鍵が無い時は、GitHub Actions の gemini_image.yml（手で動かす）で作り、成果物（artifact）を受け取る。
   python3 tools/gen_image.py "プロンプト" studio/out/ai_xxx.png [--size 1080x1350]
   python3 tools/gen_image.py --batch data/stamp_poses.json out/   （見本の絵をまねして何枚も作る・12/29 社長「最初は Canva、そのあとは真似して」）
+  python3 tools/gen_image.py "プロンプト" out/x.png --rule manga   （漫画の人物・顔を描く・12/30）
   python3 tools/gen_image.py --self-test
 決まり：人を描く時は顔をはっきり描かない（後ろ姿・手元・道具・遠景）。「※画像はイメージです」は画像に入れず、キャプションだけに書く（12/27 社長）。
 """
@@ -16,6 +17,13 @@ RULE = ("No readable faces: show people only from behind, hands, equipment, or f
 
 MASCOT_RULE = ("Keep the exact same character design, colors, proportions and drawing style as the reference image. "
                "Plain pure white background, full body, no text, no letters, no logos except the one on the hoodie. ")
+
+
+# 漫画の人物（12/30 社長：マスターとハルトは AI 制作の架空の人物なので顔を描く・作者の人物や絵はまねしない）
+MANGA_RULE = ("Original fictional characters only (do not copy any existing artist, anime or manga character). "
+              "Japanese anime manga style, clean detailed linework, soft cel shading, expressive faces drawn clearly. "
+              "No text, no letters, no speech bubbles, no logos, no watermarks. ")
+RULES = {"mascot": MASCOT_RULE, "manga": MANGA_RULE}
 
 
 def _img_part(path):
@@ -75,7 +83,7 @@ def _huggingface(prompt, out):
 
 def _pollinations(prompt, out, w=1024, h=1024):
     import urllib.parse
-    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width={w}&height={h}&nologo=true&private=true"
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width={w}&height={h}&nologo=true&private=true&model=flux"
     b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "image-client"}), timeout=180).read()
     if not (b.startswith(b"\x89PNG") or b.startswith(b"\xff\xd8")): raise RuntimeError("Pollinations：画像でない")
     open(out, "wb").write(b)
@@ -102,7 +110,7 @@ def batch(spec_path, out_dir, key=None, dry=False):
     """spec：{"ref": [見本の絵], "rule": "mascot" か省略, "items": [{"name": "15.png", "prompt": "..."}]}"""
     spec = json.load(open(spec_path, encoding="utf-8"))
     refs = spec.get("ref", [])
-    rule = MASCOT_RULE if spec.get("rule") == "mascot" else None
+    rule = RULES.get(spec.get("rule"))
     for r in refs:
         assert os.path.exists(r), "見本が無い：" + r
     done = []
@@ -128,5 +136,8 @@ if __name__ == "__main__":
         print("self-test OK"); sys.exit(0)
     if a[:1] == ["--batch"] and len(a) >= 3:
         batch(a[1], a[2]); sys.exit(0)
+    rule = None
+    if "--rule" in a:
+        i = a.index("--rule"); rule = RULES[a[i + 1]]; a = a[:i] + a[i + 2:]
     if len(a) < 2: sys.exit(__doc__)
-    generate_any(a[0], a[1])
+    generate_any(a[0], a[1], rule=rule)
