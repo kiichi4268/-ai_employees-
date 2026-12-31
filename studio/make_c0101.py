@@ -80,7 +80,7 @@ c = bg("ceiling"); head(c, "当日は", "こんな流れ", seed=7)
 y = 330
 for i, (t, s) in enumerate([("受付", "名前を伝えて参加費を払う"), ("ストレッチ・基礎練習", "体をほぐしてから"),
                             ("シャッフルゲーム", "メンバーを入れ替えて試合"), ("片付け → 解散", "終わったらそのまま解散")]):
-    r = step_row(i + 1, t, s, color=BLUE); put(c, r, W / 2, y); y += r.height - 20
+    r = step_row(i + 1, t, s, color=BLUE, sub_size=46, sub_color=NAVY); put(c, r, W / 2, y); y += r.height - 20
 save7(c, 5)
 
 # 6 種目えらび
@@ -88,14 +88,14 @@ c = bg("court"); head(c, "1月は", "5種目から選べる", seed=8)
 y = 330
 for i, (t, s) in enumerate([("バドミントン", "1/6・1/9・1/15・1/20"), ("卓球", "1/9・1/16"), ("バレーボール", "1/10"),
                             ("野球", "1/10・1/24"), ("フットサル", "1/24")]):
-    r = small(step_row(i + 1, t, s, color=GRN), .9); put(c, r, W / 2, y); y += r.height - 14
+    r = small(step_row(i + 1, t, s, color=GRN, sub_size=46, sub_color=NAVY), .84); put(c, r, W / 2, y); y += r.height - 16
 save7(c, 6)
 
 # 7 申し込みから当日まで
 c = bg("play_vb", blur=0, dark=0.6); head(c, "申し込みは", "2ステップ", seed=9)
 y = 360
 for i, (t, s) in enumerate([("公式LINEから申し込む", "プロフィールのリンクから1タップ"), ("当日、受付で名前を伝える", "参加費1,500円を払うだけ")]):
-    r = step_row(i + 1, t, s, color=LINE_GREEN); put(c, r, W / 2, y); y += r.height - 10
+    r = step_row(i + 1, t, s, color=LINE_GREEN, sub_size=46, sub_color=NAVY); put(c, r, W / 2, y); y += r.height - 10
 save7(c, 7)
 
 # 8 CTA
