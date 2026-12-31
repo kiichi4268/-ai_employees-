@@ -46,10 +46,10 @@ def num_badge(n, color=TEAL, s=110):
     d.ellipse((0, 0, s - 1, s - 1), fill=color); t = text_img(str(n), F(BLACK, 62), WHITE)
     im.alpha_composite(t, ((s - t.width) // 2, (s - t.height) // 2 - 4)); return im
 
-def step_row(n, text, sub=None, w=960, color=TEAL):
+def step_row(n, text, sub=None, w=960, color=TEAL, sub_size=36, sub_color=(70, 90, 120)):
     b = num_badge(n, color, 100)
     t = fit(text_img(text, F(BLACK, 52), NAVY), w - 190)
-    s = fit(text_img(sub, F(BOLD, 36), (70, 90, 120)), w - 190) if sub else None
+    s = fit(text_img(sub, F(BOLD, sub_size), sub_color), w - 190) if sub else None
     h = max(124, t.height + (s.height + 6 if s else 0) + 40)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 30, fill=(255, 255, 255, 246))

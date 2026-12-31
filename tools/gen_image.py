@@ -106,7 +106,7 @@ def generate_any(prompt, out, refs=None, rule=None):
         try:
             f(); print(f"作った（{name}）：{out}"); return name
         except (SystemExit, Exception) as e:
-            errs.append(f"{name}：{e}"); print("次へ →", errs[-1][:160])
+            errs.append(f"{name}：{e}"); print("次へ →", errs[-1][:600])
     raise RuntimeError("全部だめ：" + " / ".join(x[:80] for x in errs))
 
 
