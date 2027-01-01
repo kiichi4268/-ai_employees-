@@ -108,3 +108,9 @@ checked_at,what,secret,token_set,id_set,ok,account,id_match,note
 2027-01-01 06:06,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,yes,yes,yes,都会での運動スポーツイベント,yes,graph.facebook.com
 2027-01-01 06:06,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Unsupported get request. Object with ID '61563357802722' does not exist, cannot be loaded due to missing permissions, or"
 2027-01-01 06:06,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
+2027-01-02 06:29,Instagram 食事・AI,INSTAGRAM_ACCESS_TOKEN_ACC1,yes,yes,yes,kkbirthday0129,yes,graph.facebook.com
+2027-01-02 06:29,Threads スポーツ,THREADS_ACCESS_TOKEN,yes,-,yes,macachette_sports,-,graph.threads.net
+2027-01-02 06:29,Threads 食事・AI,THREADS_ACCESS_TOKEN_ACC1,yes,-,yes,kkbirthday0129,-,graph.threads.net
+2027-01-02 06:29,Facebook スポーツ,FACEBOOK_PAGE_TOKEN,yes,yes,yes,都会での運動スポーツイベント,yes,graph.facebook.com
+2027-01-02 06:29,Facebook 食事・AI,FACEBOOK_PAGE_TOKEN_ACC1,yes,yes,no,,,"graph.facebook.com: Unsupported get request. Object with ID '61563357802722' does not exist, cannot be loaded due to missing permissions, or"
+2027-01-02 06:29,YouTube スポーツ,YOUTUBE_REFRESH_TOKEN,yes,-,no,,-,google: Bad Request
