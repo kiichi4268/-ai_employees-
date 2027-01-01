@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会議のテーマ一覧</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#f3f5f9;--surface:#fff;--fg:#142a5c;--muted:#56637f;--line:#d6dceb;--accent:#18a0b2;--hi:#ffec1e;--warn:#d9480f;--ok:#1f9d55;
+--display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#0c1630;--surface:#14234a;--fg:#e8edf8;--muted:#a6b2cf;--line:#2a3b66;--accent:#3cc4d6;--warn:#ff8a5c;--ok:#4cd38a}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;padding:0 16px 40px}
+.wrap{max-width:1020px;margin:0 auto}
+header{padding:28px 0 8px}
+.eyebrow{display:inline-block;background:var(--accent);color:#fff;font-weight:900;padding:2px 12px;font-size:13px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:12px 0 8px}
+h1 em{font-style:normal;background:var(--hi);color:#142a5c;padding:0 .15em}
+.lead{color:var(--muted);margin:0}
+section{margin-top:36px}
+h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:28px;height:10px;background:var(--hi);transform:skewX(-20deg);flex:none}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:10px;overflow:hidden;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.d{font-weight:900;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+td.t{font-weight:900}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.tag.now{background:#1c6fd1;border-color:#1c6fd1;color:#fff}.tag.wait{background:#ffe14a;border-color:#e0b800;color:#142a5c}.tag.done{background:var(--ok);border-color:var(--ok);color:#fff}
+ol.th{margin:0;padding-left:1.3em}ol.th li{margin:0 0 2px}.tag.kari{background:#e8f4ff;border-color:#7fbcff;color:#142a5c}.tag.fix{background:#ffe14a;border-color:#e0b800;color:#142a5c}
+.note{background:var(--surface);border-left:6px solid var(--accent);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:15px}
+</style></head><body><div class="wrap">
+<header><span class="eyebrow">毎晩 23:55 の会議</span>
+<h1>これから<em>会議のテーマ</em>一覧</h1>
+<p class="lead"><b>毎晩、この一覧のその日の行が会議のテーマです。一覧を直すのは週1回・日曜だけ</b>（日曜 21:30 に Muse 1・2・3、同じ日に Claude Code が案を出し、23:55 に4人分を全部入れる。採用・不採用は社長が決める）。大きいテーマは1晩3個まで。決まらなかったテーマは次の晩へ。早く終わったら 1:55 まで「早く終わった時の小さなテーマ」を上から話します。（1/1 更新・1月分を前倒しで入れた）</p></header>
+
+<section><h2>1月の一覧（日付順）</h2>
+<p class="sub">毎日3つまで。<b>決まり</b>＝前の会議で日付を決めた物／<b>仮</b>＝前倒しで入れた物（出した人の案は全部テーマに入れ、採用・不採用は「社長の判断」に社長が書く）。2つしか無い日は、その日の数字から1つ足します。</p>
+<div class="scroll"><table>
+<tr><th>日付</th><th>テーマ（3つまで）</th><th>材料を出す人</th><th>状態</th><th>社長の判断</th></tr>
+<tr><td class="d">1/1(金)</td><td><ol class="th"><li>12月の振り返り（1か月分）</li><li>Muse 1・2・3 との往復を、ずれなく回す</li><li>今後の運用方針（Muse と指示を往復して更新を速く・2027年12月 月25万円）</li></ol></td><td>Claude Code・Muse 1〜3</td><td><span class="tag now">今夜</span></td><td></td></tr>
+<tr><td class="d">1/2(土)</td><td><ol class="th"><li>荒木さん説明会（17:00）の結果と次の一手・1/6 バドの集客</li><li>1/6 バド あと4日：8:00 ①の反応</li><li>Muse 3 との往復1日目の答え合わせ</li></ol></td><td>Muse 1・Muse 3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/3(日)</td><td><ol class="th"><li>週の振り返り（12/28〜1/3）</li><li>カレー会の告知：3つのサイトで日時・中止がそろっているか</li><li>1/4〜1/10 の Threads スポーツ（20:00 1日1本）</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/4(月)</td><td><ol class="th"><li>1/7 カルーセル2本（スポーツ・食事の共同投稿）の仕上げ</li><li>今週のリール3本</li><li>1/5 の CW 面談（かにゃにゃさん）の準備</li></ol></td><td>Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/5(火)</td><td><ol class="th"><li>1日7回（B）に進むか</li><li>Pinterest を続けるか</li><li>19:00 ③「LINE で 1月の10回の日程」は効いたか（LINE +5）</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+<tr><td class="d">1/6(水)</td><td><ol class="th"><li>1/6 バドの結果と写真3枚</li><li>昼カレー会の申込</li><li>1/9 卓球・バドの告知</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+<tr><td class="d">1/7(木)</td><td><ol class="th"><li>木曜カルーセル「初めての○○、何に困る？」の保存</li><li>夜カレー会</li><li>1/9・1/10 の前の日の告知</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/8(金)</td><td><ol class="th"><li>Threads 食事・AI の PR 1本目（12:00）の反応</li><li>翌週（1/11〜1/17）のストーリー</li><li>1/10 野球・バレーの集客</li></ol></td><td>Muse 1・Muse 3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/9(土)</td><td><ol class="th"><li>卓球・バド2つの開催の結果・写真</li><li>1/10 の前の日の告知</li><li>CW・ココナラの1週間の動き</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/10(日)</td><td><ol class="th"><li>週の振り返り（1/4〜1/10）</li><li>野球・バレーの結果</li><li>昼カレー会</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/11(月)</td><td><ol class="th"><li>ロボット漫画シリーズ1 最終回の反応・「ハルトのAI入門」を始める準備</li><li>1/15 平日お昼のバドの集客</li><li>1/12 の CW 面談の準備</li></ol></td><td>Muse 3・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/12(火)</td><td><ol class="th"><li>CW 面談（1/12 20:00）の結果</li><li>ハルトのAI入門 1話の見本</li><li>1/16 卓球の集客</li></ol></td><td>Muse 1・Muse 3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/13(水)</td><td><ol class="th"><li>昼カレー会</li><li>平日お昼のバドは人が来にくい？（1/15）</li><li>note 有料の売れ行き</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/14(木)</td><td><ol class="th"><li>木曜カルーセルの反応</li><li>夜カレー会</li><li>1/15 の前の日の告知</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/15(金)</td><td><ol class="th"><li>平日お昼のバドの結果</li><li>翌週（1/18〜1/24）のストーリー</li><li>1/16 の前の日の告知</li></ol></td><td>Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/16(土)</td><td><ol class="th"><li>卓球の結果</li><li>1/20 バドの集客</li><li>月の半分の収益（目標 1.1万）</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/17(日)</td><td><ol class="th"><li>写真を3枚にした効果・Threads の平均</li><li>週の振り返り（1/11〜1/17）</li><li>1/24 フットサル・野球の集客</li></ol></td><td>Muse 2・Muse 3</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+<tr><td class="d">1/18(月)</td><td><ol class="th"><li>リールを問いで始めた形は効いたか（平均視聴 4秒）</li><li>1/19 の CW 面談の準備</li><li>2月の日程の入力（社長・25日ごろ）の確認</li></ol></td><td>Muse 1</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+<tr><td class="d">1/19(火)</td><td><ol class="th"><li>CW 面談の結果</li><li>1/20 の前の日の告知</li><li>LINE スタンプの審査</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/20(水)</td><td><ol class="th"><li>バドの結果</li><li>昼カレー会</li><li>1/24 フットサルの集客</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/21(木)</td><td><ol class="th"><li>食事の共同投稿で新しい人に届いたか（リーチ 10）</li><li>夜カレー会</li><li>木曜カルーセルの反応</li></ol></td><td>Muse 1</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+<tr><td class="d">1/22(金)</td><td><ol class="th"><li>翌週（1/25〜1/31）のストーリー</li><li>2月の告知を始める準備</li><li>1/24 の集客の後押し</li></ol></td><td>Muse 2・Muse 3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/23(土)</td><td><ol class="th"><li>1/24 の前の日の告知</li><li>2月の YouTube・TikTok 自動化の準備（一度にやらない）</li><li>CW・ココナラの1週間の動き</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/24(日)</td><td><ol class="th"><li>週の振り返り（1/18〜1/24）</li><li>フットサル・野球の結果</li><li>昼カレー会</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/25(月)</td><td><ol class="th"><li>2月の日程 → 告知の準備</li><li>1月の収益の見込み</li><li>今週のリール</li></ol></td><td>Muse 1・Muse 2</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/26(火)</td><td><ol class="th"><li>2月の集客の型（1月に効いた物から）</li><li>Facebook 自動投稿の試し</li></ol></td><td>Muse 3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/27(水)</td><td><ol class="th"><li>昼カレー会</li><li>2月1週目の下書き</li><li>答え合わせ64の下準備</li></ol></td><td>Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/28(木)</td><td><ol class="th"><li>1/28 バドは中止：どこにも告知が出ていないか</li><li>夜カレー会</li><li>木曜カルーセルの反応</li></ol></td><td>Muse 2・Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/29(金)</td><td><ol class="th"><li>翌週（2月）のストーリー</li><li>1月の振り返りの下準備</li></ol></td><td>Muse 1〜3</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/30(土)</td><td><ol class="th"><li>2月の計画（月ごとの計画表とくらべる）</li><li>CW・ココナラの1週間の動き</li></ol></td><td>Muse 1</td><td><span class="tag kari">仮</span></td><td></td></tr>
+<tr><td class="d">1/31(日)</td><td><ol class="th"><li>1月の振り返り・答え合わせ64</li><li>Threads の PR 投稿を続けるか（アフィのクリック）</li><li>週の振り返り（1/25〜1/31）</li></ol></td><td>Muse 1〜3</td><td><span class="tag fix">決まり</span></td><td></td></tr>
+</table></div></section>
+
+<section><h2>今夜（1/1 23:55）</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>テーマ</th><th>なぜ（数字・きっかけ・理由）</th><th>決める事</th><th>実行するとどう変わるか</th></tr>
+<tr><td class="d">1</td><td class="t">12月の振り返り（1か月分）</td><td>1/1 16:00 にやる予定がやれていない。12/31 IG スポーツ閲覧 211（457 に届かず）・Threads 食事・AI 閲覧 1,497</td><td>12月に効いた型と効かなかった型、1月に変える事1つ</td><td>効いた型に寄せて、1月の閲覧と LINE の増え方が上がる</td></tr>
+<tr><td class="d">2</td><td class="t">Muse 1・2・3 との往復を、ずれなく回す</td><td>Muse 3 宛ての連絡帳が 12/27 から止まっていた。Muse 1 の連絡帳が27万字で読むのが重い</td><td>どの回で・だれが・何を書くか。連絡帳を軽くする形</td><td>指示の抜けが0になる。読む時間が減り、その分を制作に回せる</td></tr>
+<tr><td class="d">3</td><td class="t">今後の運用方針</td><td>Muse 1・2・3 から指示がどんどん来て、こちらからも指示を送る形になった（1/1 社長）。これで更新の速さが上がる。最終の目的は 2027年12月に手取り月25万円（1月は 1.1万）</td><td>指示の受け渡し（だれが・いつ・どの形）、社長の判断の集め方、週1の一覧の直し方</td><td>決まるまでの時間が短くなり、投稿・提案・直しの回数が増える → 収益の1件目が早くなる</td></tr>
+</table></div></section>
+
+<section><h2>早く終わった時の小さなテーマ</h2>
+<p class="sub">大きいテーマ3つが早く終わったら、1:55 まで上から順に話す（1つ5〜10分）。話して決まった物は消し、決まらなかった物は「日付がまだのテーマ」へ戻す。この欄も4人（Muse 1・2・3・Claude Code）で考え、要る所はどんどん直す（1/2 の1回目と毎週日曜の案に入れる）。</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>テーマ</th><th>目安</th><th>決める事</th><th>どこからか</th></tr>
+<tr><td class="d">1</td><td class="t">Muse 1 の回をまとめる（7:00・7:30 を1回、22:18・22:30 を1回）</td><td>5分</td><td>まとめるか、今のままか</td><td>Muse 1（1/1）</td></tr>
+<tr><td class="d">2</td><td class="t">連絡帳を軽くする（上3日分だけ残し、古い分は控えへ）</td><td>5分</td><td>残す日数と、控えの置き場</td><td>Muse 1（27万字）</td></tr>
+<tr><td class="d">3</td><td class="t">Muse 1 の原稿の公式LINE を https://lin.ee/NjXjs5E に替える</td><td>5分</td><td>替えるか、今のままか</td><td>Muse 1（1/1）</td></tr>
+<tr><td class="d">4</td><td class="t">YouTube A2-43（1/4 の予定）が 1/1 にもう出ていた件</td><td>5分</td><td>だれが出したかの確かめ方と、次に同じ事が起きない決まり</td><td>Muse 2（1/1 No.137）</td></tr>
+<tr><td class="d">5</td><td class="t">「返事なし・未確認」の理由を7つから選んで書く形</td><td>5分</td><td>この形で始めるか</td><td>Muse 3（1/1）</td></tr>
+</table></div></section>
+
+<section><h2>日付がまだのテーマ（決まり待ち）</h2>
+<p class="sub">Muse 1・2・3 からの候補のうち、社長がまだ採用・不採用を決めていない物も、ここに入れています（1月の一覧と同じ物は入れない）。</p>
+<div class="scroll"><table>
+<tr><th>テーマ</th><th>いつ話すか</th><th>状態</th><th>どこからか</th></tr>
+<tr><td class="t">プロラインの作り直し</td><td>社長の新しい案が来たら</td><td><span class="tag wait">社長待ち</span></td><td>社長</td></tr>
+<tr><td class="t">決まった回ごとに新しい会話で始める形にするか</td><td>投稿時間が決まったら</td><td><span class="tag wait">社長待ち</span></td><td>社長の決め待ち</td></tr>
+<tr><td class="t">YouTube・TikTok の自動投稿</td><td>2月（一度にやらない）</td><td><span class="tag wait">2月</span></td><td>社長（12/28）</td></tr>
+<tr><td class="t">こくちーずプロの事前決済</td><td>3月ごろ</td><td><span class="tag wait">3月</span></td><td>社長（12/27）</td></tr>
+<tr><td class="t">Facebook の自動投稿</td><td>試しの投稿が2回続けて成功したら</td><td><span class="tag wait">待ち</span></td><td>社長（12/28）</td></tr>
+<tr><td class="t">note の売上の画面が開けない（パスワードの確認で止まる）→ 売れた数が分からない</td><td>次の日曜</td><td><span class="tag wait">社長の判断待ち</span></td><td>Muse 2（1/1 No.137）</td></tr>
+<tr><td class="t">TikTok で認証のスライダーが出て、出たかを確かめられない</td><td>次の日曜</td><td><span class="tag wait">社長の判断待ち</span></td><td>Muse 2（1/1 No.137）</td></tr>
+<tr><td class="t">イベントアプリの数字と、イベントボックスの必須項目</td><td>1/3 まで</td><td><span class="tag wait">社長の判断待ち</span></td><td>Muse 2（1/1 No.137）</td></tr>
+<tr><td class="t">見本の型（ランキング表・「新機能○選」）を、どの投稿に使うか</td><td>次の日曜</td><td><span class="tag wait">社長の判断待ち</span></td><td>Muse 3（1/1 18:30 見本）</td></tr>
+<tr><td class="t">Claude Code・Muse が良くなる情報（公式の更新・利用量を減らす方法）を定期的に</td><td>次の日曜</td><td><span class="tag wait">社長の判断待ち</span></td><td>Muse 3（1/1）</td></tr>
+</table></div></section>
+
+<div class="note">一覧を直すのは日曜だけ（1回目 1/3）。社長が足したいテーマは、チャットで「会議のテーマに〇〇」と言ってください。</div>
+</div></body></html>
