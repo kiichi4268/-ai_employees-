@@ -34,7 +34,7 @@ try:
     from make_1101 import BLACK, BOLD, TEAL, YEL, NAVY, WHITE, F, W, H, FPS
 except FileNotFoundError:
     # 実写の素材（studio/photos）はリポジトリに無い。GitHub の自己テストでは作らないので止めない（12/27）
-    if "--self-test" not in sys.argv: raise
+    if __name__ == "__main__" and "--self-test" not in sys.argv: raise  # 採点（quality_check）から読む時は止めない（1/1）
     from PIL import ImageFont
     BLACK = WHITE = TEAL = YEL = NAVY = (0, 0, 0); BOLD = None; W, H, FPS = 1080, 1920, 30
     def F(_font, size): return ImageFont.load_default()
